@@ -1,0 +1,250 @@
+page	kind	place	what	why
+1	layout	bottom of page, footnote area	Date: 6 December 2026.	The date is printed as an unmarked footnote of the title block; transcribed as \DocDate{\textit{Date}: 6 December 2026.} after the title.
+1	layout	headings "Contents", "What this document is", "The main results"	centered small-caps headings without numbers	Rendered as \Section{}{Contents}, \Subsection{}{What this document is} and \Subsection{}{The main results}; "Introduction" (bold) as \Section{}{Introduction}.
+2	layout	Theorem (strict log resolution)	statement printed in italics, indented, with the Lean name upright in typewriter	set with \itshape inside Printed; Lean name in {\upshape \texttt{...}}
+2	layout	items (a)–(d)	run-in italic labels starting ordinary indented paragraphs, not a list	transcribed as paragraphs with \emph labels
+3	layout	items (e), (f), (g)	italic run-in headings "(e) Large characteristic" etc. followed by upright parenthetical references	rendered with \Paragraph{...} as run-in headings, parenthetical left in body text
+3	doubt	"Limits of the statements" paragraph, $V(\mathcal{I})$	calligraphic I in the image; the previous page's text layer reads "V (I)"	transcribed as \mathcal{I} following the image
+4	layout	heading "The method"	centred small-capitals heading with no number	transcribed as \Section{}{The method}
+4	layout	run-in italic headings ("The compact space.", "Why a global statement follows, and why one blowup.", "The objects of the induction.")	italic run-in headings opening paragraphs	transcribed as \Paragraph{\textit{...}} to keep the printed italics
+5	layout	paragraphs beginning "The deep theorems over a perfect field", "Imperfect F-finite fields", "From local to global"	italic run-in phrases that are part of the opening sentence of an ordinary indented paragraph	set with \emph inside the paragraph rather than \Paragraph, to keep the sentence and the italic shape as printed
+5	layout	Lean identifiers (strong_embedded_local_uniformization, hasPolynomialFamily_of_notAbhyankar, etc.)	typewriter-font identifiers	set in \texttt with escaped underscores
+6	layout	paragraphs "Mixed characteristic", "Valued function fields and semistable reduction", "Functorial resolution and weak factorization"	italic run-in headings followed by an upright parenthetical section reference	used \Paragraph{...} for the italic words and kept the "(Section ...)" reference as ordinary text after it
+7	layout	Dependencies diagram	figure with curved arrows labelled "char. 0" and "res. char. 0" and a dashed arc labelled "same method, separate code"	drawn in tikz-cd with bend options; the figure is placed in a center block without a float
+7	layout	caption under the diagram	italic lead "How the sections depend on one another." followed by smaller roman text	set as a small-type paragraph with \textit for the lead phrase, not as a float caption
+7	layout	run-in headings "Large characteristic", "Characteristic zero", "Foliations"	italic run-in phrases opening their paragraphs	written with \Paragraph{...}, followed by the parenthetical section references in roman as printed
+8	layout	heading "Where to find things"	centred small-caps heading without number	rendered as \Subsection{}{Where to find things}
+8	layout	table	two-column table whose library-group rows span both columns, typeset in a smaller font	rendered as a booktabs tabular with p-columns, \multicolumn rows for the group headers, and \small
+9	layout	table at top of page	a two-column table with its own header row and rules, beginning on this page	treated as a new table opened and closed on this page, set as a centred tabular with booktabs rules
+9	layout	table, row "property (R), F-finite fields (Section 5)"	the first-column entry is split over two printed lines, beside two Lean names	kept as two tabular rows, as printed
+9	layout	heading "How to read this document"	centred small-caps heading with no number	set as \Section{}{How to read this document}
+10	layout	Section heading	"Section 1. Resolution in large characteristic: …"	The printed heading word "Section 1." was put in the number argument of \Section.
+10	layout	Theorems A, B, C	statement in italics followed by a small "Lean: …" line	The italic statement was set with \itshape, and the Lean line was kept inside the Printed block in \footnotesize.
+11	layout	headings 1.2.1 and 1.2.2	run-in bold numbered headings "1.2.1. Gauges, and where p0 comes from." and "1.2.2. Class DD rings and the local invariant."	written as \Subsubsection with the printed number and title; the paragraph text follows the heading
+11	layout	after Theorems D, E, F	"Lean: ..." lines in small type after each theorem statement	placed after \end{Printed} as an upright paragraph with \texttt for the Lean names; the italic statement bodies are set with \itshape
+12	layout	heading 1.2.3	run-in bold numbered heading "1.2.3. Abstract stage invariants."	numbered run-in heading written as \Subsubsection{1.2.3.}{Abstract stage invariants.} since it carries a section number
+12	layout	throughout	Lean identifiers in typewriter font (e.g. ClassDD.projectionRank_eq_mu)	written with \texttt{...}, underscores escaped
+13	layout	1.3 diagram	arrow diagram from Thm A to stage invariant, with an upward arrow from "descent, limit lemma"	set as a two-row tikz-cd; the cell "gauge good for $p\ge p_0$" is placed in the column of "last", so the horizontal spacing differs from the printed figure
+13	layout	1.2.4, 1.3.1, 1.3.2	numbered run-in bold headings	set with \Paragraph, with the number kept in its text
+13	layout	identifiers such as Descent.exists_stageInvariant	Lean names in typewriter type; the underscores are missing from the text layer	set in \texttt with the underscores restored from the page image
+14	layout	heading 1.3.3	run-in bold numbered heading "1.3.3. Existence of the invariant, and where large p enters."	set with \Subsubsection, number and final period as printed; the heading is run-in on the page
+14	layout	Lean identifiers throughout	typewriter-font names with underscores (e.g. isPhaseTwo_of_forall_ioMu_eq_one)	set in \texttt with underscores escaped as \_
+14	doubt	limit lemma bullet, "a point ξ ∈ K'^n"	exponent of K' (n or m)	the image does not settle it; written as n, following the text layer and the induction on n
+15	layout	headings 1.3.4, 1.3.5, 1.3.6	numbered run-in bold headings	written as \Paragraph{} with the printed number inside, to keep them run-in
+15	layout	heading 1.4	centred small-caps heading "1.4. Not described here"	written as \Subsection{1.4.}{Not described here}
+15	layout	Lean identifiers throughout	typewriter-font declaration names	written in \texttt{} with underscores escaped
+16	layout	Section heading	"Section 2." printed before the title	Kept the printed "Section 2." as the number argument of \Section.
+16	layout	After Definition 2.1.1	small-type line "Lean: IsBlowup; …"	Kept inside the Definition block in \footnotesize.
+17	layout	Lean lines after Definitions 2.1.3, 2.1.4 and Theorem A	small-font "Lean:" line with typewriter identifiers	set as {\footnotesize Lean: \texttt{...}} on a new line inside the statement block
+17	layout	Theorems A and B	statement body in italic	\itshape inside the Printed environment; item headings (Resolution., etc.) set with \textup
+18	layout	Table 1	table with caption printed below it	set as a centred tabular with booktabs rules and the caption as a \textsc{Table} 1. paragraph in a minipage below; no float used
+18	layout	start of page and Theorems C, D	statement text printed in italic	kept upright inside Printed, as for other statements
+19	misprint	Theorem F (a)	$O_C[X_0..X_r,Y,W]$	two dots instead of an ellipsis, kept as printed
+19	layout	Theorem F (b)	"chart monomial" printed upright inside the italic statement	kept upright with \textup
+19	layout	Lean lines after Theorems D, E, F, G	small upright line directly under each italic statement	kept inside the statement block as \footnotesize upright text with \texttt names; \itshape added at the start of each statement body for the italic statement text
+20	doubt	Theorem J (ii), definition of Z'	an overline over $\pi^{-1}(Z \smallsetminus \operatorname{Sing} Z)$	the overline (closure) is faint in the image; its exact extent is read from the next page's remark that the strict transform is the closure of the preimage
+20	layout	Theorems H, I, J	statement bodies in italics	the Printed environment sets the body upright; the italics are not reproduced and "not" in the remark after Theorem H is kept as \emph
+20	layout	end of Theorems H and I	"Lean:" lines in small type with typewriter names	written inside the statement as \footnotesize with \texttt
+21	layout	2.2.5 and 2.2.6 headings	run-in bold numbered headings ("2.2.5. Together: ...", "2.2.6. A statement ...")	written as \Subsubsection with the printed number; the text that follows on the same line in print starts a new paragraph here
+21	layout	theorem statements	theorem bodies printed in italic	wrapped in \textit{...}, since the Printed environment does not italicize
+21	layout	Lean lines after Theorems J (continued), K, L	"Lean: ..." lines with identifiers in typewriter type	kept inside the Printed block after the statement, identifiers in \texttt; the low line shown in the PDF is written as \_
+22	layout	top of page, after "only if $V\subseteq G_D$."	the Lean line in small upright type follows the italic statement of Theorem M	closed the Printed environment of Theorem M before the Lean line, since the line is not in the theorem's italic type
+22	layout	table of deep roots	a table that continues on page 23	opened as a tabular with toprule and midrule and left open (%OPEN: tabular) so that the next page continues the rows
+22	layout	Lean root column	identifiers broken across lines in the printed column (semistableReduction/EtaleLocally..., semistableReductionResidueCharZero_of_/strictLogResolution, strongResolution/OfSingularitiesCharZero, isFunctorialPrincipalization_/principalizationWithRadicalCenters)	written as single identifiers with \allowbreak at the printed break points
+23	layout	top of page	continuation of the table of Lean roots begun on the previous page	assumed the open environment is tabular with three columns; rows continued and the table closed here with \bottomrule for the printed rule
+23	layout	table, right column	identifiers such as posCharLocalUniformization / MonomialDenominators broken across lines	kept as one identifier with \allowbreak at the printed break
+23	layout	2.3.2	run-in bold numbered heading "2.3.2. The deductions."	written as \Paragraph with the number included
+23	layout	Theorem A and D paragraphs	Lean identifiers printed in a smaller typewriter font	used \scriptsize\texttt
+24	layout	top of page, italic run-in headings "Theorems E–G.", "Theorems H–J.", "Theorems K, L.", "Theorem M."	italic run-in labels	written as \Paragraph with upright-weight italic text to match the print
+24	layout	2.3.3 and 2.3.4 headings	bold run-in numbered headings "2.3.3. Hypotheses along the chain."	written as \Subsubsection{2.3.3.}{...} with the number and punctuation as printed
+24	layout	2.3.3, code identifier	ResolutionResidueCharP / ImpliesEtaleLocallyStandardReduction split across two lines	joined into one \texttt identifier
+24	layout	throughout	Lean identifiers and file names in typewriter font	written with \texttt
+25	layout	heading 2.4	2.4. NOT DESCRIBED HERE (small capitals)	written as \Subsection{2.4.}{Not described here}; the small-capital styling is the heading's typesetting
+26	layout	heading "Section 3."	bold run-in label "Section 3." before the section title	written as \Section{Section 3.}{...} to keep the printed label
+26	layout	3.1.1, 3.1.2	run-in bold numbered headings	written as \Paragraph{...} with number and title
+26	layout	Lean lines after Propositions 3.1.1–3.1.3	small upright line printed directly below the italic statement	placed after \end{Printed} in {\footnotesize ...}
+27	layout	Proposition 3.1.4	The statement body is printed in italics, with the item lead-ins ("Isomorphism where the ideal is invertible", "Flat base change", "Cartier pullback", "Composition") upright.	Each item body is set in \emph and each lead-in in \textup.
+27	doubt	Proposition 3.1.4(d)	The ideal written "some K with V(K)", "Bl_K", "K = J_1 · K_d"	Read as calligraphic \mathcal{K} throughout, matching \mathcal{K}_d.
+27	layout	3.2.1, "Openness of the snc locus."	An italic run-in heading inside a paragraph.	Set as \emph{...} inline rather than \Paragraph, to keep it in the running paragraph.
+28	layout	Theorems A and B	a small-print "Lean:" line directly under the italic statement	kept inside the Printed block as a separate unindented paragraph in \small
+28	layout	item (3) of the last list	the identifier completionEquivCompletionTensorLocalization is broken across two lines by a space	joined into one identifier
+29	layout	heading 3.2.5	run-in bold heading "3.2.5. Cohen rings: which part of CohenRings/ is foundational." followed by text on the same line	set with \Subsubsection, text continues in a new paragraph
+29	layout	paragraph after Step (4) list	italic run-in lead "What is missing for the general statement."	set as \emph at the start of the paragraph
+29	layout	throughout	Lean identifiers broken across lines (e.g. finiteTypeOver / PowerSeriesIsGRingCharZero, principalization / FFiniteBoundaryTheorem_of)	joined into single \texttt identifiers
+30	layout	heading 3.3	small-caps heading "3.3. F-finiteness"	transcribed as \Subsection{3.3.}{F-finiteness} without small caps
+30	layout	throughout	Lean identifiers in typewriter font	written with \texttt{...}, underscores escaped
+30	layout	second paragraph	italic run-in heading "Why F-finite residue fields are the standing hypothesis."	\Paragraph with the heading in \textit
+31	layout	Section 3.4 table	A four-column ruled table with wrapped cells and Lean identifiers broken across lines	Set as tabular with p-columns and booktabs rules; identifiers split with \newline where the page splits them.
+31	layout	Table, rows "Fields are QE" and "Z; DVR of residue char. 0 are QE"	Lean names printed with an underscore at a line break ("isQuasiExcellentRing_ / perfectField", "isQuasiExcellentRing_int, _ / dvr")	Kept the printed break positions.
+32	layout	section heading at top of page	Section 4. Strict log resolution: from local to global, and residue characteristic zero	Printed number "Section 4." kept as the number argument of \Section, since the heading prints the word "Section".
+32	layout	after Definitions 4.1.1 and 4.1.2	Lean: ... lines in small typewriter type	Set as a \noindent footnotesize paragraph with \texttt names after the Printed environment.
+33	layout	Definition 4.1.3 and Proposition 4.2.1, "Lean:" lines	Lean identifiers in a small typewriter font on separate lines	Rendered with \footnotesize\texttt{...}; underscores escaped; line breaks in the Proposition's Lean line kept with \\.
+33	layout	Proposition 4.2.1	statement in italics	Wrapped the statement in \itshape inside the Printed environment.
+33	layout	Root theorem display	arrows labelled "upgrade" and "gluing" pointing left	Rendered with \xleftarrow{\text{...}}.
+34	layout	whole page	page continues the list (a)–(e) begun on the previous page; no proof environment opened	no end-of-proof mark is visible before Remark 4.2.2, so the "Start./Step." argument is treated as running text containing a list
+34	layout	4.2.1 heading	run-in bold "4.2.1. The upgrade."	written as \Paragraph with the number included
+34	layout	Lean identifiers	typewriter identifiers with underscores	written as \texttt{...} with \_ for the printed underscores
+35	layout	table at top of page	Lean lemma names broken with a hyphen across lines in the lemma column	written as the whole name in \texttt with \allowbreak at the printed break point
+35	layout	"From a blowup to normal integral components" file name	StrictNormalCrossingsLocus/- ComponentLogResolution.lean broken across lines	written as one file name with \allowbreak at the break
+35	layout	Proposition 4.3.1	statement body printed in italics, the "Lean:" lines upright and small	italics via \textit, the Lean lines in \footnotesize
+36	layout	whole page	Lean identifiers and file names set in typewriter font	written as \texttt{...}, with underscores escaped
+37	layout	whole page	Lean identifiers and the directory path set in small typewriter type	written as \texttt{...}, underscores as \_
+37	layout	headings 4.5 and 4.6	small-capitals headings	written in ordinary case inside \Subsection
+39	layout	Table 2, Lean column	Lean names broken across lines with a hyphen (e.g. existsLogResolution- / OverCompleteLocal)	reproduced the printed line breaks with a nested tabular, hyphens kept as printed
+39	layout	Table 2	table with caption "TABLE 2."	set in a non-floating center block with the caption text below the tabular
+40	doubt	5.1.2, first line	a line under "three blowups"	the image shows a rule under these words; transcribed as \underline, though it may be a link frame rather than printed underlining
+40	layout	Level 1 and Level 1 ⇐ 2 paragraphs	italic run-in headings "Level 1." and "Level 1 ⇐ 2"	set with \Paragraph{...}; the parenthetical Lean name after "Level 1 ⇐ 2" is kept as running text
+40	layout	5.1.1 and 5.1.2	numbered bold run-in headings	set with \Subsubsection{number}{title}; the paragraph text follows the heading
+41	layout	after Theorem A	small-type "Lean: ..." paragraph	set as a separate {\small ...} paragraph after the Printed block
+41	layout	Lean identifiers throughout	identifiers in small typewriter type	set in \texttt{} with underscores escaped; identifiers split by line-end hyphens written whole
+41	layout	5.2.1	run-in bold "5.2.1. Objects."	set with \Paragraph{5.2.1. Objects.}
+42	layout	heading 5.2.2	run-in bold numbered heading "5.2.2. The induction and its measure of progress."	written as \Subsubsection with the number and title as printed, including the final periods
+43	layout	Definition 5.3.1, end of page	the definition's text ends at the bottom of the page; the next page begins a new paragraph ("Equivalently, ...")	closed the Printed environment on this page
+43	layout	5.2.3 heading	run-in bold numbered heading "5.2.3. The three ingredients (all theorems of the project)."	written as \Paragraph with the number included
+43	layout	Lean identifiers throughout	identifiers printed in typewriter type	written as \texttt{...}, with underscores escaped
+44	layout	top of page	"Equivalently, every derivation of K is bounded, ..."	Taken as an indented paragraph after Definition 5.3.1 (closed on the previous page); %CONT left empty.
+44	layout	5.3.1 and 5.3.2 headings	run-in bold numbered headings "5.3.1. The induction on transcendence degree."	Rendered with \Subsubsection, number and title with their printed periods; the text that runs in after the heading starts the following paragraph.
+44	layout	Lean identifiers	typewriter names such as thick_of_corankZero	Set in \texttt with escaped underscores; the line-broken name localUniformizationThickAllDegrees_of_reduceTrdegOfPosCorank is written whole, without the line-break hyphen.
+45	layout	5.3.3 heading	run-in bold numbered heading "5.3.3. The one-variable step and its potential."	transcribed as \Subsubsection{5.3.3.}{...} since it carries a number
+45	layout	5.4 heading	centered small-caps heading "5.4. Where inseparability is handled"	transcribed as \Subsection{5.4.}{...}
+45	layout	Lean identifiers throughout	typewriter-font Lean names	written with \texttt{...} and underscores escaped as \_
+46	layout	Table 3	a ruled two-column table with caption "Table 3." in small caps below it, not in a float	set as tabular with booktabs rules in a center block, caption as a plain small-caps line below
+46	layout	5.4.1 heading	a run-in bold numbered subsubsection heading	set as \Paragraph{5.4.1. Stable charts over Hahn fields.}
+46	layout	Lean identifiers throughout	Lean names in small typewriter font	set as \texttt{...}
+48	doubt	Section 6 text and Level 0–3 paragraphs	O in $O[[t_1,\dots,t_m]]$, "$O$ a Cohen ring", $s_e\in O$, $O[[y_1,\dots,y_d]]$	The image does not settle whether this letter is a plain italic O or a calligraphic \mathcal{O}. Transcribed as italic $O$, kept distinct from $\mathcal{O}_X$ and $\mathcal{O}_W$.
+48	layout	Section heading	"Section 6." in bold before the title	The whole printed label "Section 6." is put in the number argument of \Section.
+48	layout	Theorem A	italic statement followed by a small-type "Lean:" line	The statement is set in \itshape inside Printed. The Lean line is set in \footnotesize upright type and kept inside the same block.
+49	layout	Table 4	a non-floating table with the caption "Table 4. ..." printed below it	Set as a tabular inside center, with the caption as text below it; the number column has no printed header.
+49	layout	Table 4, Lean column	Lean names broken across lines with a hyphen, e.g. "componentLogResolution-MixedChar"	The breaks are line-breaking only, so each name is written whole in \texttt.
+49	layout	Table 4 and last paragraph	Lean names containing "_of_", e.g. "PowerSeries_of_overBases" and "existsPrincipalLogResolutionSaturated_of_extendingFaithful"	The underscores visible in the image are written as \_ inside \texttt.
+49	layout	Level 3 ⇐ 4 heading	the run-in italic heading "Level 3 ⇐ 4: from schemes to frames."	Set as \Paragraph with italic text.
+50	doubt	item (b), second bullet	O[[y_1,...,y_{d'}]] with the same O	the letter could be calligraphic \mathcal{O}; it reads as italic $O$ in the image
+50	layout	item (d), heading	existsExtending-BlowupOfQuotientLevelData	the identifier is hyphenated across a line break in the print; written as one word
+51	layout	Proposition 6.3.1, Lean line	a smaller upright "Lean: ..." line with identifiers and file path, set inside the proposition block	kept inside the Printed environment in \small with \texttt for the identifiers and path; the italic statement is in \emph because the Printed environment sets its body upright
+51	layout	throughout	Lean identifiers in typewriter font, with underscores the text layer drops	written as \texttt{...} with \_ restored
+51	layout	list (A)–(C)	the list continues with item (D) on the next page	enumerate left open
+52	layout	top of page, item (D)	(D) continues the lettered list (A)–(C) begun on the previous page	assumed the list is an enumerate opened on the previous page; continued with \item[(D)] and closed after it
+52	layout	headings 6.3.1 and 6.3.2	numbered bold headings printed run-in with the text (6.3.2 shares its line with the first sentence)	written as \Subsubsection{number}{title} for consistency with numbered headings; the text after 6.3.2 follows the heading
+52	layout	code identifiers throughout	identifiers in small typewriter font, with underscores in names such as mixedCharResolutionHypotheses_of_frobeniusFinite	written as \texttt{...} with escaped underscores
+53	layout	paragraph "For a window one builds a tilt frame"	CohenRings/MoveLifts/-TorsorAlgebras/TiltFrame.lean, broken across a line with a hyphen	the hyphen is a line-break mark inside the file path; the path is written unbroken without it
+53	layout	heading 6.3.3	run-in bold heading "6.3.3. Windows, tilt frames and the window proposition." followed by text on the same line	written as \Subsubsection{6.3.3.}{...}, the form used for 6.3.2 on the previous page
+54	layout	top of page, Table 5	a table float with caption "Table 5. Transport of the Section 5 objects."	set as a tabular in a center environment with the caption written out as text (small caps "Table"), so that no automatic table number is generated
+54	layout	itemize at end of page	bulleted list continuing on the next page with "What replaces the induction"	closed here because the next page's bullet can open its own itemize; the list is visually continuous
+55	layout	headings 6.5 and 6.6	small-caps headings "6.5." and "6.6."	transcribed as \Subsection with the number without the trailing period
+55	doubt	section 6.6, last sentence	"Jacobian-" at line end, "norm" on next line	read as the compound "Jacobian-norm" with a real hyphen; the text layer has "Jacobiannorm"
+55	layout	section 6.5	Lean identifiers in typewriter font	written with \texttt{...}
+56	layout	Section heading	Section 7. Semistable local uniformization of valued function fields	Printed with the word "Section" before the number; transcribed as \Section{Section 7.}{...} with the number as printed.
+56	layout	Lean line after Theorem A	small-type Lean reference lines	Set in \small with \texttt for code names and explicit line breaks as printed.
+57	layout	Table 6	a table with caption "Table 6. The four inputs of the induction (directory ...)" printed below it	typeset as a centred tabular with the caption as text beneath, no float environment
+57	layout	7.2.1 and 7.2.2	run-in bold numbered headings	written as \Paragraph{7.2.1. ...} and \Paragraph{7.2.2. ...}
+57	layout	Lean line after 7.2.1	Lean names in small typewriter type	set as \texttt inside \footnotesize
+58	layout	headings 7.3.1 and 7.3.2	run-in bold numbered headings followed by text on the same line	transcribed as \Subsubsection{number}{title}, keeping the printed numbers and periods, with the text following as a new paragraph
+58	layout	the three "Lean:" lines	small-type paragraphs listing Lean names	set as \noindent{\footnotesize ...} paragraphs, with the Lean names in \texttt
+59	layout	7.3.3 heading	run-in bold heading "7.3.3. The one-variable step: discs over a lower-dimensional field." followed by text on the same line	set as \Subsubsection with the number as printed; the following text starts a new paragraph
+59	layout	"Artin–Schreier discs."	indented italic run-in heading	set as \Paragraph with italic text
+60	layout	7.3.4, 7.4.1, 7.4.2	run-in bold numbered headings	written as \Paragraph{number title} since the page prints them run-in
+60	layout	7.4.1, Lean line	small-type line "Lean: R9 = ..." with file path broken over three lines	set in \small with explicit line breaks at the printed breaks
+60	layout	7.4.2 heading	the identifier "GoodSubfields/" breaks to the next line before "TiltInductionComposition.lean"	kept the printed line break with \\
+61	layout	7.4.3 heading	run-in bold numbered heading "7.4.3. The cohomological input."	set with \Subsubsection, number and title as printed with their periods
+61	layout	after heading 7.5	small-type line "Lean: resolution…, semistable…"	set as a \footnotesize paragraph with the names in \texttt
+61	layout	Lean identifiers throughout	identifiers in small typewriter font	set in \texttt; underscores escaped as \_
+62	layout	whole page	Lean identifiers in typewriter font	written as \texttt{...} with underscores escaped
+63	layout	section heading	Section 8. Semistable reduction over discrete valuation rings and over curves	The page prints the word "Section" before the number, so the first argument of \Section is "Section 8." rather than "8".
+63	layout	Lean reference lines	small monospace Lean names and file paths	Set in {\footnotesize ...} with \texttt, with line breaks where the page breaks them.
+64	layout	Theorem C, after the statement	the Lean reference lines are printed directly under the statement	kept inside the Printed block with line breaks
+64	layout	heading 8.2	printed centred in small capitals	written as \Subsection with \textsc
+65	layout	8.2.2, 8.2.3, 8.2.4, 8.3.1	run-in bold numbered headings	transcribed as \Paragraph{number. title.} since they are run-in
+65	layout	8.3.1, line "Theorem A = ..."	indented standalone line	set in a center environment
+66	layout	Table 7	a table with a caption block below it	set as a tabular inside center, with the caption text as a minipage paragraph below it; the second-line parts of the Lean names are placed with \newline in their cells
+66	layout	8.3.2 and 8.3.3 headings	bold numbered run-in headings	set with \Subsubsection, with the number as printed including the final period
+67	layout	8.3.4 heading	run-in heading "8.3.4. S2: from toroidal to semistable (KMW applied)." with number in roman and the rest bold	written as \Paragraph{...} with the number inside, since it is a run-in heading
+67	layout	throughout	Lean identifiers and file paths in typewriter font, with underscores printed as "_of_"	written as \texttt{...} with \_
+68	layout	8.3.5 and 8.3.6 headings	run-in bold numbered headings	written as \Paragraph{...} with the printed number in the text, as run-in headings
+68	doubt	8.3.6 (ii), (iv)	$b_i$	the image does not settle whether this is italic b or fraktur b; italic b kept
+69	layout	Lean source line after the itemize	small-font Lean statement and proof paths on separate lines	set in {\small ...} with \texttt identifiers and explicit line breaks
+69	layout	8.4.1, 8.4.2	run-in bold numbered headings	written as \Paragraph{...}
+69	doubt	first paragraph, "non-excellent"	word broken at line end as "non-" / "excellent"	text layer joins it as "nonexcellent"; transcribed so
+70	layout	start of page	continuation of list item (4) begun on the previous page	the page starts inside the enumerate list; the text continues item (4) without a new \item
+70	layout	§8.6, run-in heading	italic run-in heading "Simultaneous local reduction"	written with \Paragraph and an italic font switch to match the printed italic
+70	layout	throughout	Lean identifiers in small typewriter type	written with \texttt and escaped underscores
+71	layout	paragraph "Globalization"	italic run-in heading "Globalization" followed by a parenthetical	transcribed with \Paragraph{Globalization}, as the conventions require for run-in headings
+71	layout	whole page	Lean identifiers set in typewriter type	written as \texttt{...} with underscores escaped as \_
+72	layout	Section heading	Section 9. The perfect-field core: …	the printed label "Section 9." is passed as the number argument of \Section.
+72	layout	Theorem A, the line beginning "Lean:"	"Lean: …" line in smaller upright type directly below the italic statement	kept inside the Printed environment, switched to upright type with \upshape and set in \small.
+73	layout	Theorems B–E	statements printed in italics, with emphasized words (e.g. "generic flows") upright	Printed environment used without italic styling, since Theorem E continues onto the next page and an open font group cannot be split across pages
+73	layout	Lean lines after Theorems B, C, D	Lean references printed in small type under each statement	kept inside the Printed block in a {\footnotesize ...} paragraph
+73	layout	Lean identifiers throughout	identifiers in typewriter type with underscores (text layer drops the underscores)	written as \texttt{...} with \_ as the page image shows
+74	layout	top of page, after "the point."	statement of Theorem E ends, followed by a small-type "Lean:" line	closed the Printed environment after the italic statement and set the Lean line as a separate \footnotesize paragraph
+74	layout	"Lean:" line and file/identifier names throughout	identifiers in small typewriter type	written as \texttt{...}
+75	layout	Table 8	a table with the caption "Table 8. ..." printed below it	Set as a tabular in a center block with the caption typed as text below, not as a float, so that the printed number 8 is kept.
+75	layout	Table 8, Lean column	identifiers broken across lines with hyphens (e.g. "existsPrincipalization of -", "monomialChartUniformization-")	Written as single identifiers with \allowbreak; the hyphens are line-break artifacts.
+75	layout	9.3.1 heading	a run-in bold numbered heading	Set as \Subsubsection{9.3.1.}{...}, with the text following on its own line.
+76	layout	heading 9.3.2	run-in bold heading "9.3.2. The triple induction."	rendered as \Subsubsection with the number as printed; the following text starts a new line
+76	layout	throughout	Lean identifiers and file paths in typewriter font	rendered with \texttt, underscores escaped
+77	layout	9.3.3 heading	run-in bold numbered heading "9.3.3. Local monomialization (Theorems B and C)."	rendered with \Subsubsection, number and title as printed
+77	layout	throughout	file and Lean identifiers in typewriter font	rendered with \texttt, underscores escaped
+78	layout	9.3.4, 9.3.5	run-in bold numbered headings "9.3.4. Stable charts (Theorem E)." and "9.3.5. Embedded resolution."	transcribed as \Subsubsection with the printed number and title, the text following as a new paragraph
+78	layout	throughout	Lean identifiers in small typewriter font	written as \texttt{...} with underscores escaped
+79	layout	table at top of page	three-column comparison table with paragraph-width cells	transcribed as tabular with p{} columns and booktabs rules
+79	layout	"Shared modules." and "Logical relation."	italic run-in labels at the start of ordinary paragraphs	set as \textit{...} inline rather than \Paragraph, to keep the italic run-in form
+80	layout	section heading	Section 10. Functorial resolution over perfect fields and over the integers	The heading prints the word "Section" before the number, so the first argument of \Section is "Section 10." as printed.
+80	layout	Theorems A and B	italic statement body	The Printed environment does not italicize its body, so \itshape is set inside each statement to match the page.
+80	layout	after Theorems A and B	small-type "Lean:" lines	These lines are set in \footnotesize outside the Printed environments; Lean identifiers and file paths are in \texttt with escaped underscores.
+81	layout	start of page	italic run-in heading "What the statements say and do not say."	set with \Paragraph{...}
+81	layout	throughout	Lean identifiers in typewriter font	set with \texttt{...}, underscores escaped
+82	layout	Table 9	table with caption "Table 9. The chain for Theorem A."	set as a non-floating tabular in a center environment with the caption as plain text, to keep the printed number 9
+82	layout	10.3 run-in headings	italic run-in headings "Tower setup" and "Frobenius truncation; this is where characteristic p enters."	set with \Paragraph{...} per the conventions
+83	doubt	Jet tubes paragraph, tube algebra	$k[a,t,x][I_B/t^{\widetilde{M}}]$	the accent over $M$ in the exponent is small in the image; read as a wide tilde
+83	layout	run-in headings with a parenthetical Lean name	Groupoid quotient (GroupQuotientExists). / Equivariant resolution and the use of Section 9 (...).	the italic part is set with \Paragraph and the parenthetical follows it in the text
+83	layout	paragraph beginning "The block-chain version of Theorem LR"	italic phrase that is the subject of the sentence	set inline with \textit, not as \Paragraph, because it continues as the subject of the sentence
+84	layout	Table 10	A ruled three-column table with the caption "Table 10. Local canonicity over Z." printed below it	Set as a tabular inside a center environment, with the caption as a text line under it; no floating table environment is used.
+85	layout	run-in italic headings ("Where snc principalization, ...", "Laurent and graded Laurent charts.", "Relation to Sections 4–6.")	italic run-in headings	written as \Paragraph{...} per the conventions
+85	layout	throughout	Lean identifiers in typewriter font	written as \texttt{...} with underscores escaped
+86	layout	whole page	Lean identifiers in a smaller typewriter font	written as \texttt{...} at normal size, since the preamble defines no macro for the smaller code font
+87	layout	Section heading	"Section 11." printed before the title	Passed "Section 11." as the number argument of \Section.
+87	layout	Theorem A body	italic statement	Added \itshape inside the Printed environment.
+87	layout	Lean line after Theorem A	smaller font block	Set in {\small ...} as its own paragraph after the theorem.
+88	layout	Table 11	a captioned table spanning the page width	typeset as a non-floating tabular in a center block with the caption "Table 11." written as text below it, since no float or caption convention is given
+88	layout	Table 11, row C∂	the label is printed C∂ (∂ on the baseline), whereas the row W∂ prints ∂ as a subscript	kept the two forms as printed: W$_\partial$ and C$\partial$
+88	layout	"What is and is not asserted." and "The cobordism"	italic run-in headings	set with \Paragraph{...}
+88	layout	heading 11.1.2	a bold run-in heading followed by text on the same line	set with \Subsubsection{11.1.2.}{...}, keeping the printed trailing period in the number; the text continues as a new paragraph
+89	layout	paragraphs "Chambers and walls" and "The equivariant resolution of the cobordism, and what is used from Section 9"	italic run-in headings followed by an upright parenthetical file name	italic part put in \Paragraph{...}, parenthetical kept as text after it
+89	layout	throughout	Lean identifiers and file names in typewriter font	written with \texttt{...}, underscores escaped
+90	layout	paragraphs "Crossing a wall: …" and "From models to schemes"	italic run-in headings followed by upright "(X)" and "(S)"	set the italic part with \Paragraph{...} and kept the parenthetical letter as text after it
+90	layout	line after Theorem B	small-type line "Lean: Fans.toric_weak_factorization : ToricWeakFactorization (130 modules, self-contained)."	set in \footnotesize after the statement, outside the Printed environment
+90	layout	Lean identifiers throughout	typewriter Lean names	written with \texttt{...}, with underscores escaped as \_
+91	layout	end of the proof of Theorem C	no end-of-proof square is printed after "each proved in the project."	closed the proof environment there, since the next subsection begins; LaTeX adds its own square
+91	layout	Lean line under Theorem C	small upright typewriter text inside the theorem block	set in \footnotesize \texttt after \upshape within the Printed block
+92	layout	end of Theorem D and Theorem E	small upright "Lean: ..." lines printed directly under each theorem statement	kept inside the Printed block as a footnotesize upright paragraph after the italic statement
+92	layout	statements of Theorems D and E	statement text printed in italics	rendered with \itshape inside the Printed environment
+92	layout	item (2), last line of page	list item (2) continues on the next page ("The auxiliary Θ and a ''division''...")	enumerate left open
+93	layout	start of page	continuation of list item (2) begun on page 92	page starts inside the enumerate; the list is closed after item (6)
+93	layout	item (6)	secondStrictCallWithDivision_of in typewriter type	underscore written as \_ inside \texttt
+94	layout	heading at top of page	"Section 12. Functorial resolution in characteristic zero: the standalone library"	The heading prints the word "Section" with the number; it is written as \Section{Section 12.}{...} so that the printed text is kept.
+94	layout	"12.1. The statements"	small-caps subsection heading	Written as \Subsection{12.1.}{The statements}; the small-caps styling is not reproduced.
+94	layout	Theorem A body	italic statement text	\itshape is added inside the Printed environment to keep the printed italic statement.
+95	layout	Theorem B	statement body printed in italics	kept italic with \textit inside the Printed environment
+95	layout	after Theorem B and after 12.2.1	"Lean: ..." lines printed in small type with typewriter identifiers	written as \small text with \texttt
+95	layout	12.2.2 display	centred two-line display "general reduction ⟶ … at level n − 1."	written as gather* with \text pieces
+96	layout	12.2.3 heading	run-in heading "12.2.3. How correctness is proved." (number roman, title bold)	numbered run-in heading set as \Subsubsection{12.2.3.}{How correctness is proved.} with the number as printed
+96	layout	italic run-in headings (Boundary-divisor case, General case, Independence of the hypersurface, Descent from the cover)	italic paragraph lead-ins	set as \Paragraph{...}
+96	layout	Lean identifiers	typewriter-font names	set in \texttt{...}, with underscores escaped
+97	layout	"Termination of order reduction is the resolves field"	italic phrase that is the grammatical subject of the sentence	kept as \emph{...} in running text rather than \Paragraph, since it is not followed by a period
+97	layout	"Affine case (...)", "Descent to the global rule (...)"	italic run-in headings with a parenthetical file reference	the whole run-in heading, parenthetical included, put in \Paragraph{...}, with the file names in \texttt
+97	layout	Lean identifiers and file paths throughout	typewriter text	written as \texttt{...} with underscores escaped
+98	layout	Table 12	A table with caption "Table 12. Corresponding names." below it	Typeset as a non-floating tabular in a center environment with the caption written as printed text, so that the printed number is kept and no automatic numbering is introduced.
+98	layout	paragraph "Imports."	Italic run-in heading "Imports."	Written as \Paragraph{Imports.}.
+99	layout	section heading at top of page	Section 13. Reduction of singularities of foliations in characteristic zero	The heading prints the word "Section" before the number, so I wrote \Section{Section 13.}{...} to keep the number exactly as printed.
+100	layout	end of Definition 13.1.2	The library proves that regular points are good, ... miss the generic point.	Kept inside the open Definition 13.1.2 and closed the Printed environment after this sentence, since the page gives no visible break.
+100	layout	Theorems A and B	statement text in italic	Typeset with \itshape inside Printed.
+100	layout	Remarks on the clauses; What the theorems assert, and what they do not	italic run-in headings	Rendered with \Paragraph and \itshape.
+101	layout	Theorem C	statement printed in italics	rendered with \itshape at the start of the Printed environment, so it stays in effect until the environment closes on the next page
+101	layout	table, first column, last row	the name boundaryBranchesNoSelfCrossing is broken with a hyphen as "boundaryBranches-" / "NoSelfCrossing"	kept the printed line breaks with \newline inside the p-column
+102	layout	Theorem C statement, top of page	statement text set in italics	continued inside the open Printed environment as plain text; it is closed after "strongly good."
+102	doubt	top of page and rational chart description	$n_i$	the image could be read as $\eta_i$; $n_i$, which matches the text layer, is used
+103	layout	Theorem F	the statement is set in italics	wrote \itshape at the start of the Printed body, since the Printed environment does not italicize
+103	layout	13.7.1	numbered run-in bold heading "13.7.1. Local: uniformization of a valuation." followed by text on the same line	used \Paragraph{13.7.1. Local: uniformization of a valuation.} to keep it run-in
+104	layout	13.7.2 heading	run-in bold heading "13.7.2. Global." followed by text	rendered as \Subsubsection{13.7.2.}{Global.} with the number and title as printed; the following text starts a new paragraph instead of running in
+105	layout	top of page, "Where characteristic 0 enters:"	italic run-in heading	transcribed with \Paragraph{...}, as the conventions direct for a run-in italic heading
+105	layout	dependency diagram after first paragraph	arrows between text nodes in a staggered layout	rendered as a tikz-cd matrix with the vertical arrows under "Thm A", "Kummer charts + gluing" and "relative uniformization / Thm C"
+105	layout	paragraph after the Dependencies table	no indentation, wide justified spacing	\noindent added; the wide spacing comes from justification of long typewriter names and is not reproduced

@@ -1,0 +1,80 @@
+page	kind	place	what	why
+1	layout	foot of page	unmarked footnotes "Date: 6 December 2026." and "This is Part 1b of a series of papers. …"	The page prints these as unmarked notes under a rule at the foot of the page, which the conventions do not cover. Placed at the end of the page's text: the date in \DocDate and the series note as a small unindented paragraph.
+1	layout	heading above the table of contents	CONTENTS	Written as \Section{}{Contents}, with no number.
+2	layout	Theorem A and Corollary B	statement bodies set in italic, with "(Definition 2.6)" upright	\itshape at the start of each Printed body; the parenthetical reference set in \textup
+3	layout	paragraphs "The one-variable step" and "Terminal pairs"	italic run-in phrases opening paragraphs	kept as \emph{...} in running text rather than \Paragraph, since they are italic phrases within indented paragraphs, not bold headings
+4	layout	2.1 heading	run-in bold numbered heading "2.1. Conventions and standard facts."	rendered with \Subsection{2.1.}{...}; the text follows as a new paragraph
+4	layout	Section 2 heading	heading in small capitals	kept small capitals with \textsc inside \Section
+4	layout	Lemma 2.1, Fact 2.3	statements printed in italics	italics reproduced with \itshape inside Printed
+5	layout	top of page	continuation of item (iv) of a numbered statement begun on the previous page	assumed the open environments are a Printed statement with an enumerate list of items (i)–(vi); both closed after (vi)
+5	layout	2.2 and 2.3 headings	run-in bold numbered headings followed by text	transcribed with \Subsection{2.2.}/\Subsection{2.3.} and the text following
+5	misprint	item (vi), last line	$X_0 = \theta_0$	kept as printed; $\theta_0$ is not defined on this page and $X_0 = \theta$ may be meant
+6	layout	Lemma 2.8(a)	"normal" printed upright inside the italic statement	kept upright by leaving it outside \emph within the emphasized item text
+7	layout	items (c)–(e) of Lemma 2.8	statement printed in italics	the Printed environment sets the body upright; the italic shape of the statement is not reproduced
+8	layout	Proposition 2.12	statement typeset in italics with the parenthetical item titles upright	transcribed upright inside Printed; items as enumerate with \item[(a)]–\item[(c)]
+8	layout	Remark 2.11	italic run-in labels Transitivity, Domination, Monomials of a smaller field, Put f into Ψ	kept as \emph inside the remark text
+9	layout	Proposition 2.13	statement typeset in italic with upright parenthetical item titles	rendered with \itshape inside Printed and \textup{...} for the item titles
+10	layout	top of page, statement continuation	statement text in italics	continued inside the Printed environment opened on the previous page without italic markup, as the environment sets the font; closed before the proof
+11	layout	Proposition 2.14	run-in parts (a)–(c) of the statement, each with an upright parenthetical heading and italic text	set as an enumerate with \item[(a)] etc. inside Printed, italic statement text and \textup headings
+13	layout	top of page	page begins mid-sentence ("corank: ...") continuing the paragraph after Definition 3.1	treated as ordinary text outside any environment
+13	layout	3.2 heading	run-in bold "3.2. The Abhyankar case." followed by text	rendered as \Subsection{3.2.}{The Abhyankar case.} with the text as a following paragraph
+14	layout	after Definition 4.1	indented paragraph "B_l(U) is the largest disc ..." in the same upright font as the definition	the page does not show where the definition ends; closed it after "ordered lexicographically." and set the explanatory paragraph as running text
+15	layout	top of page	continuation of Remark 4.2 from the previous page	the page opens inside the Printed environment of Remark 4.2, which closes after its first sentence
+15	layout	heading 4.2	"4.2. Frobenius barycentres." printed as a bold heading line	transcribed as \Subsection{4.2.}{Frobenius barycentres.} with the punctuation as printed
+16	layout	Section 4.3 heading	run-in bold heading "4.3. Progress and Krasner approximation." followed by text on the same line	set as \Subsection{4.3}{...} with the following text as a new paragraph
+16	layout	Lemmas 4.8 and 4.9	statements printed in italics	wrapped the statement text in \emph inside the Printed environment
+17	misprint	Proof of Lemma 4.10, second paragraph	Let $S$ be a chart of $l$ … to get a chart $C'$	The chart is named $S$ but is never used under that name; $C$ seems intended. Kept as printed.
+18	layout	Section 4.6 heading	run-in bold numbered heading "4.6. The wild propositions and the induction." followed by text	transcribed as \Subsection{4.6.}{...} with the following text after it
+19	layout	"n = 0." and "n > 0." at the start of the two case paragraphs	upright case labels in math at paragraph start	kept as plain paragraphs beginning with the math, inside the open proof
+19	layout	"Tame case j = 0." and "Wild case j > 0."	italic run-in case labels inside the proof	written as \textit{...} run-in text rather than \Paragraph, to stay inside the proof environment
+20	layout	heading 5.2	run-in bold subsection heading "5.2. Value outside the group." followed by text on the same line	transcribed as \Subsection{5.2.}{Value outside the group.} with the text following as a paragraph
+20	layout	headings 5.1 and 5.2	subsection numbers printed with a trailing period ("5.1.", "5.2.")	kept the period in the number argument, exactly as printed
+21	layout	Lemmas 5.4, 5.5, 5.6, Proposition 5.7	statement bodies printed in italic	Printed environment used without italics; the italic item labels (a)–(d) in Lemma 5.4 are kept with \textit
+21	doubt	paragraph after Lemma 5.4	$\Psi$	the image shows a capital Psi; kept as printed
+22	layout	top of page, items (1)–(2)	the two numbered conditions of Proposition 5.7, whose statement began on the previous page	The list opens on this page, so it is opened and closed here inside the continuing Printed environment, which is closed after item (2).
+22	layout	run-in italic headings "Construction.", "Reduction.", "Geometric reading.", "What the exchange is."	italic run-in labels inside or between proofs	Set as \emph{...} inline, not \Paragraph, to keep them inside the running proof text.
+23	layout	Section 5.3 heading	run-in bold heading "5.3. Value in the group." followed by text on the same line	transcribed as \Subsection{5.3.}{Value in the group.} with the following text as a new paragraph
+23	layout	Lemmas 5.11 and 5.12 statements	statement text printed in italics	added \itshape inside the Printed environment
+24	layout	"The q-adic expansion." and "The exchange point."	italic run-in headings within a paragraph	rendered with \Paragraph{...} as the conventions direct for run-in headings
+24	doubt	proof of Lemma 5.14, last sentence	"Fact 2.4(iii) gives d_σ = 0"	the argument of d_σ is not printed; kept as printed
+25	layout	table at top of page	three-column table without caption	set as an unnumbered centred tabular with booktabs rules and paragraph columns
+25	doubt	table, row 7, first column	$R_p$	lowercase subscript p as it appears in the image and text layer (possibly intended $R_{P'}$); kept as printed
+26	misprint	list of three mechanisms in the proof of Lemma 5.18	all three items labelled (α)	the text later refers to (α), (β) and (γ), so the labels were presumably meant to be (α), (β), (γ); kept as printed
+27	layout	start of page	page begins with the last two bullets of a proof begun on the previous page	assumed open environments proof, itemize; closed both before the end-of-proof box
+28	layout	Lemma 5.23 proof, "Up." and "Down."	italic run-in labels inside the proof	written as \emph{Up.} and \emph{Down.} rather than \Paragraph, to stay inside the proof environment
+29	layout	5.4 and 6.1 headings	run-in bold headings "5.4. Examples." and "6.1. Unbounded derivations give terminal pairs." followed by text on the same line	set with \Subsection, number and title as printed, text following directly
+31	layout	heading 7.1	run-in subsection heading "7.1. Approximate flows." followed by text on the same line	set as \Subsection{7.1.}{Approximate flows} with the text following
+32	layout	top of page	(F2), (F3) printed as indented items continuing Definition 7.1	assumed the previous page opened an enumerate list with \item[(F1)] inside Definition 7.1; continued it, closed the list and the definition here
+32	layout	paragraph after Definition 7.1	"(F1)+(F3) say that ..." and the run-in italic "Berkovich reading."	placed outside the Printed environment as ordinary text; "Berkovich reading." set as inline \emph since it runs on within the paragraph
+33	layout	Proposition 7.4	statement printed in italics	transcribed in the Printed environment without reproducing the italic font
+34	layout	7.4 heading	7.4. Weierstrass divisors. (bold run-in numbered heading)	Rendered as \Subsection{7.4.}{Weierstrass divisors.} with the following text starting a new paragraph.
+34	layout	Steps 3–6	italic run-in step headings inside the proof	Written as \emph{Step N (...).} inside the continuing proof environment.
+35	layout	Theorem 7.8	the statement is italic with "Weierstrass divisor" set upright	the term is written with \emph inside the Printed environment
+35	layout	section 7.5 heading	run-in bold heading "7.5. The residue field … coefficient field." followed by text	written as \Subsection{7.5.}{...} with the number keeping its printed final period
+37	doubt	Proof of Theorem 7.14, Density	$|g - \sum_{i<M} W^i j(y_i) - W^M x_M|$ and $\|g\|_{\rho'}$	the element is called $x$ elsewhere in the argument; $g$ kept as printed
+38	layout	Lemma 7.17	statement item (i) is printed run-in after the heading, items (ii)–(iv) as indented lines	(i) written run-in inside Printed, (ii)–(iv) as an itemize with printed labels
+38	layout	7.7. Example	bold numbered run-in heading "7.7. Example." followed by text	transcribed as \Subsection{7.7.}{Example.} like the numbered subsection 7.6 on the previous page
+39	layout	top of page	text continuing the example of §7.7 from the previous page	transcribed as running text with no environment open, since the previous page shows only run-in paragraph headings (Radius and divisor, Coefficient field)
+40	layout	headings 8.4 and 8.5	numbered run-in bold headings "8.4. Large fields, ..." and "8.5. Frames and woundness."	transcribed as \Subsection with the printed number, since they are numbered subsections; the run-in format is not reproduced
+41	layout	8.6 heading	"8.6. The descent." as a run-in bold heading	Transcribed as \Paragraph{8.6. The descent.} because the heading runs into the paragraph text.
+41	layout	"Construction inputs.", "Flow inputs.", "The argument."	italic run-in labels	Kept as \textit{...} inline in the text rather than as headings.
+42	layout	heading "8.7. The three mechanisms."	run-in bold numbered heading "8.7. The three mechanisms." followed by text on the same line	written as \Paragraph{8.7. The three mechanisms.} since the heading is run-in
+42	layout	Input 8.8 statement	statement body set in italics	wrapped in \emph{...} inside the Printed environment to keep the printed italics
+43	layout	(3) The wound datum dichotomy.	italic run-in label "(3) The wound datum dichotomy."	numbered sub-item of §8.7 printed as italic run-in text; kept as \textit inline rather than a heading
+43	layout	8.8. The common pipeline.	bold run-in numbered heading "8.8. The common pipeline."	rendered with \Subsection{8.8.}{The common pipeline.}; the following text starts a new paragraph rather than running in
+44	layout	§8.9 heading	"8.9. The example." run-in, number in roman, title in bold	transcribed as \Paragraph{8.9. The example.}
+45	layout	8.10 and 8.11 headings	run-in bold numbered headings "8.10. What would have to be proved." and "8.11. Status."	transcribed as \Paragraph{...} with number included
+45	layout	table	four-column table with rules	tabular with p-columns and booktabs rules, footnotesize
+46	layout	table at the bottom of the page	a table whose rows continue on page 47, where the header row "Item / Declarations (files) / Status" is printed again	A tabular cannot break across pages, so this page's rows are set as their own tabular and closed here; the next page's rows can be set as a new tabular with the repeated header.
+46	layout	Appendix A heading	"Appendix A. Correspondence with the formalization" in small capitals	Written as \Section{Appendix A.}{Correspondence with the formalization}; the small-capitals styling is not reproduced.
+46	misprint	table, row Cor B	"statement),SR.strong_embedded_local_uniformization"	The space after the comma is missing in print; kept as printed.
+47	layout	whole page	a table continued from the previous page, with its header row (Item, Declarations (files), Status) printed again at the top of this page	Transcribed as a self-contained tabular on this page with the repeated header, so %CONT and %OPEN are empty; the preamble has no longtable.
+47	layout	Item column	item numbers 2.2, 2.3, …, 2.12 printed in colour as hyperlinks	Written as plain text with the link colouring left out.
+48	layout	whole page	a three-column table (Item, Declarations (files), Status) with its column header repeated on this page; it continues the table of the previous page and goes on to the next page	transcribed as a self-contained tabular with the printed header and rules; no bottom rule because none is printed; line breaks inside cells are wrapping only, so the wrapped word "formalization" is written whole
+49	layout	whole page	a three-column table (Item, Declarations (files), Status) whose header row is repeated on this page and the next	transcribed this page's portion as its own self-contained tabular with its header row, opened and closed on this page
+49	layout	Declarations column	Lean identifiers and file names in typewriter font	written with \texttt{...}, with underscores escaped
+49	layout	row 5.6, Status column	the status text wraps over several lines in a narrow column	written as one cell in a narrow paragraph column
+50	layout	whole page	a table split across pages, with its header row repeated on this page	transcribed this page's part as a self-contained tabular with the repeated header; long typewriter identifiers may run past their column
+51	layout	top of page, table	the table continues from the previous page but repeats its header row (Item, Declarations (files), Status) here	transcribed as a self-contained tabular with its own header on this page, since a tabular cannot span pages; %CONT left empty
+51	layout	heading "References"	small-caps heading REFERENCES	not written as \Section, because the thebibliography environment prints its own "References" heading; the bibliography continues on the next page, so it is left open
+52	layout	whole page	bibliography entries [BGR84] to [Zar40], not in alphabetical order by label (e.g. [EGA4] after [Eis95], [Kap42] after [EP05])	kept in printed order; the bibliography environment opened on the previous page and is closed here

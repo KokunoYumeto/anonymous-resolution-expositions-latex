@@ -1,0 +1,63 @@
+page	kind	place	what	why
+1	layout	foot of page	Unmarked first-page footnote "Date: 6 December 2026." and the note "This is Part 2a of a series of papers..."	The date was put in \DocDate and the note in a small centred paragraph. Both were placed after the page's last sentence of body text, because they have no footnote mark to attach to.
+1	layout	title	Two-line title	Written as a single \DocTitle with a line break \\ where the printed title breaks.
+1	layout	Contents heading	Small-caps heading "Contents" without a number	Written as \Section{}{Contents}.
+2	layout	Theorem A and Corollaries B–F	statement bodies printed in italics	reproduced with \emph inside Printed, since Printed sets upright text
+3	layout	whole page	theorem statements printed in italic	set as plain text inside Printed, whose body is not italicized
+3	layout	heading 1.2	run-in bold numbered heading "1.2. The three local inputs."	written as \Paragraph{1.2. The three local inputs.}
+4	layout	headings 1.3 and 1.4	run-in bold numbered headings "1.3. Organization of the series." and "1.4. Relation to the literature." followed by text on the same line	transcribed with \Subsection{1.3.}{...} and \Subsection{1.4.}{...}, keeping number and title punctuation as printed; the run-in layout becomes a display heading
+4	layout	top of page, end of Theorem CLRmix	italic statement text continuing from the previous page	written inside \emph{...} within the continuing Printed environment, which is closed after "is invertible."
+5	layout	1.5 heading	1.5. Strategy. (bold run-in numbered heading)	Numbered run-in heading written as \Subsection{1.5.}{Strategy.}, with the number and title punctuation as printed and the paragraph text following it.
+5	layout	logical structure diagram	diagonal arrows from CLR_eq and CLR_mix to CLR_cpl, and from the char 0 LLR to Theorem A	Placed on a tikz-cd grid approximating the printed positions.
+6	layout	headings 1.6, 1.7, 2.1 and the unnumbered "Status of the results." and "Conventions."	run-in bold headings, 1.6, 1.7 and 2.1 with a number	written as \Paragraph{...} with the number kept inside the heading text
+6	layout	Lemma 2.1	statement printed in italic, with "(Composition.)" upright	italic body written with \emph; Lemma 2.1 continues onto the next page, so the Printed and enumerate environments are left open
+7	layout	top of page, item (g)	(g) If ab is invertible, then a and b are invertible.	Taken as the last item of the item list of Lemma 2.1 begun on the previous page; the list and the Lemma 2.1 statement are assumed open at the page start and are closed after it.
+7	layout	statements of Lemmas 2.2 and 2.3	italic statement text	Rendered with \itshape inside Printed.
+8	layout	Remark 2.4	italic sentences "Let X be ... for d ≫ 0" inside a roman remark	set with \emph inside the Printed block
+8	layout	Proposition 2.6	items (a)–(c) printed in italic with roman citations	enumerate inside Printed, item text in \emph, citations left roman
+9	layout	Subsection 2.3 heading	run-in bold heading "2.3. F-finiteness and p-bases." followed by text on the same line	set with \Subsection{2.3}{...}, the paragraph text following it
+9	layout	Proposition 2.10	item (a) begins on the heading line	written as an enumerate inside the Printed environment
+10	layout	2.4 heading	run-in bold heading "2.4. Strict normal crossings." followed by text on the same line	transcribed as \Subsection{2.4.}{Strict normal crossings.} with the number and title as printed
+10	layout	Lemmas 2.12 and 2.13	statement text set in italics	\itshape added inside the Printed environment
+11	layout	Section 3.1 heading	run-in bold "3.1. The local statement." followed by text	written as \Subsection{3.1}{The local statement} with the text following as a new paragraph
+11	layout	Remark 3.2	numbered parts (1), (2), (3) printed as indented paragraphs, not as a list	kept as separate paragraphs inside the Printed environment
+12	layout	heading "3.2. The gluing."	bold run-in numbered subsection heading	rendered as \Subsection{3.2}{The gluing} followed by the paragraph text
+12	doubt	Proposition 3.3, last line	$\pi^{-1}(B)$ with $\pi$ not introduced in the statement	kept as printed; $\pi$ presumably the blowup $W\to X$
+13	layout	Section 4, subsection 4.1	"4.1. Statements." printed as a run-in heading with number	used \Paragraph{4.1. Statements.} since the heading is run-in
+13	layout	proofs of Lemma 3.5 and Proposition 3.3	italic run-in labels "Verification.", "Start.", "Induction.", "Conclusion."	written inline as \textit{...} within the proof
+14	layout	Proof of Proposition 4.5, run-in italic headings "Base change." and "Solution over Â."	italic run-in headings inside the proof	Written as \textit{...} inline rather than \Paragraph, to stay inside the proof environment.
+14	layout	Theorem 4.4 and Proposition 4.5	statement text in italics	Kept the italic with \textit{...} inside the Printed environment.
+16	layout	Proof of Proposition 4.7	run-in italic headings "Normalization.", "Components.", "Gluing." inside the proof	written as \Paragraph{...} inside the proof environment
+17	doubt	first line of the page	$S_h = \operatorname{Spec}\widehat{A}$	the image and text layer show S with subscript h; possibly meant \widehat{S}; kept as S_h
+17	layout	Proof of Proposition 5.1, run-in "Step 1: resolving S." and "Step 2: the boundary."	italic run-in step headings inside the proof	written as \textit{...} inside the proof rather than as Printed blocks, since they are run-in parts of the proof
+17	misprint	Proof of Proposition 5.1, end of Step 1	"Only the regularity of $S_n$ and the location of the centres are used, not their regularity."	sentence is self-contradictory as printed (probably meant that the regularity of the centres is not used); kept as printed
+18	layout	Section 6 heading	6. Equal characteristic: from complete local rings to schemes of finite type (in small caps)	Transcribed as \Section{6.}{...} in ordinary case; small-caps styling not reproduced.
+19	layout	Remark 6.4 heading	italic run-in "Remark 6.4."	set with the Printed environment like the other numbered blocks
+21	misprint	Lemma 6.8, proof, second paragraph	$\phi(y_k)=z_k(1+(\varpi/z_k)\varpi c)$	The element $c$ is not introduced on the page; kept as printed.
+21	layout	Section 6.3 heading	6.3. (a) Formal invariance.	Written as \Subsection{6.3}{(a) Formal invariance}, without the printed trailing periods.
+21	layout	Lemma 6.8 and Proposition 6.9 statements	italic statement text	Set in italics with \itshape inside the Printed environment.
+22	doubt	Proposition 6.11, statement	$(\mathcal{O},(\varphi(x_k))_k)$ is snc at $Q$	The first entry of the pair is printed as a calligraphic O; kept as printed, although a function such as $\varpi$ might be meant.
+22	layout	Proof of Proposition 6.9	italic run-in "Centres correspond." and "Log resolutions correspond."	Written as \textit inline inside the proof rather than \Paragraph, so that the proof environment is not broken.
+22	layout	Heading 6.4	6.4. (b) Elkik ideals and the Elkik blowup.	Written as \Subsection{6.4.}{(b) Elkik ideals and the Elkik blowup.}, keeping the "(b)" in the title.
+23	doubt	Proposition 6.13, "and j′ ⊆ B an ideal" and "El · j′"	$j'$	the image does not settle whether this is an italic $j$ or a fraktur $\mathfrak{j}$; transcribed as italic $j'$.
+24	layout	Proposition 6.14	statement printed in italics	rendered with \itshape inside the Printed environment
+25	layout	Proposition 6.15	the statement is printed in italics	kept the italics with \emph inside the Printed environment
+26	layout	"Isomorphism." and "Consequence." inside the proof	italic run-in labels inside a proof	written as \emph{...} rather than \Paragraph so as not to break the open proof
+26	layout	Proposition 6.17	statement printed in italics	body wrapped in \textit{...} inside Printed
+27	layout	Section 6.7 heading	run-in bold heading "6.7. Over an F-finite field." followed by text on the same line	set as \Subsection{6.7.}{Over an F-finite field.} with the following sentence as a new paragraph
+28	layout	Example 6.23, item (i)	run-in label "(i)" at the start of a paragraph	kept as running text inside the Printed environment rather than a list, since the item continues onto the next page as prose
+29	layout	6.9 heading	run-in bold "6.9. Where F-finiteness is used." followed by text on the same line	treated as a numbered subsection heading (\Subsection{6.9}{...}) consistent with 6.8; text continues as a new paragraph
+29	layout	start of page	page begins inside Example 6.23, part (i)	CONT set to Printed; the example is closed before heading 6.9
+30	layout	top of page	continuation of the paragraph of 6.9 from the previous page	transcribed as plain text with no environment open
+31	layout	Appendix heading	Appendix A. Correspondence with the formalization (small caps)	written as \Section{Appendix A.}{Correspondence with the formalization}
+31	layout	status code list	labels R, R*, S, N, C, I	itemize with the printed codes as item labels
+32	layout	The table	A table that runs on to the next page, where its header row is printed again	Set as one tabular with p-columns, left open at the end of this page; the smaller type of the table is not reproduced.
+32	layout	Lean identifiers and file names throughout	Declaration and file names in typewriter type, with underscores	Set in \texttt{...} with \_ for each underscore (the text layer shows spaces).
+33	layout	whole page	a three-column table with header row and rules, apparently continuing the table of the previous page with its header repeated	transcribed as a self-contained tabular opened and closed on this page; printed line breaks inside cells kept with \newline
+33	layout	Statement column	statement references printed as coloured hyperlinks	written as plain text
+34	layout	top of page	the table header row "Statement / Declaration (file) / Status" repeated at the top of the page	the table continues from the previous page; the repeated header is transcribed as a row followed by \midrule, and the table is closed here with \bottomrule
+34	layout	table rows	multi-line declaration cells	each printed line of a cell is given its own table row with empty first and third cells
+35	layout	heading "References"	References (small caps, centered)	not written as \Section; the thebibliography environment prints its own "References" heading
+35	layout	page start	C where the paper cites the literature instead); ...	continues the paragraph begun on the previous page ("(code S, or"); no environment taken as open
+35	layout	file and declaration names	typewriter names (e.g. RoI/BlowupFlatBaseChange/)	written with \texttt; underscores escaped as \_
+36	layout	end of bibliography	the bibliography ends on this last page	closed the thebibliography environment opened on an earlier page
