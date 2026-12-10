@@ -5,15 +5,20 @@ Lean proof of resolution of singularities and semistable reduction in positive a
 38,409 files). The proof came with five PDF expositions, which an LLM wrote from the Lean code. Bhatt and Kollár make no mathematical
 claim of their own and do not vouch for the expositions. Only the PDFs were published.
 
-This repository holds editable LaTeX for the five expositions, made from the PDFs.
+This repository holds editable LaTeX (and compiled PDFs built from this LaTeX) for the five initial expositions.
 
-| LaTeX | PDF on the page above | Pages |
-|---|---|---|
-| [`tex/overview.tex`](tex/overview.tex) | overview.pdf | 105 |
-| [`tex/res-local-uniformization.tex`](tex/res-local-uniformization.tex) | res-local-uniformization.pdf | 52 |
-| [`tex/res-varieties.tex`](tex/res-varieties.tex) | res-varieties.pdf | 158 |
-| [`tex/res-quasi-excellent.tex`](tex/res-quasi-excellent.tex) | res-quasi-excellent.pdf | 36 |
-| [`tex/res-F-finite.tex`](tex/res-F-finite.tex) | res-F-finite.pdf | 116 |
+| LaTeX | Compiled PDF (from this LaTeX) | Original PDF on Bhatt's page | Pages |
+|---|---|---|---:|
+| [`tex/overview.tex`](tex/overview.tex) | [`tex/overview.pdf`](tex/overview.pdf) | `overview.pdf` | 105 |
+| [`tex/res-local-uniformization.tex`](tex/res-local-uniformization.tex) | [`tex/res-local-uniformization.pdf`](tex/res-local-uniformization.pdf) | `res-local-uniformization.pdf` | 52 |
+| [`tex/res-varieties.tex`](tex/res-varieties.tex) | [`tex/res-varieties.pdf`](tex/res-varieties.pdf) | `res-varieties.pdf` | 158 |
+| [`tex/res-quasi-excellent.tex`](tex/res-quasi-excellent.tex) | [`tex/res-quasi-excellent.pdf`](tex/res-quasi-excellent.pdf) | `res-quasi-excellent.pdf` | 36 |
+| [`tex/res-F-finite.tex`](tex/res-F-finite.tex) | [`tex/res-F-finite.pdf`](tex/res-F-finite.pdf) | `res-F-finite.pdf` | 116 |
+
+## Related work
+
+- **Human-readable proofs of the mechanisms left to the Lean:** see [`resolution-of-singularities-workbench` (WB-0165 v0.2)](https://github.com/KokunoYumeto/resolution-of-singularities-workbench/tree/main/work/WB-0165/v0.2), which holds the 1,496-page working volume, 17 standalone topic/in-progress partial PDFs, 28 component PDFs, and 4 cross-model proof packs.
+- **Subsequent expositions posted on Bhatt's page after 6 December 2026** (mixed characteristic over complete local rings, semistable reduction over DVRs/curves, large characteristic, and foliations in characteristic 0) are listed at <https://www.math.ias.edu/~bhatt/resolutions/index.html> and have not yet been converted to LaTeX here.
 
 ## How it was made
 
