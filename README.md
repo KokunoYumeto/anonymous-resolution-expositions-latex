@@ -46,7 +46,7 @@ The other pages are the same in both PDFs, and their LaTeX is that of the 6 Dece
 
 ## Related work
 
-- **Human-readable proofs of the mechanisms left to the Lean:** see [`resolution-of-singularities-workbench` (WB-0165 v0.2)](https://github.com/KokunoYumeto/resolution-of-singularities-workbench/tree/main/work/WB-0165/v0.2), which holds the 1,496-page working volume, 17 standalone topic/in-progress partial PDFs, 28 component PDFs, and 4 cross-model proof packs.
+- **Human-readable proofs of the mechanisms left to the Lean:** see [`resolution-of-singularities-workbench` (WB-0165 v0.4)](https://github.com/KokunoYumeto/resolution-of-singularities-workbench/tree/main/work/WB-0165/v0.4), a working monograph of 2,218 pages in six books (10 December 2026, workbench commit `4160b6a9`). It comes with standalone PDFs of each book, a readers' guide, a register of definitions and conventions, and the nine expositions of this repository regrouped in three companion volumes. The earlier version, [v0.2](https://github.com/KokunoYumeto/resolution-of-singularities-workbench/tree/main/work/WB-0165/v0.2), holds the 1,496-page working volume, 17 standalone topic/in-progress partial PDFs, 28 component PDFs, and 4 cross-model proof packs.
 
 ## How it was made
 
