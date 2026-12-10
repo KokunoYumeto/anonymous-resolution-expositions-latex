@@ -29,12 +29,23 @@
     \tl_replace_all:Nnn \l__drop_tt_tl {.} {.\allowbreak}
     \tl_replace_all:Nnn \l__drop_tt_tl {\_} {\_\allowbreak}
     \tl_replace_all:Nnn \l__drop_tt_tl {/} {/\allowbreak}
+    \regex_replace_all:nnN { ([a-z])([A-Z]) } { \1 \c{allowbreak} \2 } \l__drop_tt_tl
     \exp_args:NV \__drop_orig_texttt:n \l__drop_tt_tl
   }
 \ExplSyntaxOff
 \renewcommand{\SourcePage}[1]{\ifinner\else\ifvmode\else\leavevmode\fi\marginpar{\footnotesize\textsf{[p.\,#1]}}\fi\phantomsection\label{srcpage:#1}\ignorespaces}
 \setlength{\emergencystretch}{4em}
 \tolerance=2000
+\setlist[description]{style=unboxed}
+\usepackage{adjustbox}
+\usepackage{xltabular}
+\makeatletter
+\let\drop@tikzcd\tikzcd
+\let\drop@endtikzcd\endtikzcd
+\renewenvironment{tikzcd}{\begin{adjustbox}{max width=\linewidth}\drop@tikzcd}{\drop@endtikzcd\end{adjustbox}}
+\makeatother
+\renewcommand{\TocLine}[3]{\par\noindent\begin{minipage}[t]{\dimexpr\linewidth-3em\relax}\raggedright\ifx\relax#1\relax\else#1\quad\fi#2\end{minipage}\hfill\makebox[2.5em][r]{#3}\par}
+\tolerance=9999
 \begin{document}
 
 % ===== page 1 =====
@@ -4098,82 +4109,82 @@ instance. The formal proof of Theorem SC is not reproduced or reviewed in these 
 
 \medskip
 \noindent{\small
-\begin{tabular}{@{}lll@{}}
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash\hspace{0pt}}X>{\raggedright\arraybackslash\hspace{0pt}}Xl@{}}
 \toprule
 Statement & Declaration & Status \\
-\midrule
+\midrule\endfirsthead
 \multicolumn{3}{@{}l}{\ \textbf{Section 1}} \\
 Thm. 1.1 \texttt{main} & \texttt{SchemeModels.LogResolutionOfSeparatedFiniteTypeSchemes} & R$^*$ \\
 Thm. 1.2 \texttt{L} & \texttt{existsNormalizedBlowupRegularSnc\_of\_localRefinement} & R \\
-Thm. 1.3 \texttt{OB} & \texttt{SingleBlowup.BlowupResolutions.ResolutionByOneBlowup} & R/N \\
-Thm. 1.4 \texttt{PR} & \texttt{ExistsPrincipalization} & R/N \\
-Thm. 1.5 \texttt{ER} & \texttt{ExistsEmbeddedResolution} & R/N \\
+Thm. 1.3 \texttt{OB} & \texttt{SingleBlowup.BlowupResolutions.ResolutionByOneBlowup} & R/\allowbreak{}N \\
+Thm. 1.4 \texttt{PR} & \texttt{ExistsPrincipalization} & R/\allowbreak{}N \\
+Thm. 1.5 \texttt{ER} & \texttt{ExistsEmbeddedResolution} & R/\allowbreak{}N \\
 Thm. 1.6 \texttt{R} & \texttt{localRefinementUpToDim} & R \\
 \multicolumn{3}{@{}l}{\ \textbf{Section 2}} \\
 Lemma 2.1 \texttt{models} & \texttt{LocalAlgebraInputs} & N \\
 Lemma 2.3 \texttt{graded} & \texttt{TorusGrading} & R$^*$/N \\
 Lemma 2.4 \texttt{dom} & \texttt{ValuativeCriterion.test} & R \\
-Prop. 2.6 \texttt{nbl} & \texttt{NormalizedBlowupIsVariety} & R/R$^*$/C/S/N \\
+Prop. 2.6 \texttt{nbl} & \texttt{NormalizedBlowupIsVariety} & R/\allowbreak{}R$^*$/C/\allowbreak{}S/\allowbreak{}N \\
 Prop. 2.7 \texttt{points} & \texttt{SeminormPointProperties.cen\_val} & R$^*$/N \\
-Thm. 2.8 \texttt{link} & \texttt{ValuationSpaceCompact} & R/C/N \\
+Thm. 2.8 \texttt{link} & \texttt{ValuationSpaceCompact} & R/\allowbreak{}C/\allowbreak{}N \\
 \multicolumn{3}{@{}l}{\ \textbf{Section 3}} \\
-Thm. 3.4 \texttt{chart} & \texttt{monomialsLinearIndependent\_of\_dimensionFormula} & R/R$^*$/N \\
+Thm. 3.4 \texttt{chart} & \texttt{monomialsLinearIndependent\_of\_dimensionFormula} & R/\allowbreak{}R$^*$/N \\
 Cor. 3.5 \texttt{goodopen} & \texttt{GoodLocusIsOpen} & R$^*$ \\
 Lemma 3.6 \texttt{s03-weights} & \texttt{exists\_finsupp\_sum\_coeff\_prodOneAddXZPow\_eq\_ite} & N \\
 Thm. 3.7 \texttt{taylor} & \texttt{LogChartTaylorExistsUnique} & R \\
-Lemma 3.9 \texttt{s03-completion} & \texttt{MonomialUnitExponentZero} & R/N \\
+Lemma 3.9 \texttt{s03-completion} & \texttt{MonomialUnitExponentZero} & R/\allowbreak{}N \\
 Thm. 3.10 \texttt{monomial} & \texttt{TaylorStableIdealMonomial} & R$^*$ \\
-Prop. 3.11 \texttt{monomials} & \texttt{MonoidMonomialsAreMonomial} & R/R$^*$/N \\
+Prop. 3.11 \texttt{monomials} & \texttt{MonoidMonomialsAreMonomial} & R/\allowbreak{}R$^*$/N \\
 Prop. 3.12 \texttt{reparam} & \texttt{TaylorMapUniqueUpToReparametrization} & R \\
-Cor. 3.13 \texttt{tc} & \texttt{IsTaylorCoeffIdealAt} & R/N \\
-Prop. 3.14 \texttt{logblowup} & \texttt{LogBlowupPointReparametrization} & R/N \\
-Thm. 3.15 \texttt{toric} & \texttt{ToricResolution} & C/N \\
+Cor. 3.13 \texttt{tc} & \texttt{IsTaylorCoeffIdealAt} & R/\allowbreak{}N \\
+Prop. 3.14 \texttt{logblowup} & \texttt{LogBlowupPointReparametrization} & R/\allowbreak{}N \\
+Thm. 3.15 \texttt{toric} & \texttt{ToricResolution} & C/\allowbreak{}N \\
 \multicolumn{3}{@{}l}{\ \textbf{Section 4}} \\
 Lemma 4.2 \texttt{dist} & \texttt{CoeffSpanProperties} & R \\
-Lemma 4.3 \texttt{preserve} & \texttt{CoeffPreservationProperties} & R/R$^*$/N \\
-Prop. 4.4 \texttt{logsub} & \texttt{LogSubmersiveTaylorSubstitution} & R/N \\
+Lemma 4.3 \texttt{preserve} & \texttt{CoeffPreservationProperties} & R/\allowbreak{}R$^*$/N \\
+Prop. 4.4 \texttt{logsub} & \texttt{LogSubmersiveTaylorSubstitution} & R/\allowbreak{}N \\
 Lemma 4.8 \texttt{ring} & \texttt{coeffSpan\_expansionOfList} & R$^*$ \\
 Lemma 4.11 \texttt{orbit} & \texttt{CoeffPreservationProperties.ff} & N \\
 Prop. 4.12 \texttt{descent} & \texttt{GoodDescendsFromGenericTranslate} & N \\
 Cor. 4.13 \texttt{s04-tstable} & \texttt{GoodLocusIsOpen} & R$^*$ \\
 Thm. 4.15 \texttt{gauss} & \texttt{GaussPointUnique} & R$^*$ \\
 Thm. 4.17 \texttt{stable} & \texttt{StableIdealClosureProperties} & R$^*$/N \\
-Thm. 4.18 \texttt{sep} & \texttt{GaussPointSeparation} & R/R$^*$/N \\
+Thm. 4.18 \texttt{sep} & \texttt{GaussPointSeparation} & R/\allowbreak{}R$^*$/N \\
 Prop. 4.19 \texttt{invpts} & \texttt{isInvariantPoint\_of\_radical\_eq\_nonunits} & R \\
 Lemma 4.20 \texttt{s04-carrier} & \texttt{CarrierBaseChange} & R$^*$ \\
 Thm. 4.21 \texttt{lift} & \texttt{ChainLiftsToBlowup} & R$^*$ \\
 Prop. 4.22 \texttt{stablecalc} & \texttt{IsStableUnderIdealOps} & R$^*$ \\
 Prop. 4.23 \texttt{extstable} & \texttt{ExtendStrictlyStableIdeal} & R \\
 \multicolumn{3}{@{}l}{\ \textbf{Section 5}} \\
-\end{tabular}}
+\end{xltabular}}
 %OPEN:
 
 % ===== page 136 =====
 %CONT:
 \SourcePage{136}
 \begin{center}
-\begin{tabular}{p{1.85in}ll}
+\begin{xltabular}{\linewidth}{>{\hspace{0pt}}p{1.85in}>{\raggedright\arraybackslash\hspace{0pt}}Xl}
 \toprule
 Statement & Declaration & Status\\
-\midrule
+\midrule\endfirsthead
 Lemma 5.3 \texttt{centres} & \texttt{CenterPrincipalityOpennessProperties} & N\\
-Lemma 5.4 \texttt{bs} & \texttt{TaylorMapComputesDerivNormAndBallSup} & R/R$^*$/S/N\\
+Lemma 5.4 \texttt{bs} & \texttt{TaylorMapComputesDerivNormAndBallSup} & R/\allowbreak{}R$^*$/S/\allowbreak{}N\\
 Prop.\ 5.6 \texttt{gausschar} & \texttt{IdealDominationProperties.gauss} & R\\
 Lemma 5.7 \texttt{ops} & \texttt{see.ops} & R\\
 Prop.\ 5.8 \texttt{twoimpl} & \texttt{cn.pr\_see} & R\\
-Prop.\ 5.10 \texttt{step} & \texttt{IsMonomialBlowupStep} & R/N\\
+Prop.\ 5.10 \texttt{step} & \texttt{IsMonomialBlowupStep} & R/\allowbreak{}N\\
 Lemma 5.11 \texttt{transfer} & \texttt{ResolutionHypotheses.modelBoundsTaylorNorm\_trans} & R\\
 Prop.\ 5.12 \texttt{trans} & \texttt{modelBoundsTaylorNorm\_trans} & R\\
-Prop.\ 5.13 \texttt{refine} & \texttt{exists\_isLogRefinement\_common\_center} & R/R$^*$\\
+Prop.\ 5.13 \texttt{refine} & \texttt{exists\_isLogRefinement\_common\_center} & R/\allowbreak{}R$^*$\\
 Lemma 5.14 \texttt{s05-characters} & \texttt{CoeffPreservationProperties.kmono} & N\\
-Lemma 5.17 \texttt{codwitness} & \texttt{CodimLEOfCodAt} & R/N\\
-Prop.\ 5.18 \texttt{codbounds} & \texttt{codimLeDimAddRank\_of\_trdegResidueEqEffPlusRank} & R/N\\
-Prop.\ 5.20 \texttt{cod0} & \texttt{DetectsOfCodimZero} & R/N\\
+Lemma 5.17 \texttt{codwitness} & \texttt{CodimLEOfCodAt} & R/\allowbreak{}N\\
+Prop.\ 5.18 \texttt{codbounds} & \texttt{codimLeDimAddRank\_of\_trdegResidueEqEffPlusRank} & R/\allowbreak{}N\\
+Prop.\ 5.20 \texttt{cod0} & \texttt{DetectsOfCodimZero} & R/\allowbreak{}N\\
 \multicolumn{3}{l}{\textbf{Section 6}}\\
-Prop.\ 6.2 \texttt{cube} & \texttt{ExistsCube} & S/N\\
+Prop.\ 6.2 \texttt{cube} & \texttt{ExistsCube} & S/\allowbreak{}N\\
 Prop.\ 6.3 \texttt{loc} & \texttt{ExistsLocalization} & R$^*$\\
 Prop.\ 6.4 \texttt{derideals} & \texttt{ExistsStableIdealNormEq} & R\\
-Prop.\ 6.6 \texttt{ball} & \texttt{ExistsBallFamilyExtension} & R/N\\
+Prop.\ 6.6 \texttt{ball} & \texttt{ExistsBallFamilyExtension} & R/\allowbreak{}N\\
 Lemma 6.7 \texttt{s06-append} & \texttt{RankInAppendTranscendental} & N\\
 Thm.\ 6.8 \texttt{drop} & \texttt{BallFamilyCodimLE} & R\\
 \multicolumn{3}{l}{\textbf{Section 7}}\\
@@ -4181,15 +4192,15 @@ Lemma 7.2 \texttt{chartcomp} & \texttt{ChartOfImageComesFromChart} & N\\
 Prop.\ 7.3 \texttt{hinge} & \texttt{ChartComesFromInvariantBlowup} & R\\
 Prop.\ 7.4 \texttt{preserved} & \texttt{StableIdealOfPreservedIdeal} & R\\
 Cor.\ 7.5 \texttt{keptregular} & \texttt{KeptRegularComesFromStableModel} & R\\
-Prop.\ 7.7 \texttt{gaussext} & \texttt{IsGaussExtension} & R/S\\
-Thm.\ 7.8 \texttt{cubegauss} & \texttt{CubeGaussPoints} & R/N\\
-Lemma 7.9 \texttt{s07-}\linebreak\texttt{gausspointdata} & \texttt{CentredPointDataAtGaussPoint} & R/N\\
+Prop.\ 7.7 \texttt{gaussext} & \texttt{IsGaussExtension} & R/\allowbreak{}S\\
+Thm.\ 7.8 \texttt{cubegauss} & \texttt{CubeGaussPoints} & R/\allowbreak{}N\\
+Lemma 7.9 \texttt{s07-}\linebreak\texttt{gausspointdata} & \texttt{CentredPointDataAtGaussPoint} & R/\allowbreak{}N\\
 Lemma 7.10 \texttt{radiicont} & \texttt{GaussNormsContinuousAndCentersFinite} & R\\
-Prop.\ 7.11 \texttt{axes} & \texttt{BallIsProductOfAxes} & R/S\\
-Thm.\ 7.12 \texttt{cells} & \texttt{CellDecompositionExists} & R/S\\
+Prop.\ 7.11 \texttt{axes} & \texttt{BallIsProductOfAxes} & R/\allowbreak{}S\\
+Thm.\ 7.12 \texttt{cells} & \texttt{CellDecompositionExists} & R/\allowbreak{}S\\
 Prop.\ 7.13 \texttt{toric} & \texttt{ToricRefinementExists} & N\\
-Prop.\ 7.15 \texttt{push} & \texttt{BallGaussPointProperties} & R/N\\
-Prop.\ 7.16 \texttt{orbitdescent} & \texttt{PreservesCoeffsDescendsToSpecialization} & R/N\\
+Prop.\ 7.15 \texttt{push} & \texttt{BallGaussPointProperties} & R/\allowbreak{}N\\
+Prop.\ 7.16 \texttt{orbitdescent} & \texttt{PreservesCoeffsDescendsToSpecialization} & R/\allowbreak{}N\\
 \multicolumn{3}{l}{\textbf{Section 8}}\\
 Thm.\ 8.4 \texttt{patching} & \texttt{existsSeeingModelOfInputs} & R\\
 Lemma 8.5 \texttt{s08-levels} & \texttt{exists\_between\_hasWalls\_succ\_level} & R\\
@@ -4208,15 +4219,15 @@ Lemma 9.5 \texttt{translate} & \texttt{localRefinement\_frame\_empty} & R\\
 Prop.\ 9.6 \texttt{abh} & \texttt{abhyankarInequalityForAllFrames\_of\_localAlgebraInputs} & R\\
 Lemma 9.7 \texttt{s09-sums} & \texttt{le\_of\_isPrincipalSubmodule} & R$^*$\\
 Prop.\ 9.8 \texttt{glue} & \texttt{ResolutionHypotheses.GlueIdealsAcrossOverlap} & R$^*$\\
-Prop.\ 9.10 \texttt{wall} & \texttt{wallIsInvariantOpen} & R/N\\
-Lemma 9.12 \texttt{s09-eqchart} & \texttt{ExistsTorificationData} & R/N\\
+Prop.\ 9.10 \texttt{wall} & \texttt{wallIsInvariantOpen} & R/\allowbreak{}N\\
+Lemma 9.12 \texttt{s09-eqchart} & \texttt{ExistsTorificationData} & R/\allowbreak{}N\\
 Prop.\ 9.13 \texttt{torif} & \texttt{ExistsWallTorification} & R$^*$\\
 Prop.\ 9.14 \texttt{wallquot} & \texttt{ExistsWallQuotient} & R$^*$\\
 Lemma 9.15 \texttt{s09-weights} & \texttt{TorusWeightIsMonomial} & R\\
 Prop.\ 9.17 \texttt{slices} & \texttt{isSlice\_of\_isWallModelSequence} & R\\
 Prop.\ 9.18 \texttt{slicing} & \texttt{ExistsSimultaneousSlices} & R\\
 \multicolumn{3}{l}{\textbf{Section 10}}\\
-\end{tabular}
+\end{xltabular}
 \end{center}
 %OPEN:
 
@@ -4225,10 +4236,10 @@ Prop.\ 9.18 \texttt{slicing} & \texttt{ExistsSimultaneousSlices} & R\\
 \SourcePage{137}
 \begin{center}
 \small
-\begin{tabular}{@{}p{4.3cm}ll@{}}
+\begin{xltabular}{\linewidth}{@{}>{\hspace{0pt}}p{4.3cm}>{\raggedright\arraybackslash\hspace{0pt}}Xl@{}}
 \toprule
 Statement & Declaration & Status \\
-\midrule
+\midrule\endfirsthead
 Prop. 10.2 \texttt{gamma} & \texttt{ExistsGammaRadius} & R$^*$ \\
 Prop. 10.3 \texttt{lambda} & \texttt{ExistsLambdaRadius} & R$^*$ \\
 Prop. 10.5 \texttt{round} & \texttt{ExistsRoundDecreasingCodim} & R$^*$ \\
@@ -4237,7 +4248,7 @@ Prop. 10.8 \texttt{porstep} & \texttt{PointwiseOrderReductionInduction} & R$^*$ 
 Prop. 10.9 \texttt{in6} & \texttt{ExistsPatchingFamilyOfLowerCodim} & R \\
 Prop. 10.11 \texttt{in7} & \texttt{ExistsModelOnAnnulusOfLowerCodim} & R \\
 \multicolumn{3}{@{}l}{\textbf{Section 11}} \\
-Lemma 11.1 \texttt{anti} & \texttt{TubeTopology.cont} & R/R$^*$/N \\
+Lemma 11.1 \texttt{anti} & \texttt{TubeTopology.cont} & R/\allowbreak{}R$^*$/N \\
 Lemma 11.2 \texttt{latticerank} & \texttt{card\_le\_latticeRank\_of\_linearIndependent\_log} & R \\
 Lemma 11.3 \texttt{s11-natural} & \texttt{ExistsLogResolutionGoodLocus} & R$^*$ \\
 Lemma 11.4 \texttt{s11-extmono} & \texttt{MonomialIdealProperties} & N \\
@@ -4245,9 +4256,9 @@ Thm. 11.6 \texttt{closureframe} & \texttt{ExistsRestrictionToClosure} & R$^*$ \\
 Lemma 11.8 \texttt{rankdrop} & \texttt{resolutionFrameOfCutStratum} & R \\
 Thm. 11.9 \texttt{closurecod} & \texttt{CodimLEOfRestriction} & R$^*$/N \\
 Cor. 11.10 \texttt{closureR} & \texttt{ResolutionFrameOfCutStratum} & R \\
-Prop. 11.11 \texttt{s11-transport} & \texttt{StableIdealsRestrictAndPullBack} & R/R$^*$ \\
+Prop. 11.11 \texttt{s11-transport} & \texttt{StableIdealsRestrictAndPullBack} & R/\allowbreak{}R$^*$ \\
 Thm. 11.12 \texttt{wlift} & \texttt{SncOfFiniteCoverBlowup} & R$^*$ \\
-Lemma 11.13 \texttt{s11-chart} & \texttt{ExistsChartBlowupSnc} & R/N \\
+Lemma 11.13 \texttt{s11-chart} & \texttt{ExistsChartBlowupSnc} & R/\allowbreak{}N \\
 Lemma 11.14 \texttt{s11-ident} & \texttt{NormalizedBlowupChartEqAdjoinPow} & N \\
 Lemma 11.15 \texttt{s11-}\newline\texttt{chartclosure} & \texttt{ChartBlowupGeneratesClosureIdeal} & R \\
 Lemma 11.16 \texttt{s11-cramer} & \texttt{ConormalGenOfDeltaPrincipal} & R \\
@@ -4262,8 +4273,8 @@ Thm. LU & \texttt{strong\_embedded\_local\_uniformization} & I \\
 Thm. SC & \texttt{ExistsStableChartAdaptedToAxes} & I \\
 Lemma 12.2 \texttt{torusgauss} & \texttt{GaussBoundOfTorusInvariant} & R$^*$ \\
 Prop. 12.3 \texttt{gaussLM} & \texttt{LocalUniformizationGaussExtension} & R$^*$/N \\
-Prop. 12.5 \texttt{large} & \texttt{LargeAndComplete} & C/N \\
-Prop. 12.9 \texttt{dict} & \texttt{imageField\_properties\_of\_torusInvariantData} & R/R$^*$/S/N \\
+Prop. 12.5 \texttt{large} & \texttt{LargeAndComplete} & C/\allowbreak{}N \\
+Prop. 12.9 \texttt{dict} & \texttt{imageField\_properties\_of\_torusInvariantData} & R/\allowbreak{}R$^*$/S/\allowbreak{}N \\
 Prop. 12.10 \texttt{F1} & \texttt{VisibleCoordinateChartsOnGaussExtension} & R \\
 Prop. 12.11 \texttt{F2} & \texttt{ExistsRegularAtMultiGaussExtension} & R \\
 \multicolumn{3}{@{}l}{\textbf{Section 13}} \\
@@ -4274,7 +4285,7 @@ Thm. 13.5 \texttt{prepared} & \texttt{ExistsPreparedChartSeeing} & R$^*$ \\
 Prop. 13.6 \texttt{MG2} & \texttt{ExistsGaussExtensionLiftOfRadiusPow} & R \\
 Prop. 13.7 \texttt{MG4} & \texttt{ExistsLiftToGaussExtension} & R \\
 Prop. 13.8 \texttt{MG5} & \texttt{ExistsRegularDescendingFromPushed} & R \\
-Prop. 13.9 \texttt{MG} & \texttt{ExistsStableChartAtMultiGaussExtension} & R/R$^*$/C/N \\
+Prop. 13.9 \texttt{MG} & \texttt{ExistsStableChartAtMultiGaussExtension} & R/\allowbreak{}R$^*$/C/\allowbreak{}N \\
 Lemma 13.11 \texttt{charttoideal} & \texttt{HasCubeModelSeeing} & R$^*$ \\
 Lemma 13.12 \texttt{cubetobase} & \texttt{ExistsModelNearClassOfCube} & R$^*$ \\
 Thm. 13.13 \texttt{in9} & \texttt{Cubes.HasLocalDominatingModelsUpToDim} & R$^*$ \\
@@ -4286,43 +4297,42 @@ Prop. 14.6 \texttt{s14-reduction} & \texttt{existsLocalRadiusModelUpToDim\_of\_c
 Lemma 14.7 \texttt{s14-gauss} & \texttt{BoundednessLiftsToBlowup.up} & R \\
 Lemma 14.8 \texttt{s14-bounded} & \texttt{BoundednessLiftsToBlowup.up} & R \\
 Lemma 14.9 \texttt{ball} & \texttt{ConstantNormIffBallInUnitBall} & R \\
-Lemma 14.10 \texttt{s14-B} & \texttt{toFun\_le\_and\_ballIn\_iff\_of\_monomial\_ratio} & R/N \\
+Lemma 14.10 \texttt{s14-B} & \texttt{toFun\_le\_and\_ballIn\_iff\_of\_monomial\_ratio} & R/\allowbreak{}N \\
 Lemma 14.11 \texttt{s14-A} & \texttt{hasTaylorRadiusFormula\_of\_isPrincipalAtCenter} & R \\
 Prop. 14.12 \texttt{s14-skeleton} & \texttt{cubeConclusionOfInvariantUnderUnitBall\_of\_gaussExtension} & R \\
-\end{tabular}
+\end{xltabular}
 \end{center}
 %OPEN:
 
 % ===== page 138 =====
 %CONT:
 \SourcePage{138}
-\noindent
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}p{0.55\linewidth}l@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash\hspace{0pt}}p{0.30\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.55\linewidth}l@{}}
 \toprule
 Statement & Declaration & Status\\
-\midrule
-Prop. 14.14 \texttt{s14-product} & \texttt{existsGoodModelOnProductCube\_of\_perfectBaseField} & R/R$^*$/N\\
-Prop. 14.17 \texttt{s14-dira} & \texttt{directionConclusionOfInvariantBall\_of\_toricRefinement} & R/C/N\\
-Prop. 14.18 \texttt{s14-dirb} & \texttt{directionConclusionOfNotInvariantBall\_of\_ballIsProductOf\allowbreak Axes} & R/S/N\\
+\midrule\endfirsthead
+Prop. 14.14 \texttt{s14-product} & \texttt{existsGoodModelOnProductCube\_of\_perfectBaseField} & R/\allowbreak{}R$^*$/N\\
+Prop. 14.17 \texttt{s14-dira} & \texttt{directionConclusionOfInvariantBall\_of\_toricRefinement} & R/\allowbreak{}C/\allowbreak{}N\\
+Prop. 14.18 \texttt{s14-dirb} & \texttt{directionConclusionOfNotInvariantBall\_of\_ballIsProductOf\allowbreak Axes} & R/\allowbreak{}S/\allowbreak{}N\\
 Prop. 14.19 \texttt{s14-cubemodel} & \texttt{ExistsCubeModel} & R$^*$/N\\
 \multicolumn{3}{@{}l}{\textbf{Section 16}}\\
-Prop. 16.1 \texttt{ge1} & \texttt{SchemeModels.RegularNormalCrossingsModelOfInitialFrame} & R/R$^*$/C\\
+Prop. 16.1 \texttt{ge1} & \texttt{SchemeModels.RegularNormalCrossingsModelOfInitialFrame} & R/\allowbreak{}R$^*$/C\\
 Lemma 16.2 \texttt{ge2} & \texttt{exists\_principal\_model\_regular\_iff\_off\_ideal} & R$^*$/C\\
-Lemma 16.3 \texttt{s16-blowups} & \texttt{ConductorContainsPow} & C/N\\
+Lemma 16.3 \texttt{s16-blowups} & \texttt{ConductorContainsPow} & C/\allowbreak{}N\\
 Prop. 16.4 \texttt{ge3} & \texttt{LogResolution.SingleBlowupResolution.exists\_blowup\_le\_of\_\allowbreak normalizedBlowup\_isRegular} & R$^*$\\
 \multicolumn{3}{@{}l}{\textbf{Section 17}}\\
 Lemma 17.1 \texttt{s17-stage} & \texttt{StageNormalizedBlowup} & R\\
-Lemma 17.2 \texttt{s17-components} & \texttt{exists\_generic\_points\_of\_reduced\_ideal} & R/C\\
+Lemma 17.2 \texttt{s17-components} & \texttt{exists\_generic\_points\_of\_reduced\_ideal} & R/\allowbreak{}C\\
 Prop. 17.3 \texttt{s17-sep} & \texttt{SeparateCenters} & R\\
 Prop. 17.4 \texttt{s17-cuts} & \texttt{TransverseCutOneCenter} & R\\
-Lemma 17.5 \texttt{s17-coords} & \texttt{FreeOfLogChartNonUnits} & R/N\\
+Lemma 17.5 \texttt{s17-coords} & \texttt{FreeOfLogChartNonUnits} & R/\allowbreak{}N\\
 Prop. 17.6 \texttt{s17-dil} & \texttt{DilatationPreservesTransverseCut} & R$^*$/N\\
 Prop. 17.7 \texttt{s17-logblowup} & \texttt{TransverseCutOfLocalBlowup} & R$^*$\\
 Prop. 17.8 \texttt{s17-nc} & \texttt{NormalCrossingsTransverseCut} & R\\
 Thm. 17.9 \texttt{s17-model} & \texttt{EmbeddedResolutionOfModel} & R\\
 Cor. 17.10 \texttt{s17-exact} & --- & N\\
 \bottomrule
-\end{tabular}
+\end{longtable}
 
 \medskip
 Inputs (status I) are Theorems LU and SC.
@@ -4337,19 +4347,19 @@ This appendix lists, for every numbered statement, definition, example and remar
 
 \begin{center}
 \footnotesize
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.08\linewidth}>{\raggedright\arraybackslash}p{0.56\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash\hspace{0pt}}p{0.08\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.56\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.3\linewidth}@{}}
 \toprule
 Statement & Declarations and files & Relation of the printed proof to the formalization \\
-\midrule
+\midrule\endfirsthead
 \textbf{Section 1} & & \\
 1.1 & statement \texttt{SchemeModels.\allowbreak LogResolutionOfSeparatedFiniteTypeSchemes} (\texttt{SchemeModels/\allowbreak LogResolutionProperties.lean} l.18), theorem \texttt{forall\_logResolutionOfSeparatedFiniteTypeSchemes} (\texttt{SR/\allowbreak LocalRefinement/\allowbreak ResolutionOverPerfectFields.lean} l.93): exact; headline \texttt{Desingularization.\allowbreak ResolutionOverPerfectField} (\texttt{Desingularization/\allowbreak ResolutionOverPerfectFields.lean} l.14; proof \texttt{resolutionOverPerfectField}, \texttt{LocalRefinement/\allowbreak ResolutionOverPerfectFields.lean} l.134): first part only; proof of the log form \texttt{exists\_logResolution\_\allowbreak of\_functionFieldModel} (\texttt{LogResolutionOfModels.lean} l.24) & R* (read in full; deduced here from Thm 1.2) \\
-1.2 & \texttt{existsNormalizedBlowupRegularSnc\_of\_localRefinement} (\texttt{RegularSncBlowups/\allowbreak NormalizedBlowupFromLocalRefinement.lean} l.118), twin \texttt{existsNormalizationIdealRegularSnc\_of\_\allowbreak localRefinement} (\texttt{GlobalNormalizedBlowups/\allowbreak NormalizationIdealRegularSnc.lean} l.210); formal statement \texttt{ExistsNormalizedBlowupRegularSncOfTrdegLE} (for arbitrary I\_0), which exists in two copies with the same proof & R \\
+1.2 & \texttt{existsNormalizedBlowupRegularSnc\_of\_localRefinement} (\texttt{RegularSncBlowups/\allowbreak NormalizedBlowupFromLocalRefinement.lean} l.118), twin \texttt{existsNormalizationIdealRegularSnc\_of\_\allowbreak localRefinement} (\texttt{GlobalNormalizedBlowups/\allowbreak NormalizationIdealRegularSnc.lean} l.210); formal statement \texttt{ExistsNormalizedBlowupRegularSncOfTrdegLE} (for arbitrary I\_\allowbreak{}0), which exists in two copies with the same proof & R \\
 1.3 & \texttt{SingleBlowup.\allowbreak BlowupResolutions.\allowbreak ResolutionByOneBlowup} (\texttt{Desingularization/\allowbreak StatementDefinitionsSupplement.lean} l.90), \texttt{resolutionByOneBlowup\_of\_existsStableChart} (\texttt{RegularSncBlowups/\allowbreak ResolutionByOneBlowupFromStableCharts.lean} l.51); the formal proof is an implication from the stable chart theorem and is never applied; the unconditional statement would be a one-term application of it to \texttt{FormalFlows.\allowbreak existsStableChartAdaptedToAxesInAllAmbients} & first sentence R; the moreover clauses (exact support of the centre, Reg X is the largest open subset over which pi is an isomorphism, snc preimage of Sing X) N, not part of the formal statement \\
 1.4 & \texttt{ExistsPrincipalization} (\texttt{EmbeddedResolutionAndPrincipalization.lean} l.19), \texttt{existsPrincipalization\_of\_hasRatioRegionExtension} (\texttt{PrincipalizationFromRatioRegions.lean} l.117); \texttt{isMonomialAt\_of\_snc\_of\_principal} (\texttt{MonomialIdealsAtPoints.lean} l.112); the formal centre satisfies V(a) contained in V(I), the construction gives equality & R; monomiality step N (factoriality; Lean skimmed) \\
 1.5 & \texttt{ExistsEmbeddedResolution} (\texttt{EmbeddedResolutionAndPrincipalization.lean} l.33), proof \texttt{Desingularization.\allowbreak existsEmbeddedResolution} (\texttt{LR/\allowbreak EmbeddedResolution.lean} l.154); clause (b) of the formal statement is set-theoretic & R; (b) ideal-theoretic form N; moreover clause N, not in the formal statement \\
-1.6 & \texttt{localRefinementUpToDim (h : SC)} (PositiveCharacteristicResolution/\allowbreak ResolutionInPositiveCharacteristic.lean l.44) $\to$ \texttt{Cubes.\allowbreak localRefinementUpToDim} (LocalDominatingModels/\allowbreak LocalRefinement.lean l.9); induction \texttt{WeakRelativeExtensionInduction.lean} l.29-55; exact formal counterpart with both inputs as hypotheses: \texttt{localRefinementUpToDim\_of\_existsStableChart (h : SC) k p n (hE : HasMonomialChartUniformizationOfTrdegLE k n)} (SR/\allowbreak PositiveCharacteristicResolution/\allowbreak LocalRefinementOfStableCharts.lean l.42); \texttt{localRefinementUpToDim} discharges LU by a closed term & R \\
+1.6 & \texttt{localRefinementUpToDim (h : SC)} (Positive\allowbreak{}Characteristic\allowbreak{}Resolution/\allowbreak Resolution\allowbreak{}In\allowbreak{}Positive\allowbreak{}Characteristic.lean l.44) $\to$ \texttt{Cubes.\allowbreak localRefinementUpToDim} (Local\allowbreak{}Dominating\allowbreak{}Models/\allowbreak Local\allowbreak{}Refinement.lean l.9); induction \texttt{WeakRelativeExtensionInduction.lean} l.29-55; exact formal counterpart with both inputs as hypotheses: \texttt{localRefinementUpToDim\_of\_existsStableChart (h : SC) k p n (hE : HasMonomialChartUniformizationOfTrdegLE k n)} (SR/\allowbreak Positive\allowbreak{}Characteristic\allowbreak{}Resolution/\allowbreak Local\allowbreak{}Refinement\allowbreak{}Of\allowbreak{}Stable\allowbreak{}Charts.lean l.42); \texttt{localRefinementUpToDim} discharges LU by a closed term & R \\
 \bottomrule
-\end{tabular}
+\end{longtable}
 \end{center}
 %OPEN:
 
@@ -4357,17 +4367,17 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 %CONT:
 \SourcePage{140}
 {\footnotesize
-\noindent\begin{tabular}{@{}p{0.75in}p{3.15in}p{2.0in}@{}}
+\begin{longtable}{@{}>{\hspace{0pt}}p{0.75in}>{\hspace{0pt}}p{3.15in}>{\hspace{0pt}}p{2.0in}@{}}
 \toprule
 Statement & Declarations and files & Relation of the printed proof to the formalization \\
-\midrule
+\midrule\endfirsthead
 \textbf{Section 2} & & \\
 2.1 & no scheme side in the Lean; \texttt{LocalAlgebraInputs} package (\texttt{LocalDominatingModels/NormCalculus.lean}), defs in \texttt{NormalizedBlowupModels/ToricLogRegularity.lean} & N \\
 2.2 & \texttt{TorusGrading}, \texttt{TorusInvariantPair} (field \texttt{inv}), \texttt{IsAdmissibleIdeal}, \texttt{IsNormalizedBlowupModel}, \texttt{effectiveDim}, \texttt{torusRank} (\texttt{ToricLogRegularity.lean}) & definition (field \texttt{reg} = X minus V(pi) regular) \\
 2.3 & \texttt{TorusGrading}; \texttt{DegreeZeroField.trdeg\_eq\_eff\_add\_rk} (\texttt{DegreeLatticeBasis.lean}) & R* (trdeg formula R); rest N \\
 2.4 & \texttt{ValuativeCriterion.test}, \texttt{.mem} (\texttt{ValuativeCriterion.lean}, \texttt{IntegralClosureAndIdealSheaves.lean} l.86) & R (helpers S) \\
 2.5 & \texttt{SeminormPoint}, \texttt{HasCenter}, \texttt{tube}, \texttt{idealNorm}, \texttt{link}, \texttt{normTopology} (\texttt{ToricLogRegularity.lean}) & definition (Thuillier language; dictionary 2.7) \\
-2.6 (a) & \texttt{NormalizedBlowupIsVariety} (\texttt{LogBlowupsAndTaylorIdeals.lean} l.22; \texttt{NormalizedBlowupVariety.lean}) & centres R; normality/chart description C (Lean S); T-action by base change N \\
+2.6 (a) & \texttt{NormalizedBlowupIsVariety} (\texttt{LogBlowupsAndTaylorIdeals.lean} l.22; \texttt{NormalizedBlowupVariety.lean}) & centres R; normality/\allowbreak{}chart description C (Lean S); T-action by base change N \\
 2.6 (b) & \texttt{BlowupComposition}, \texttt{NormalizedBlowupComp} (\texttt{NormalizedBlowupComposition.lean}, \texttt{ModelNormalizedBlowupComposition.lean}) & R* \\
 2.6 (c) & \texttt{IntegralClosureEqOfNormEq} (\texttt{IntegralClosureOfIdealNormEq.lean}) & R*; second clause via (e)+2.4: N (Lean \texttt{NormalizedBlowupProperties.icl}, S) \\
 2.6 (d) & \texttt{ClosureExtendsIdeal}, \texttt{ClosureExtensionProperties} (\texttt{ClosureIdealSheaf.lean}, \texttt{ClosureExtension.lean}) & R*; graded argument N \\
@@ -4383,27 +4393,26 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 \textbf{Section 3} & & \\
 3.1 & Lean has no Kato definition; \texttt{LogCoordinates}, \texttt{IsLogRegular}, \texttt{monomials} (\texttt{ToricLogRegularity.lean}) & definition; equivalence 3.4(1) \\
 3.2 & -- & N \\
-3.3 & \texttt{LogCoordinates}, \texttt{IsResidueTranscendenceBasis}, \texttt{IsRegularWithNormalCrossings}, \texttt{monomialSubalgebra} (\texttt{ToricLogRegularity.lean} l.62-82), \texttt{IsEtaleLogChart} (\texttt{LogChartAlgebra/LogCharts.lean} l.26, incl.\ \texttt{MonomialsLinearIndependent}, a\_0 interior) & definition, exact \\
+3.3 & \texttt{LogCoordinates}, \texttt{IsResidueTranscendenceBasis}, \texttt{IsRegularWithNormalCrossings}, \texttt{monomialSubalgebra} (\texttt{ToricLogRegularity.lean} l.62-82), \texttt{IsEtaleLogChart} (\texttt{LogChartAlgebra/LogCharts.lean} l.26, incl.\ \texttt{MonomialsLinearIndependent}, a\_\allowbreak{}0 interior) & definition, exact \\
 3.4 (1) & ``only if'': \texttt{monomialsLinearIndependent\_of\_dimensionFormula} (\texttt{MonomialsIndependentOfDimension.lean}); ``if'': no Lean counterpart & ``only if'' R; ``if'' N \\
-3.4 (2) & \texttt{ExistsLogChartNearPoint} (\texttt{LogCharts.lean} l.67; \texttt{LogChartExistence.lean}, \texttt{FormallyUnramifiedAtPoint.lean}, \texttt{EtaleOfFormallyUnramified.lean}, \texttt{SeparatingTranscendenceBasis.lean}) & R; injectivity of P[t]\_g/(h) -\textquestiondown{} B: N \\
+3.4 (2) & \texttt{ExistsLogChartNearPoint} (\texttt{LogCharts.lean} l.67; \texttt{LogChartExistence.lean}, \texttt{FormallyUnramifiedAtPoint.lean}, \texttt{EtaleOfFormallyUnramified.lean}, \texttt{SeparatingTranscendenceBasis.lean}) & R; injectivity of P[t]\_\allowbreak{}g/(h) -\textquestiondown{} B: N \\
 3.4 (3) & \texttt{LogChartPointHasLogCoord} (\texttt{LogCharts.lean} l.71; Lean: Jacobian route \texttt{LogCoordinatesAtPrime.lean}, \texttt{JacobianCoordinates.lean}) & N (via Kato's definition); substitution part R* (\texttt{TaylorMapUniqueness.lean}) \\
 3.4 (4) & \texttt{LogChartSaturatedExtension} (\texttt{LogCharts.lean} l.80; \texttt{SaturatedExtension.lean}) & N \\
 \bottomrule
-\end{tabular}
+\end{longtable}
 }
 %OPEN:
 
 % ===== page 141 =====
 %CONT:
 \SourcePage{141}
-\noindent
-\begin{tabular}{@{}p{0.09\linewidth}p{0.52\linewidth}p{0.35\linewidth}@{}}
+\begin{longtable}{@{}>{\hspace{0pt}}p{0.984\dimexpr 0.09\linewidth\relax}>{\hspace{0pt}}p{0.984\dimexpr 0.52\linewidth\relax}>{\hspace{0pt}}p{0.984\dimexpr 0.35\linewidth\relax}@{}}
 \toprule
 Statement & Declarations and files & Relation of the printed proof to the formalization \\
-\midrule
+\midrule\endfirsthead
 3.5 & \texttt{GoodLocusIsOpen} (\texttt{LogBlowupsAndTaylorIdeals.lean} l.41; \texttt{GoodLocusNeighborhoods.lean}, \texttt{GoodOpenTorus.lean}) & openness R*; T-stability: see 4.13 \\
 3.6 & binomial separation lemma \texttt{exists\_finsupp\_sum\_coeff\_prodOneAddXZPow\_eq\_ite} (S); \texttt{HasTorusPresentations.invIdl\_iff} & N \\
-3.7 & \texttt{LogChartTaylorExistsUnique} (\texttt{LogCharts.lean} l.88), \texttt{ExistsUniqueTaylorMapAtPoint}; \texttt{TaylorMapExistsUnique.lean}, \texttt{TaylorMapExtension.lean}, \texttt{FormallyEtalePowerSeriesLift.lean}, \texttt{TaylorMapAtPoint.lean}; (d) \texttt{compExpand\_eq\_subst\_formalGroupLaw} (\texttt{TaylorCoeffSpan.lean}) & R ((d): Lean T=1 only; general T needs tau\_C(T)=T, proof by rescaling then valid) \\
+3.7 & \texttt{LogChartTaylorExistsUnique} (\texttt{LogCharts.lean} l.88), \texttt{ExistsUniqueTaylorMapAtPoint}; \texttt{TaylorMapExistsUnique.lean}, \texttt{TaylorMapExtension.lean}, \texttt{FormallyEtalePowerSeriesLift.lean}, \texttt{TaylorMapAtPoint.lean}; (d) \texttt{compExpand\_eq\_subst\_formalGroupLaw} (\texttt{TaylorCoeffSpan.lean}) & R ((d): Lean T=1 only; general T needs tau\_\allowbreak{}C(T)=T, proof by rescaling then valid) \\
 3.9 & divisibility \texttt{MonomialUnitExponentZero} (\texttt{LogChartLocalStructure.lean} l.50) & completion N (cf.\ Kato 3.2); divisibility R \\
 3.10 & \texttt{TaylorStableIdealMonomial} (\texttt{LogChartLocalStructure.lean} l.29; \texttt{TaylorStableIdealOfApproximation.lean}, \texttt{MonomialProjection.lean}) & R* (same steps in the completion; Lean modulo $\hat{\text{m}}$\{\}n) \\
 3.11 & (a) \texttt{MonoidMonomialsAreMonomial}; (b) \texttt{TaylorPreservesMonomialDivisor} (\texttt{LogCharts.lean} l.103, \texttt{TaylorMonomialDivisor.lean}), \texttt{CoeffPreservationProperties.kmono}; (c) \texttt{MonomialDivisorUnitTimesMonomial} & (a) N (routine); (b) R* (height-one localizations as the Lean; statement generalized; ``minimal primes preserved'' step: N); (c) R \\
@@ -4421,7 +4430,7 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 4.6 & \texttt{LocalizedFrame} (\texttt{LocalizedFrames/LocalizedFrame.lean}; field \texttt{pp}) & definition \\
 4.7 & -- & N \\
 \bottomrule
-\end{tabular}
+\end{longtable}
 %OPEN:
 
 % ===== page 142 =====
@@ -4429,10 +4438,10 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 \SourcePage{142}
 \begin{center}
 \small
-\begin{tabular}{@{}p{1.6cm}p{8.6cm}p{5.0cm}@{}}
+\begin{longtable}{@{}>{\hspace{0pt}}p{0.995\dimexpr 1.6cm\relax}>{\hspace{0pt}}p{0.995\dimexpr 8.6cm\relax}>{\hspace{0pt}}p{0.995\dimexpr 5.0cm\relax}@{}}
 \toprule
 Statement & Declarations and files & Relation of the printed proof to the formalization \\
-\midrule
+\midrule\endfirsthead
 4.8 & \texttt{coeffSpan\_expansionOfList}, \texttt{CoeffSpan.coeffSpan\_composeList\_absorbs} (\texttt{CoeffSpanOver\allowbreak Fields.lean}, \texttt{CoeffSpanComposeList.lean}), \texttt{PresentationChainWordProperties.wordAt\_eq}, \texttt{StableHull.exists\_isStrictlyStable\_hull} & R$^*$ (operator form) \\
 4.10 & \texttt{PresentationChain.IsStable}, \texttt{PresentationFamily.IsStable}, \texttt{IsStrictlyStable}, \texttt{Ball\allowbreak Families.IsStrictlyStable}, \texttt{IsInvariantPoint}, \texttt{IsEquivariant} & definitions \\
 4.11 & \texttt{CoeffPreservationProperties.ff}, \texttt{exists\_eq\_span\_singleton\_of\_isGenericTranslate} (\texttt{PrincipalSpanIn.lean}), \texttt{DeformationExtensionProperties.til} & N (associated-prime form; Lean element-wise) \\
@@ -4450,10 +4459,10 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 4.23 & \texttt{ExtendStrictlyStableIdeal} (\texttt{StableRefinement.lean} l.29; \texttt{StrictlyStableIdealExtension.\allowbreak lean}) & R \\
 4.24 & -- & N \\
 \multicolumn{3}{@{}l}{\textbf{Section 5}} \\
-5.1 & \texttt{ballSup}, \texttt{maxDerivNorm} ; LocalDominatingModels/LogBlowupPoints.lean l.13,16 & definition (Lean: sSup over all centres/coordinates; equal by lem:bs(a)) \\
-5.2 & \texttt{ModelBoundsTaylorNorm}, \texttt{BoundsMutually}; \texttt{IsLogRefinement}, \texttt{IsLogBlowupPoint} ; Patching/\allowbreak SncChartsAndGluing.lean l.9,12; LocalDominatingModels/LogBlowupPoints.lean l.20,23 & definition (``log blowup point'' is the dominating notion of Section 3) \\
-5.3 (a)-(g) & \texttt{CenterPrincipalityOpennessProperties} fields ex, dom, pr\_mul, pr\_up, pr\_mono, pr\_of\_norm, pr\_of\_le, level, opens, inter, pre ; LocalDominatingModels/NormCalculus.lean l.100 & N (proofs routine; Lean proofs not read). (f) in the Lean form \\
-\end{tabular}
+5.1 & \texttt{ballSup}, \texttt{maxDerivNorm} ; Local\allowbreak{}Dominating\allowbreak{}Models/\allowbreak{}Log\allowbreak{}Blowup\allowbreak{}Points.lean l.13,16 & definition (Lean: sSup over all centres/\allowbreak{}coordinates; equal by lem:bs(a)) \\
+5.2 & \texttt{ModelBoundsTaylorNorm}, \texttt{BoundsMutually}; \texttt{IsLogRefinement}, \texttt{IsLogBlowupPoint} ; Patching/\allowbreak Snc\allowbreak{}Charts\allowbreak{}And\allowbreak{}Gluing.lean l.9,12; Local\allowbreak{}Dominating\allowbreak{}Models/\allowbreak{}Log\allowbreak{}Blowup\allowbreak{}Points.lean l.20,23 & definition (``log blowup point'' is the dominating notion of Section 3) \\
+5.3 (a)-(g) & \texttt{CenterPrincipalityOpennessProperties} fields ex, dom, pr\_\allowbreak{}mul, pr\_\allowbreak{}up, pr\_\allowbreak{}mono, pr\_\allowbreak{}of\_\allowbreak{}norm, pr\_\allowbreak{}of\_\allowbreak{}le, level, opens, inter, pre ; Local\allowbreak{}Dominating\allowbreak{}Models/\allowbreak{}Norm\allowbreak{}Calculus.lean l.100 & N (proofs routine; Lean proofs not read). (f) in the Lean form \\
+\end{longtable}
 \end{center}
 %OPEN:
 
@@ -4461,31 +4470,31 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 %CONT:
 \SourcePage{143}
 \par\noindent{\footnotesize
-\begin{tabular}{@{}p{1.5cm}p{8.2cm}p{4.9cm}@{}}
+\begin{longtable}{@{}>{\hspace{0pt}}p{1.5cm}>{\hspace{0pt}}p{8.2cm}>{\hspace{0pt}}p{4.9cm}@{}}
 \toprule
 Statement & Declarations and files & Relation of the printed proof to the formalization \\
-\midrule
-5.3 (h) & \texttt{LocalLogBlowupProperties} fields lb.mono, lb.trans (proved in the formalization: Patching/LogBlowupPointLaws.lean l.118) ; NormCalculus.lean & N \\
-5.4 (a),(b) & \texttt{TaylorMapComputesDerivNormAndBallSup}, \texttt{TaylorNormNumericalProperties} ; NormCalculus.lean l.57,65; Patching/TaylorDerivNormBallSup.lean, TaylorNormNumerical.lean & R$^*$ \\
-5.4 (c) & \texttt{LogOrderBoundedOnGoodLocus}, \texttt{exists\_\allowbreak taylorCoeffSpanStabilizesFrom\_\allowbreak on\_\allowbreak normalizedBlowup} ; NormCalculus.lean l.76; Patching/LogOrderBound.lean & R \\
-5.4 (d) & \texttt{LocalLogBlowupProperties.good}, \texttt{isLogRegular\_\allowbreak and\_\allowbreak boundsMutually\_\allowbreak of\_\allowbreak isLogBlowupPoint} ; NormCalculus.lean l.89; Patching/LogBlowupPointLaws.lean & R$^*$ (structure read) \\
-5.4 (e) & \texttt{GaussPointOfBallExists}, \texttt{gaussPointOfBallExists\_\allowbreak of\_\allowbreak taylorNormNumericalProperties} ; NormCalculus.lean l.79; Patching/GaussPointOfBall.lean & S (Lean skimmed); printed proof N (Gauss norm + coaction computation) \\
+\midrule\endfirsthead
+5.3 (h) & \texttt{LocalLogBlowupProperties} fields lb.mono, lb.trans (proved in the formalization: Patching/\allowbreak{}Log\allowbreak{}Blowup\allowbreak{}Point\allowbreak{}Laws.lean l.118) ; Norm\allowbreak{}Calculus.lean & N \\
+5.4 (a),(b) & \texttt{TaylorMapComputesDerivNormAndBallSup}, \texttt{TaylorNormNumericalProperties} ; Norm\allowbreak{}Calculus.lean l.57,65; Patching/\allowbreak{}Taylor\allowbreak{}Deriv\allowbreak{}Norm\allowbreak{}Ball\allowbreak{}Sup.lean, Taylor\allowbreak{}Norm\allowbreak{}Numerical.lean & R$^*$ \\
+5.4 (c) & \texttt{LogOrderBoundedOnGoodLocus}, \texttt{exists\_\allowbreak taylorCoeffSpanStabilizesFrom\_\allowbreak on\_\allowbreak normalizedBlowup} ; Norm\allowbreak{}Calculus.lean l.76; Patching/\allowbreak{}Log\allowbreak{}Order\allowbreak{}Bound.lean & R \\
+5.4 (d) & \texttt{LocalLogBlowupProperties.good}, \texttt{isLogRegular\_\allowbreak and\_\allowbreak boundsMutually\_\allowbreak of\_\allowbreak isLogBlowupPoint} ; Norm\allowbreak{}Calculus.lean l.89; Patching/\allowbreak{}Log\allowbreak{}Blowup\allowbreak{}Point\allowbreak{}Laws.lean & R$^*$ (structure read) \\
+5.4 (e) & \texttt{GaussPointOfBallExists}, \texttt{gaussPointOfBallExists\_\allowbreak of\_\allowbreak taylorNormNumericalProperties} ; Norm\allowbreak{}Calculus.lean l.79; Patching/\allowbreak{}Gauss\allowbreak{}Point\allowbreak{}Of\allowbreak{}Ball.lean & S (Lean skimmed); printed proof N (Gauss norm + coaction computation) \\
 5.5 & --- ; --- & N (interpretive) \\
-5.6 & \texttt{IdealDominationProperties.gauss}, \texttt{exists\_\allowbreak modelBoundsTaylorNorm\_\allowbreak iff\_\allowbreak idealNorm\_\allowbreak eq} ; NormCalculus.lean l.148; Patching/BoundaryIdealPowers.lean & R \\
-5.7 & \texttt{see.ops}, \texttt{modelBoundsTaylorNorm\_\allowbreak mul\_\allowbreak add\_\allowbreak pow} ; NormCalculus.lean; BoundaryIdealPowers.lean & R \\
-5.8 & \texttt{cn.pr\_\allowbreak see}, \texttt{PrincipalizationCalculus}, \texttt{exists\_\allowbreak mem\_\allowbreak monomials\_\allowbreak idealNorm\_\allowbreak eq} ; SncBlowups/GaussPointPrincipalizationDefs.lean l.50; SncBlowups/TaylorNormBounds.lean & R \\
+5.6 & \texttt{IdealDominationProperties.gauss}, \texttt{exists\_\allowbreak modelBoundsTaylorNorm\_\allowbreak iff\_\allowbreak idealNorm\_\allowbreak eq} ; Norm\allowbreak{}Calculus.lean l.148; Patching/\allowbreak{}Boundary\allowbreak{}Ideal\allowbreak{}Powers.lean & R \\
+5.7 & \texttt{see.ops}, \texttt{modelBoundsTaylorNorm\_\allowbreak mul\_\allowbreak add\_\allowbreak pow} ; Norm\allowbreak{}Calculus.lean; Boundary\allowbreak{}Ideal\allowbreak{}Powers.lean & R \\
+5.8 & \texttt{cn.pr\_\allowbreak see}, \texttt{PrincipalizationCalculus}, \texttt{exists\_\allowbreak mem\_\allowbreak monomials\_\allowbreak idealNorm\_\allowbreak eq} ; SncBlowups/\allowbreak{}Gauss\allowbreak{}Point\allowbreak{}Principalization\allowbreak{}Defs.lean l.50; SncBlowups/\allowbreak{}Taylor\allowbreak{}Norm\allowbreak{}Bounds.lean & R \\
 5.9 (a),(b) & --- ; --- & N; (c) N \\
-5.10 & \texttt{IsMonomialBlowupStep}, \texttt{exists\_\allowbreak isMonomialBlowupStep}, \texttt{isPrincipalSubmodule\_\allowbreak of\_\allowbreak modelBoundsTaylorNorm}, \texttt{isLogRegular\_\allowbreak and\_\allowbreak modelBoundsTaylorNorm\_\allowbreak iff}, \texttt{exists\_\allowbreak isLogRefinement\_\allowbreak isPrincipalAtCenter} ; Patching/MonomialBlowupStep.lean l.22-94; LocalDominatingModels proof in Patching/LogRefinement.lean l.101 & R; the (=\textquestiondown) unit argument is N \\
-5.11 & \texttt{ResolutionHypotheses.modelBoundsTaylorNorm\_\allowbreak trans} ; Patching/MonomialBlowupStep.lean l.96 & R \\
-5.12 & \texttt{modelBoundsTaylorNorm\_\allowbreak trans} ; Patching/LogRefinement.lean l.124 & R \\
-5.13 (a) & \texttt{exists\_\allowbreak isLogRefinement\_\allowbreak common\_\allowbreak center}, \texttt{center\_\allowbreak le\_\allowbreak of\_\allowbreak boundsMutually\_\allowbreak of\_\allowbreak isMonomialBlowupStep}, \texttt{exists\_\allowbreak isMonomialBlowupStep\_\allowbreak centers\_\allowbreak eq\_\allowbreak of\_\allowbreak boundsMutually} ; Patching/LogRefinement.lean l.163-259; Patching/MonomialBlowupStep.lean l.105-139 & R$^*$ (these Lean lines read in full) \\
-5.13 (b) & \texttt{see.eqv}, \texttt{maxDerivNorm\_\allowbreak ballSup\_\allowbreak eq\_\allowbreak of\_\allowbreak boundsMutually} ; NormCalculus.lean l.142; Patching/LogRefinement.lean l.140 & R \\
-5.14 & \texttt{CoeffPreservationProperties.kmono}, \texttt{MapsToUnitMultiple} ; SeriesFamilies/CarrierDefs.lean l.55 & N (printed proof is now the citation of Prop.\ monomials(b) together with Lemma s03-weights for the torus flow; Lean proof not read) \\
-5.15 (point form) & \texttt{PresentationChain.CodimLE}, \texttt{LeadingCoeffsAlgIndep}, \texttt{CodimLEAt}, \texttt{RatiosAlgIndependentAt}, \texttt{LocalizedFrame.CodimLE} ; GlobalPresentations/StablePresentations.lean l.118-128; SeriesFamilies/CodimensionConditions.lean l.17,22; LocalDominatingModels/LocalizedFrames.lean l.31 & definition; the paper's definition is the point form; equivalence with the Lean form is lem:codwitness \\
+5.10 & \texttt{IsMonomialBlowupStep}, \texttt{exists\_\allowbreak isMonomialBlowupStep}, \texttt{isPrincipalSubmodule\_\allowbreak of\_\allowbreak modelBoundsTaylorNorm}, \texttt{isLogRegular\_\allowbreak and\_\allowbreak modelBoundsTaylorNorm\_\allowbreak iff}, \texttt{exists\_\allowbreak isLogRefinement\_\allowbreak isPrincipalAtCenter} ; Patching/\allowbreak{}Monomial\allowbreak{}Blowup\allowbreak{}Step.lean l.22-94; Local\allowbreak{}Dominating\allowbreak{}Models proof in Patching/\allowbreak{}Log\allowbreak{}Refinement.lean l.101 & R; the (=\textquestiondown) unit argument is N \\
+5.11 & \texttt{ResolutionHypotheses.modelBoundsTaylorNorm\_\allowbreak trans} ; Patching/\allowbreak{}Monomial\allowbreak{}Blowup\allowbreak{}Step.lean l.96 & R \\
+5.12 & \texttt{modelBoundsTaylorNorm\_\allowbreak trans} ; Patching/\allowbreak{}Log\allowbreak{}Refinement.lean l.124 & R \\
+5.13 (a) & \texttt{exists\_\allowbreak isLogRefinement\_\allowbreak common\_\allowbreak center}, \texttt{center\_\allowbreak le\_\allowbreak of\_\allowbreak boundsMutually\_\allowbreak of\_\allowbreak isMonomialBlowupStep}, \texttt{exists\_\allowbreak isMonomialBlowupStep\_\allowbreak centers\_\allowbreak eq\_\allowbreak of\_\allowbreak boundsMutually} ; Patching/\allowbreak{}Log\allowbreak{}Refinement.lean l.163-259; Patching/\allowbreak{}Monomial\allowbreak{}Blowup\allowbreak{}Step.lean l.105-139 & R$^*$ (these Lean lines read in full) \\
+5.13 (b) & \texttt{see.eqv}, \texttt{maxDerivNorm\_\allowbreak ballSup\_\allowbreak eq\_\allowbreak of\_\allowbreak boundsMutually} ; Norm\allowbreak{}Calculus.lean l.142; Patching/\allowbreak{}Log\allowbreak{}Refinement.lean l.140 & R \\
+5.14 & \texttt{CoeffPreservationProperties.kmono}, \texttt{MapsToUnitMultiple} ; Series\allowbreak{}Families/\allowbreak{}CarrierDefs.lean l.55 & N (printed proof is now the citation of Prop.\ monomials(b) together with Lemma s03-weights for the torus flow; Lean proof not read) \\
+5.15 (point form) & \texttt{PresentationChain.CodimLE}, \texttt{LeadingCoeffsAlgIndep}, \texttt{CodimLEAt}, \texttt{RatiosAlgIndependentAt}, \texttt{LocalizedFrame.CodimLE} ; Global\allowbreak{}Presentations/\allowbreak{}Stable\allowbreak{}Presentations.lean l.118-128; Series\allowbreak{}Families/\allowbreak{}Codimension\allowbreak{}Conditions.lean l.17,22; Local\allowbreak{}Dominating\allowbreak{}Models/\allowbreak{}Localized\allowbreak{}Frames.lean l.31 & definition; the paper's definition is the point form; equivalence with the Lean form is lem:codwitness \\
 5.16 & --- ; --- & N (interpretive) \\
-5.17 & \texttt{CodimLEOfCodAt}, \texttt{CodAtOfCodimLE}, \texttt{codimLEOfCodAt\_\allowbreak of\_\allowbreak gaussPointUnique}, \texttt{codAtOfCodimLE\_\allowbreak of\_\allowbreak gaussNormProperties} ; SeriesFamilies/CodimensionConditions.lean l.34,39; CodimBoundOfUniqueGaussPoint.lean; CodimAtPointOfGaussNorm.lean & R (top level) / N (the two field lemmas; Lean statement-only). (iii) is the Lean form rewritten: ``homogeneous forms of Gauss norm 1'' = algebraic independence of reduced ratios \\
-5.18 (a) & \texttt{codimLeDimAddRank\_\allowbreak of\_\allowbreak trdegResidueEqEffPlusRank} ; SeriesFamilies/CodimDimensionRankBound.lean & R \\
-\end{tabular}\par}
+5.17 & \texttt{CodimLEOfCodAt}, \texttt{CodAtOfCodimLE}, \texttt{codimLEOfCodAt\_\allowbreak of\_\allowbreak gaussPointUnique}, \texttt{codAtOfCodimLE\_\allowbreak of\_\allowbreak gaussNormProperties} ; Series\allowbreak{}Families/\allowbreak{}Codimension\allowbreak{}Conditions.lean l.34,39; Codim\allowbreak{}Bound\allowbreak{}Of\allowbreak{}Unique\allowbreak{}Gauss\allowbreak{}Point.lean; Codim\allowbreak{}At\allowbreak{}Point\allowbreak{}Of\allowbreak{}Gauss\allowbreak{}Norm.lean & R (top level) / N (the two field lemmas; Lean statement-only). (iii) is the Lean form rewritten: ``homogeneous forms of Gauss norm 1'' = algebraic independence of reduced ratios \\
+5.18 (a) & \texttt{codimLeDimAddRank\_\allowbreak of\_\allowbreak trdegResidueEqEffPlusRank} ; Series\allowbreak{}Families/\allowbreak{}Codim\allowbreak{}Dimension\allowbreak{}Rank\allowbreak{}Bound.lean & R \\
+\end{longtable}\par}
 %OPEN:
 
 % ===== page 144 =====
@@ -4493,30 +4502,30 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 \SourcePage{144}
 \begin{center}
 \small
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.52\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}}
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.988\dimexpr 0.11\linewidth\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{0.988\dimexpr 0.52\linewidth\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{0.988\dimexpr 0.3\linewidth\relax}}
 \toprule
 Statement & Declarations and files & Relation of the printed proof to the formalization \\
-\midrule
-5.18 (b) & \texttt{codimLEBlowupOfStable\_of\_normalizedBlowupModelProperties}, \texttt{CodimLEBlowupAndUnitIdeal} ; SeriesFamilies/NormalizedBlowupCodim.lean & R \\
-5.18 (c) & \texttt{ResidueReduction.le\_dim\_add\_rank\_of\_ratiosAlgIndependentAt} ; SeriesFamilies/ RankDimensionBound.lean l.13-20 & N (log coordinates at z and zeta with equal r via descent (4)) \\
-5.18 (d) & \texttt{CodimZeroOfUnitRadius}, \texttt{codimZeroOfUnitRadius\_of\_logSubmersiveTaylorSubstitution} ; SeriesFamilies/UnitRadiusCodimZero.lean & R (top); independence step N \\
+\midrule\endfirsthead
+5.18 (b) & \texttt{codimLEBlowupOfStable\_of\_normalizedBlowupModelProperties}, \texttt{CodimLEBlowupAndUnitIdeal} ; Series\allowbreak{}Families/\allowbreak{}Normalized\allowbreak{}Blowup\allowbreak{}Codim.lean & R \\
+5.18 (c) & \texttt{ResidueReduction.le\_dim\_add\_rank\_of\_ratiosAlgIndependentAt} ; Series\allowbreak{}Families/ Rank\allowbreak{}Dimension\allowbreak{}Bound.lean l.13-20 & N (log coordinates at z and zeta with equal r via descent (4)) \\
+5.18 (d) & \texttt{CodimZeroOfUnitRadius}, \texttt{codimZeroOfUnitRadius\_of\_logSubmersiveTaylorSubstitution} ; Series\allowbreak{}Families/\allowbreak{}Unit\allowbreak{}Radius\allowbreak{}Codim\allowbreak{}Zero.lean & R (top); independence step N \\
 5.19 & ---\,;\,--- & N \\
-5.20 & \texttt{DetectsOfCodimZero}, \texttt{maximalIdealMonomialOfCodZero}, \texttt{oneMemOfOneMemMonomialPart\_of\_coeffSpanProperties}, \texttt{detectsOfCodimZero\_of\_monomialValuationLeNorm} ; LocalDominatingModels/ BallFamilies.lean l.66; SeriesFamilies/MonomialMaximalIdealCodimZero.lean, MonomialPartUnitMembership.lean, IdealNormValuation.lean & Steps 1-2 R; Step 3 R (same colon ideal as the Lean, which passes through a localization frame and a stable hull; shorter than the formalization's route; citation of Prop.\ logblowup and lem:bs(d), lem:centres(c) made explicit); monomiality clause N (via lem:dom) \\
-5.21 & \texttt{ResolutionHypotheses.ExistsIdealSeeingOnRegion} ; Patching/SncChartsAndGluing.lean l.16-17 & definition, verbatim \\
+5.20 & \texttt{DetectsOfCodimZero}, \texttt{maximalIdealMonomialOfCodZero}, \texttt{oneMemOfOneMemMonomialPart\_of\_coeffSpanProperties}, \texttt{detectsOfCodimZero\_of\_monomialValuationLeNorm} ; Local\allowbreak{}Dominating\allowbreak{}Models/ Ball\allowbreak{}Families.lean l.66; Series\allowbreak{}Families/\allowbreak{}Monomial\allowbreak{}Maximal\allowbreak{}Ideal\allowbreak{}Codim\allowbreak{}Zero.lean, Monomial\allowbreak{}Part\allowbreak{}Unit\allowbreak{}Membership.lean, Ideal\allowbreak{}Norm\allowbreak{}Valuation.lean & Steps 1-2 R; Step 3 R (same colon ideal as the Lean, which passes through a localization frame and a stable hull; shorter than the formalization's route; citation of Prop.\ logblowup and lem:bs(d), lem:centres(c) made explicit); monomiality clause N (via lem:dom) \\
+5.21 & \texttt{ResolutionHypotheses.ExistsIdealSeeingOnRegion} ; Patching/\allowbreak{}Snc\allowbreak{}Charts\allowbreak{}And\allowbreak{}Gluing.lean l.16-17 & definition, verbatim \\
 5.22 & \texttt{ExistsIdealSeeingOfSmaller}, \texttt{ExistsIdealSeeingOfLowerCodim} ; (CONVENTIONS \S5) & definition \\
 \textbf{Section 6} & & \\
-6.1 & \texttt{IsCube}, \texttt{cubeExtensionSpace}, \texttt{LiftsChain}, \texttt{InducesFixing}, \texttt{CubeSystem}, \texttt{varExponent} ; LocalDominatingModels/LocalizedFrames.lean l.40-87 & definition (exact; clause (2) now states the torus flow of B) \\
-6.2 (a) & \texttt{ExistsCube}, \texttt{ExistsCubeSystem}, \texttt{existsCube\_of\_chartAndSeriesTheories}, \texttt{existsCubeSystem\_of\_cubeOfEmpty} ; LocalDominatingModels/BallFamilies.lean l.10; SeriesFamilies/ CubeExistence.lean & S (assemblies read, 19 Cube* modules skimmed); printed proof N \\
-6.2 (b)-(e),(g) & \texttt{CubeProperties} (all clauses), \texttt{codim\_frame\_of\_codim\_frame\_empty} (clause of \texttt{CubeTorusBallProperties}, GermFamily.lean l.31) ; BallFamilies.lean l.20-33 & S; printed proofs N; codimension clause by the transport argument of the drop \\
-6.2 (f) & \texttt{CubePreservesGood}, \texttt{cubePreservesGood\_of\_taylorBall}; \texttt{modelBoundsTaylorNorm\_pullback\_iff\_of\_restriction} (prop:upcube) ; BallFamilies.lean l.34-38 & S (Lean); proof N (the cube point is a log blowup point of an \'etale log chart D[mu] with boundary g*prod mu) \\
-6.3 & \texttt{ExistsLocalization}, \texttt{LocalizationProperties}, \texttt{existsLocalization}, \texttt{localizationProperties\_of\_familyResults} ; BallFamilies.lean l.54-65; LocalDominatingModels/ ExistenceOfLocalizations.lean, LocalizationProperties.lean & R* (read in full) \\
-6.4 & \texttt{ExistsStableIdealNormEq}, \texttt{existsStableIdealNormEq\_of\_extendStrictlyStableIdeal} ; SeriesFamilies/BallPresentations.lean l.70; SeriesFamilies/StableIdealNorm.lean & R; the strict-stability step: ``rho normalizes tau\_C'' (Prop logsub), as the Lean (\texttt{preservesCoeffs\_spanIn\_taylorCoeffs}) \\
-6.5 & \texttt{IsBallLocalization}, \texttt{IsBallPresentation}, \texttt{IsBallPresentationAt} (both conjuncts), \texttt{AppendsBallFamily} ; BallFamilies.lean l.69-80; GlobalPresentations/Torification.lean l.22-32 & definition (exact) \\
-6.6 (a) & \texttt{ExistsBallFamilyExtension}, \texttt{existsBallFamilyExtension}; inputs \texttt{BallsPreservePoints}, \texttt{ExistsBallFamily}, \texttt{TranslationBallCommutes} ; BallFamilies.lean l.82; SeriesFamilies/ BallFamilyExtension.lean & statement exact; printed proof of (nor), (unit) and algebraicity: N; Lean proofs skimmed (top level read, inputs skimmed) \\
-6.6 (b) & \texttt{BallFamilyHasseNormLE}, \texttt{ballFamilyHasseNormLE} ; BallFamilies.lean l.93; SeriesFamilies/ BallFamilyHasseNorm.lean & R \\
-6.7 & \texttt{RankInAppendTranscendental}, \texttt{sum\_pairMonomial\_append\_ne\_zero} ; SeriesFamilies/ RankAppendTranscendental.lean, LiftCoeffsResidue.lean & N (valuation argument, shortened) \\
+6.1 & \texttt{IsCube}, \texttt{cubeExtensionSpace}, \texttt{LiftsChain}, \texttt{InducesFixing}, \texttt{CubeSystem}, \texttt{varExponent} ; Local\allowbreak{}Dominating\allowbreak{}Models/\allowbreak{}Localized\allowbreak{}Frames.lean l.40-87 & definition (exact; clause (2) now states the torus flow of B) \\
+6.2 (a) & \texttt{ExistsCube}, \texttt{ExistsCubeSystem}, \texttt{existsCube\_of\_chartAndSeriesTheories}, \texttt{existsCubeSystem\_of\_cubeOfEmpty} ; Local\allowbreak{}Dominating\allowbreak{}Models/\allowbreak{}Ball\allowbreak{}Families.lean l.10; Series\allowbreak{}Families/ Cube\allowbreak{}Existence.lean & S (assemblies read, 19 Cube* modules skimmed); printed proof N \\
+6.2 (b)-(e),(g) & \texttt{CubeProperties} (all clauses), \texttt{codim\_frame\_of\_codim\_frame\_empty} (clause of \texttt{CubeTorusBallProperties}, GermFamily.lean l.31) ; Ball\allowbreak{}Families.lean l.20-33 & S; printed proofs N; codimension clause by the transport argument of the drop \\
+6.2 (f) & \texttt{CubePreservesGood}, \texttt{cubePreservesGood\_of\_taylorBall}; \texttt{modelBoundsTaylorNorm\_pullback\_iff\_of\_restriction} (prop:upcube) ; Ball\allowbreak{}Families.lean l.34-38 & S (Lean); proof N (the cube point is a log blowup point of an \'etale log chart D[mu] with boundary g*prod mu) \\
+6.3 & \texttt{ExistsLocalization}, \texttt{LocalizationProperties}, \texttt{existsLocalization}, \texttt{localizationProperties\_of\_familyResults} ; Ball\allowbreak{}Families.lean l.54-65; Local\allowbreak{}Dominating\allowbreak{}Models/ Existence\allowbreak{}Of\allowbreak{}Localizations.lean, Localization\allowbreak{}Properties.lean & R* (read in full) \\
+6.4 & \texttt{ExistsStableIdealNormEq}, \texttt{existsStableIdealNormEq\_of\_extendStrictlyStableIdeal} ; Series\allowbreak{}Families/\allowbreak{}Ball\allowbreak{}Presentations.lean l.70; Series\allowbreak{}Families/\allowbreak{}Stable\allowbreak{}Ideal\allowbreak{}Norm.lean & R; the strict-stability step: ``rho normalizes tau\_\allowbreak{}C'' (Prop logsub), as the Lean (\texttt{preservesCoeffs\_spanIn\_taylorCoeffs}) \\
+6.5 & \texttt{IsBallLocalization}, \texttt{IsBallPresentation}, \texttt{IsBallPresentationAt} (both conjuncts), \texttt{AppendsBallFamily} ; Ball\allowbreak{}Families.lean l.69-80; Global\allowbreak{}Presentations/\allowbreak{}Torification.lean l.22-32 & definition (exact) \\
+6.6 (a) & \texttt{ExistsBallFamilyExtension}, \texttt{existsBallFamilyExtension}; inputs \texttt{BallsPreservePoints}, \texttt{ExistsBallFamily}, \texttt{TranslationBallCommutes} ; Ball\allowbreak{}Families.lean l.82; Series\allowbreak{}Families/ Ball\allowbreak{}Family\allowbreak{}Extension.lean & statement exact; printed proof of (nor), (unit) and algebraicity: N; Lean proofs skimmed (top level read, inputs skimmed) \\
+6.6 (b) & \texttt{BallFamilyHasseNormLE}, \texttt{ballFamilyHasseNormLE} ; Ball\allowbreak{}Families.lean l.93; Series\allowbreak{}Families/ Ball\allowbreak{}Family\allowbreak{}Hasse\allowbreak{}Norm.lean & R \\
+6.7 & \texttt{RankInAppendTranscendental}, \texttt{sum\_pairMonomial\_append\_ne\_zero} ; Series\allowbreak{}Families/ Rank\allowbreak{}Append\allowbreak{}Transcendental.lean, Lift\allowbreak{}Coeffs\allowbreak{}Residue.lean & N (valuation argument, shortened) \\
 \bottomrule
-\end{tabular}
+\end{longtable}
 \end{center}
 %OPEN:
 
@@ -4525,26 +4534,26 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 \SourcePage{145}
 \begin{center}
 \small
-\begin{tabular}{@{}p{0.1\linewidth}p{0.5\linewidth}p{0.3\linewidth}@{}}
+\begin{longtable}{@{}>{\hspace{0pt}}p{0.1\linewidth}>{\hspace{0pt}}p{0.5\linewidth}>{\hspace{0pt}}p{0.3\linewidth}@{}}
 \toprule
 Statement & Declarations and files & Relation of the printed proof to the formalization \\
-\midrule
-6.8 & \texttt{BallFamilyCodimLE}; proof chain \texttt{ballCodimCondition\_of\_gaussPointUnique}, \texttt{ballFamilyCodim\allowbreak LE\_of\_codimLEAtNonunitCenter}, \texttt{codimLEAtNonunitCenter\_of\_ballProperties}, \texttt{rankCondition\allowbreak AtBallPoint\_of\_codimLE}, \texttt{rankConditionTransportToCube\_of\_cubeWordsLift}, \texttt{ball\allowbreak PresentationCoeffSmall\_of\_taylorBall}, \texttt{ballAddsIndependentPair\_of\_taylorBall}, \texttt{codimLE\_\allowbreak of\_isUnit\_ballCoordinate} ; BallFamilies.lean l.86; SeriesFamilies/\{BallCodimOfGaussPoint, BallFamilyCodim, BallCodimAtNonunitCenter, BallPointRankCondition, BallRankTransportToCube, BallCoeffSmallness, BallIndependentPair, BallCoordinateCodim\}.lean & R (Step 4 replaced by the Lean's case split) \\
+\midrule\endfirsthead
+6.8 & \texttt{BallFamilyCodimLE}; proof chain \texttt{ballCodimCondition\_of\_gaussPointUnique}, \texttt{ballFamilyCodim\allowbreak LE\_of\_codimLEAtNonunitCenter}, \texttt{codimLEAtNonunitCenter\_of\_ballProperties}, \texttt{rankCondition\allowbreak AtBallPoint\_of\_codimLE}, \texttt{rankConditionTransportToCube\_of\_cubeWordsLift}, \texttt{ball\allowbreak PresentationCoeffSmall\_of\_taylorBall}, \texttt{ballAddsIndependentPair\_of\_taylorBall}, \texttt{codimLE\_\allowbreak of\_isUnit\_ballCoordinate} ; Ball\allowbreak{}Families.lean l.86; Series\allowbreak{}Families/\{Ball\allowbreak{}Codim\allowbreak{}Of\allowbreak{}Gauss\allowbreak{}Point, Ball\allowbreak{}Family\allowbreak{}Codim, Ball\allowbreak{}Codim\allowbreak{}At\allowbreak{}Nonunit\allowbreak{}Center, Ball\allowbreak{}Point\allowbreak{}Rank\allowbreak{}Condition, Ball\allowbreak{}Rank\allowbreak{}Transport\allowbreak{}To\allowbreak{}Cube, Ball\allowbreak{}Coeff\allowbreak{}Smallness, Ball\allowbreak{}Independent\allowbreak{}Pair, Ball\allowbreak{}Coordinate\allowbreak{}Codim\}.lean & R (Step 4 replaced by the Lean's case split) \\
 6.9 & --- ; --- & N \\
 \multicolumn{3}{@{}l}{\textbf{Section 7}} \\
-7.1 & \texttt{LogCoordinateSystem}, \texttt{IsChart}, \texttt{IsMonomial}, \texttt{IsAdaptedMonomial}, \texttt{HasMonomialDenominators}, \texttt{PreservesChart}, \texttt{MovesVisibly}, \texttt{IsCoordinateBall}, \texttt{IsCoordinateTranslation}, \texttt{rescaleSeries}, \texttt{IsInvariantUnderPolydisc}, \texttt{IsInvariantUnderBall}, \texttt{InHenselization}, \texttt{IsFamilyAt}, \texttt{Torus\allowbreak InvariantData}, \texttt{IsCoordinateTorus}, \texttt{IsGenericTranslate} ; PolydiscInvariance/\allowbreak BallsAndCoordinates.lean l.13-127; SeriesFamilies/DeformationDefs.lean l.38 & definitions (``chart'' stated only for valuations) \\
+7.1 & \texttt{LogCoordinateSystem}, \texttt{IsChart}, \texttt{IsMonomial}, \texttt{IsAdaptedMonomial}, \texttt{HasMonomialDenominators}, \texttt{PreservesChart}, \texttt{MovesVisibly}, \texttt{IsCoordinateBall}, \texttt{IsCoordinateTranslation}, \texttt{rescaleSeries}, \texttt{IsInvariantUnderPolydisc}, \texttt{IsInvariantUnderBall}, \texttt{InHenselization}, \texttt{IsFamilyAt}, \texttt{Torus\allowbreak InvariantData}, \texttt{IsCoordinateTorus}, \texttt{IsGenericTranslate} ; Polydisc\allowbreak{}Invariance/\allowbreak Balls\allowbreak{}And\allowbreak{}Coordinates.lean l.13-127; Series\allowbreak{}Families/\allowbreak{}Deformation\allowbreak{}Defs.lean l.38 & definitions (``chart'' stated only for valuations) \\
 7.2 & \texttt{ChartOfImageComesFromChart}, \texttt{ImageChartCorrespondence} (route via the Hahn field) ; --- & N \\
-7.3 & \texttt{ChartComesFromInvariantBlowup}, \texttt{chartComesFromInvariantBlowup\_of\_coeffSpanProperties}, \texttt{exists\_normalizedBlowupChart\_localization\_le\_ring} ; PolydiscInvariance/\allowbreak WeightedBounds.lean l.67; InvariantBlowupCharts.lean; BlowupChartDomination.lean & R; unused hypothesis \_h4 dropped; (iv) without permutation; (iv) now also contains sqrt(pz) = sqrt(x'\_1...x'\_r), proved in Step 9 (Lean conclusion as before) \\
-7.4 & \texttt{StableIdealOfPreservedIdeal}, \texttt{stableIdealOfPreservedIdeal} ; PolydiscInvariance/\allowbreak CubeDecompositionDefs.lean l.43; SncBlowups/StableIdealOfPreserved.lean & R; unused hypothesis (z dominates R\_0) dropped; Step 4 via extension by closure \\
-7.5 & \texttt{KeptRegularComesFromStableModel}, \texttt{keptRegularComesFromStableModel} ; SncBlowups/\allowbreak GaussExtensionRegularity.lean l.46; RegularFromStableModel.lean & R (snc clause: true extra, from the proof) \\
+7.3 & \texttt{ChartComesFromInvariantBlowup}, \texttt{chartComesFromInvariantBlowup\_of\_coeffSpanProperties}, \texttt{exists\_normalizedBlowupChart\_localization\_le\_ring} ; Polydisc\allowbreak{}Invariance/\allowbreak Weighted\allowbreak{}Bounds.lean l.67; Invariant\allowbreak{}Blowup\allowbreak{}Charts.lean; Blowup\allowbreak{}Chart\allowbreak{}Domination.lean & R; unused hypothesis \_\allowbreak{}h4 dropped; (iv) without permutation; (iv) now also contains sqrt(pz) = sqrt(x'\_\allowbreak{}1...x'\_\allowbreak{}r), proved in Step 9 (Lean conclusion as before) \\
+7.4 & \texttt{StableIdealOfPreservedIdeal}, \texttt{stableIdealOfPreservedIdeal} ; Polydisc\allowbreak{}Invariance/\allowbreak Cube\allowbreak{}Decomposition\allowbreak{}Defs.lean l.43; SncBlowups/\allowbreak{}Stable\allowbreak{}Ideal\allowbreak{}Of\allowbreak{}Preserved.lean & R; unused hypothesis (z dominates R\_\allowbreak{}0) dropped; Step 4 via extension by closure \\
+7.5 & \texttt{KeptRegularComesFromStableModel}, \texttt{keptRegularComesFromStableModel} ; SncBlowups/\allowbreak Gauss\allowbreak{}Extension\allowbreak{}Regularity.lean l.46; Regular\allowbreak{}From\allowbreak{}Stable\allowbreak{}Model.lean & R (snc clause: true extra, from the proof) \\
 7.6 & --- ; --- & N \\
-7.7 & \texttt{IsGaussExtension}, \texttt{GaussExtensionProperties} (ex, top, invariantRadius\_iff, tor, ofTor, trans, extM) ; BallsAndCoordinates.lean l.106; PolydiscInvariance/GaussExtensions.lean l.78 & R for (a)-(e); S for (f),(g); unused hypotheses dropped \\
-7.8 (1),(2) & \texttt{CubeGaussPoints}, \texttt{gaussPointIsGaussExtension\_of\_familyResults}, \texttt{isGaussPoint\_of\_isGauss\allowbreak Extension}, \texttt{isInvariantUnderUnitBall\_pullAlong\_of\_isCube}, \texttt{isGaussExtension\_mem\_tube\_and\_\allowbreak center} ; CubeDecompositionDefs.lean l.54; CubeGaussPoints.lean etc. & R \\
-7.8 (3)(i) & \texttt{RhoCriteria.trans} (first conjunct), \texttt{see\_of\_isGauss} ; CubeDecompositionDefs.lean l.103; PrincipalIntegralClosure.lean l.111 & R \\
-7.8 (3)(ii) & \texttt{RhoCriteria.trans} (second conjunct, TRF) ; CubeDecompositionDefs.lean l.103 & N; proved here for Bs\_t(W,r) and Dn\_t(closure of W,n); the Taylor radius half is Lemma lem:s14-transfer (section 14) \\
-7.9 (i)-(iii) & \texttt{CentredPointDataAtGaussPoint}, \texttt{localPresentationDataAt}; \texttt{CarriedDeformationsSeparably\allowbreak Algebraic.ofAlg} is PROVED (PolydiscInvariance/SeparablyAlgebraicDeformations.lean, EtaleSimpleRoot.lean, EtaleLocalStructure.lean) ; CubeDecompositionDefs.lean l.47; SncBlowups/LocalPresentationData.lean; GaussExtensions.lean l.39 & R (the carrying proof follows the Lean form, EGA IV 8.12.6 and 18.4.6) \\
+7.7 & \texttt{IsGaussExtension}, \texttt{GaussExtensionProperties} (ex, top, invariant\allowbreak{}Radius\_\allowbreak{}iff, tor, ofTor, trans, extM) ; Balls\allowbreak{}And\allowbreak{}Coordinates.lean l.106; Polydisc\allowbreak{}Invariance/\allowbreak{}Gauss\allowbreak{}Extensions.lean l.78 & R for (a)-(e); S for (f),(g); unused hypotheses dropped \\
+7.8 (1),(2) & \texttt{CubeGaussPoints}, \texttt{gaussPointIsGaussExtension\_of\_familyResults}, \texttt{isGaussPoint\_of\_isGauss\allowbreak Extension}, \texttt{isInvariantUnderUnitBall\_pullAlong\_of\_isCube}, \texttt{isGaussExtension\_mem\_tube\_and\_\allowbreak center} ; Cube\allowbreak{}Decomposition\allowbreak{}Defs.lean l.54; Cube\allowbreak{}Gauss\allowbreak{}Points.lean etc. & R \\
+7.8 (3)(i) & \texttt{RhoCriteria.trans} (first conjunct), \texttt{see\_of\_isGauss} ; Cube\allowbreak{}Decomposition\allowbreak{}Defs.lean l.103; Principal\allowbreak{}Integral\allowbreak{}Closure.lean l.111 & R \\
+7.8 (3)(ii) & \texttt{RhoCriteria.trans} (second conjunct, TRF) ; Cube\allowbreak{}Decomposition\allowbreak{}Defs.lean l.103 & N; proved here for Bs\_\allowbreak{}t(W,r) and Dn\_\allowbreak{}t(closure of W,n); the Taylor radius half is Lemma lem:s14-transfer (section 14) \\
+7.9 (i)-(iii) & \texttt{CentredPointDataAtGaussPoint}, \texttt{localPresentationDataAt}; \texttt{CarriedDeformationsSeparably\allowbreak Algebraic.ofAlg} is PROVED (Polydisc\allowbreak{}Invariance/\allowbreak{}Separably\allowbreak{}Algebraic\allowbreak{}Deformations.lean, Etale\allowbreak{}Simple\allowbreak{}Root.lean, Etale\allowbreak{}Local\allowbreak{}Structure.lean) ; Cube\allowbreak{}Decomposition\allowbreak{}Defs.lean l.47; SncBlowups/\allowbreak{}Local\allowbreak{}Presentation\allowbreak{}Data.lean; Gauss\allowbreak{}Extensions.lean l.39 & R (the carrying proof follows the Lean form, EGA IV 8.12.6 and 18.4.6) \\
 \bottomrule
-\end{tabular}
+\end{longtable}
 \end{center}
 %OPEN:
 
@@ -4553,31 +4562,31 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 \SourcePage{146}
 \begin{center}
 \footnotesize
-\begin{tabular}{@{}p{1.6cm}p{7.4cm}p{5.4cm}@{}}
+\begin{longtable}{@{}>{\hspace{0pt}}p{1.6cm}>{\hspace{0pt}}p{7.4cm}>{\hspace{0pt}}p{5.4cm}@{}}
 \toprule
 Statement & Declarations and files & Relation of the printed proof to the formalization \\
-\midrule
-7.9 (iv) & \texttt{TorusSplitsAlongWeightBasis}; \texttt{FixesSeminormOfScalesHomogeneous}; \texttt{TorusCarriedAndCubeTorusOfVariables} (first clause) ; PolydiscInvariance/GaussExtensions.lean l.103-111; CubeCharts/CubeChartProperties.lean l.40-43; SncBlowups/CubeLocalUniformization.lean l.39 & N (stated and proved for every Gauss point and every weight basis, by the graded-chart argument; the conjunction of the two Lean statements, stronger than \texttt{TorusSplitsAlongWeightBasis}, which is for valuations only; Lean proofs not read) \\
-7.9 (v) & \texttt{TorusSplitsAlongWeightBasis} (valuation case); \texttt{TorusCarriedAndCubeTorusOfVariables} ; PolydiscInvariance/GaussExtensions.lean l.103-111; SncBlowups/CubeLocalUniformization.lean l.39 & N (the torus-invariant datum and the Gauss extension description for a valuation; Lean proofs not read) \\
-7.10 & \texttt{GaussNormsContinuousAndCentersFinite}; \texttt{continuousOn\_idealNorm\_radiusBox}, \texttt{finite\_setOf\_isModelCenter\_radiusBox} ; CubeDecompositionDefs.lean l.70; RadiusBox.lean, IdealNormContinuity.lean, FiniteModelCenters.lean & R \\
-7.11 (a) & \texttt{BallIsProductOfAxes} (Lean hypotheses v in M, v $\neq 0$, v\_l $\neq 0$, rho $\geq 0$ kept) ; WeightedBounds.lean l.99; BallProductOfAxes.lean & R (top); statement made readable (subring S), Lean hypotheses kept \\
-7.11 (b) & \texttt{StableIdealHomogeneousComponents}, \texttt{isStable\_exponentComponent} ; CubeDecompositionDefs.lean l.64; CubeGrading.lean, StableExponentComponents.lean & R \\
-7.11 (c) & \texttt{CubeRelabelling} ; CubeDecompositionDefs.lean l.66 & S (formal) \\
-7.12 & \texttt{CellDecompositionExists} (with \texttt{CubeHypotheses} written out) ; CubeDecompositionDefs.lean l.74; CubeCharts/CellDecomposition.lean and helpers & R; Step 4 (homogeneous snc coordinates, Lean \texttt{ExistsHomogeneousLogCoord}) S: standard, justified in one sentence \\
-7.13 & \texttt{ToricRefinementExists} ; GaussExtensions.lean l.28 & N (open-chamber cone argument; the Lean goes through the Hahn field) \\
-7.14 & \texttt{IsGaussPointOfBall} ; BallsAndCoordinates.lean l.132 & definition \\
-7.15 (a)-(e) & \texttt{BallGaussPointProperties} (val, ex, cmp, gauss, ballExt) ; PolydiscInvariance/Directions.lean l.69-88; BallGaussPoints.lean and components & R; unused hypothesis of \texttt{val} dropped; (b)(6) cites Prop. logsub(d) and (d) last sentence: N \\
-7.15 (f) & \texttt{PushedGaussPointExists} ; GaussExtensions.lean l.65 & R \\
-7.15 (g) & \texttt{FamiliesPreservePushedValuation} ; GaussExtensions.lean l.71; PushedValuationFamilies.lean & R (constants are the Lean's); unused \_hAfg, \_hfrA dropped \\
-7.15 (h) & \texttt{ScaledBallCarried} ; GaussExtensions.lean l.57; CarriedScaledBalls.lean (15 modules) & R (the Lean's Y is the paper's vartheta, defined as the Lean's element; N\_0 = m+3) \\
-7.16 (a) & \texttt{PreservesCoeffsDescendsToSpecialization} ; WeightedBounds.lean l.62; PowerScalingSpecialization.lean & R; unused hypotheses dropped \\
-7.16 (b),(c) & \texttt{VisibilityDescendsToSpecialization}; lemma ``trivial action propagates'' ; WeightedBounds.lean l.108; VisibilityDescent.lean & R (exponent h\^{}\{\}\{3n-2\}; conditions abs(u)\textexclamdown abs(h), abs(u')\textexclamdown abs(h)\^{}\{\}4); (c) last step ``g over K, lying over z'': N \\
+\midrule\endfirsthead
+7.9 (iv) & \texttt{TorusSplitsAlongWeightBasis}; \texttt{FixesSeminormOfScalesHomogeneous}; \texttt{TorusCarriedAndCubeTorusOfVariables} (first clause) ; Polydisc\allowbreak{}Invariance/\allowbreak{}Gauss\allowbreak{}Extensions.lean l.103-111; CubeCharts/\allowbreak{}Cube\allowbreak{}Chart\allowbreak{}Properties.lean l.40-43; SncBlowups/\allowbreak{}Cube\allowbreak{}Local\allowbreak{}Uniformization.lean l.39 & N (stated and proved for every Gauss point and every weight basis, by the graded-chart argument; the conjunction of the two Lean statements, stronger than \texttt{TorusSplitsAlongWeightBasis}, which is for valuations only; Lean proofs not read) \\
+7.9 (v) & \texttt{TorusSplitsAlongWeightBasis} (valuation case); \texttt{TorusCarriedAndCubeTorusOfVariables} ; Polydisc\allowbreak{}Invariance/\allowbreak{}Gauss\allowbreak{}Extensions.lean l.103-111; SncBlowups/\allowbreak{}Cube\allowbreak{}Local\allowbreak{}Uniformization.lean l.39 & N (the torus-invariant datum and the Gauss extension description for a valuation; Lean proofs not read) \\
+7.10 & \texttt{GaussNormsContinuousAndCentersFinite}; \texttt{continuousOn\_idealNorm\_radiusBox}, \texttt{finite\_setOf\_isModelCenter\_radiusBox} ; Cube\allowbreak{}Decomposition\allowbreak{}Defs.lean l.70; RadiusBox.lean, Ideal\allowbreak{}Norm\allowbreak{}Continuity.lean, Finite\allowbreak{}Model\allowbreak{}Centers.lean & R \\
+7.11 (a) & \texttt{BallIsProductOfAxes} (Lean hypotheses v in M, v $\neq 0$, v\_\allowbreak{}l $\neq 0$, rho $\geq 0$ kept) ; Weighted\allowbreak{}Bounds.lean l.99; Ball\allowbreak{}Product\allowbreak{}Of\allowbreak{}Axes.lean & R (top); statement made readable (subring S), Lean hypotheses kept \\
+7.11 (b) & \texttt{StableIdealHomogeneousComponents}, \texttt{isStable\_exponentComponent} ; Cube\allowbreak{}Decomposition\allowbreak{}Defs.lean l.64; CubeGrading.lean, Stable\allowbreak{}Exponent\allowbreak{}Components.lean & R \\
+7.11 (c) & \texttt{CubeRelabelling} ; Cube\allowbreak{}Decomposition\allowbreak{}Defs.lean l.66 & S (formal) \\
+7.12 & \texttt{CellDecompositionExists} (with \texttt{CubeHypotheses} written out) ; Cube\allowbreak{}Decomposition\allowbreak{}Defs.lean l.74; CubeCharts/\allowbreak{}Cell\allowbreak{}Decomposition.lean and helpers & R; Step 4 (homogeneous snc coordinates, Lean \texttt{ExistsHomogeneousLogCoord}) S: standard, justified in one sentence \\
+7.13 & \texttt{ToricRefinementExists} ; Gauss\allowbreak{}Extensions.lean l.28 & N (open-chamber cone argument; the Lean goes through the Hahn field) \\
+7.14 & \texttt{IsGaussPointOfBall} ; Balls\allowbreak{}And\allowbreak{}Coordinates.lean l.132 & definition \\
+7.15 (a)-(e) & \texttt{BallGaussPointProperties} (val, ex, cmp, gauss, ballExt) ; Polydisc\allowbreak{}Invariance/\allowbreak{}Directions.lean l.69-88; Ball\allowbreak{}Gauss\allowbreak{}Points.lean and components & R; unused hypothesis of \texttt{val} dropped; (b)(6) cites Prop. logsub(d) and (d) last sentence: N \\
+7.15 (f) & \texttt{PushedGaussPointExists} ; Gauss\allowbreak{}Extensions.lean l.65 & R \\
+7.15 (g) & \texttt{FamiliesPreservePushedValuation} ; Gauss\allowbreak{}Extensions.lean l.71; Pushed\allowbreak{}Valuation\allowbreak{}Families.lean & R (constants are the Lean's); unused \_\allowbreak{}hAfg, \_\allowbreak{}hfrA dropped \\
+7.15 (h) & \texttt{ScaledBallCarried} ; Gauss\allowbreak{}Extensions.lean l.57; Carried\allowbreak{}Scaled\allowbreak{}Balls.lean (15 modules) & R (the Lean's Y is the paper's vartheta, defined as the Lean's element; N\_\allowbreak{}0 = m+3) \\
+7.16 (a) & \texttt{PreservesCoeffsDescendsToSpecialization} ; Weighted\allowbreak{}Bounds.lean l.62; Power\allowbreak{}Scaling\allowbreak{}Specialization.lean & R; unused hypotheses dropped \\
+7.16 (b),(c) & \texttt{VisibilityDescendsToSpecialization}; lemma ``trivial action propagates'' ; Weighted\allowbreak{}Bounds.lean l.108; Visibility\allowbreak{}Descent.lean & R (exponent h\^{}\{\}\{3n-2\}; conditions abs(u)\textexclamdown abs(h), abs(u')\textexclamdown abs(h)\^{}\{\}4); (c) last step ``g over K, lying over z'': N \\
 7.17 & --- ; --- & N (example with N! \textexclamdown{} mu \textexclamdown{} (N+1)!) \\
 \textbf{Section 8} & & \\
 8.1 & \texttt{Patching.PointwiseModelSystem} (\texttt{CubePatching/PointwiseModelSystem.lean}); fields \texttt{Princ}, \texttt{Ext} dropped (vestigial, \texttt{noPrinc}) & R \\
 8.2 & \texttt{UniformizationData.HasWalls} (\texttt{CubePatching/UniformizationGerms.lean} l.87) & R \\
 8.3 & \texttt{GluingProperty}, \texttt{SliceGluingProperty}, \texttt{RationalRankLE}, \texttt{LocalCubeCondition}, \texttt{ExtensionByVariable}, \texttt{IndependentValuesInterior}, \texttt{PrincipalizesFamily/IsPrincipalizationOf}, \texttt{HasLocalCharts} & R \\
-\end{tabular}
+\end{longtable}
 \end{center}
 %OPEN:
 
@@ -4585,10 +4594,10 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 %CONT:
 \SourcePage{147}
 \begingroup\footnotesize
-\noindent\begin{tabular}{>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.56\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}}
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.999\dimexpr 0.07\linewidth\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{0.999\dimexpr 0.56\linewidth\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{0.999\dimexpr 0.29\linewidth\relax}}
 \toprule
 Statement & Declarations and files & Relation of the printed proof to the formalization\\
-\midrule
+\midrule\endfirsthead
 8.4 & composite: \texttt{existsSeeingModelOfInputs} (\texttt{SR/Patching/SeeingModelInputs.lean}), \texttt{fillsCube\_\allowbreak of\_rationalRankLE} (\texttt{SR/Patching/CubeFilling.lean}), \texttt{canGlue\_of\_gluingProperty}, \texttt{slice\allowbreak Extension\_of\_sliceGluingProperty}, \texttt{wallsEmptyAboveDim\_of\_rationalRankLE} (\texttt{SR/Patching/\allowbreak EquivalenceLocus.lean}), \texttt{weakRelativeExtension\_of\_existsSeeingModelRel\_zero} (\texttt{Weak\allowbreak RelativeExtensionInduction.lean}) & R (no single Lean theorem; composite)\\
 8.4 & \texttt{extendsOverCube\_of\_fillsCube} (\texttt{SeeingModelInputs.lean}) & R\\
 8.5 & \texttt{CubePatching/SeenByAllFunctions,BumpFunctions}, \texttt{exists\_between\_hasWalls\_succ\_level} (Lean not opened; countability argument) & R\\
@@ -4611,7 +4620,7 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 9.5 & \texttt{localRefinement\_frame\_empty}, \texttt{lower\_frame\_of\_lower}, \texttt{smaller\_frame\_of\_smaller} (\texttt{LDM/LogNorm\allowbreak Inequalities.lean}) & R\\
 9.6 & \texttt{abhyankarInequalityForAllFrames\_of\_localAlgebraInputs} (\texttt{AbhyankarInequalityForAll\allowbreak Frames.lean}), \texttt{LogNorm.abhyankarInequality} (\texttt{PatchGluing.lean} l.67) & R (easy half of Abhyankar proved in two lines, no citation)\\
 \bottomrule
-\end{tabular}
+\end{longtable}
 \endgroup
 %OPEN:
 
@@ -4620,18 +4629,18 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 \SourcePage{148}
 \begin{center}
 \footnotesize
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.52\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}}
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.999\dimexpr 0.07\linewidth\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{0.999\dimexpr 0.52\linewidth\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{0.999\dimexpr 0.33\linewidth\relax}}
 \toprule
 Statement & Declarations and files & Relation of the printed proof to the formalization \\
-\midrule
+\midrule\endfirsthead
 9.7 & (a),(b),(d): \texttt{le\_of\_isPrincipalSubmodule}, \texttt{exists\_generator\_toFun\_eq\_idealNorm}, \texttt{eq\_span\_singleton\_of\_toFun\_le}, \texttt{center\_le\_of\_span\_eq\_mul\_sup\_mul\_of\_idealNorm\_le}, \texttt{exists\_nat\_pow\_exp\_neg\_one\_pow\_between} (\texttt{SR/Patching/NormalizedBlowupCenter,BoundsSameQIdeals,MonomialBlowupStep.lean}); (c) \texttt{isLogBlowupPoint\_of\_integralClosureIdeal\_eq\_monomials} (\texttt{Patching/LogBlowupPointOfIntegralClosure.lean}); (e) \texttt{isLogBlowupPoint\_trans} (\texttt{Patching/LogBlowupPointTransitivity.lean}); (f) \texttt{isLogBlowupPoint\_of\_dominates} (\texttt{Patching/Dominance.lean}); these are the fields \texttt{mono}, \texttt{trans}, \texttt{base} of \texttt{LocalLogBlowupProperties} (\texttt{LDM/NormCalculus.lean} l.85--98), PROVED for all frames in \texttt{localLogBlowupProperties\_of\_taylorNormNumericalProperties} (\texttt{Patching/LogBlowupPointLaws.lean} l.118) and instantiated in \texttt{SemistableReductionInputs.lean} l.49 (\texttt{normCalculus}) & (a),(b),(d) R*; (c),(e),(f) R* (proofs read; the paper's arguments are the Lean's up to presentation; (c),(e) cited from Lemma lem:centres(h) and lem:bs(d), see section 5) \\
 9.8 & \texttt{ResolutionHypotheses.GlueIdealsAcrossOverlap} (\texttt{SR/Patching/SncChartsAndGluing.lean} l.24), \texttt{glueIdealsAcrossOverlap} (\texttt{GlueIdealsAcrossOverlap.lean} l.55), \texttt{existsPatchGluing} (\texttt{PatchGluing.lean}); refinements \texttt{exists\_isStable\_isPrincipalSubmodule\_of\_isMonomialSubmodule}, \texttt{exists\_isMonomialBlowupStep\_centers\_eq\_of\_boundsMutually} & R* (equal-centre refinement taken from Prop. refine; case ``lo, not hi'' via ``same centre'') \\
 9.9 & \texttt{IsOnWall} (\texttt{LDM/LogBlowupPoints.lean} l.31), \texttt{wall} (\texttt{SeriesFamilies/MuGradingWall.lean} l.23), \texttt{IsOverWall} (\texttt{PointwiseOrderReduction.lean} l.14); \texttt{isOnWall\_iff} & R \\
-9.10 & \texttt{wallIsInvariantOpen}, \texttt{wallIdealsPrincipal}, \texttt{exists\_dominates\_mu\_mem\_of\_mem\_wall} (\texttt{TorificIdealOnWall.lean} l.34), \texttt{WallPointIsTorsorLocalization} (\texttt{TorsorLocalization.lean}), \texttt{MuInvariantChartDescends} (\texttt{MuGradingWall.lean} l.48) & R; finite generation of E\_0 by Gordan's lemma, and (d) fraction field of E\_0 for every x in K\_A: N (Lean's ``Laurent evaluation'' skimmed) \\
+9.10 & \texttt{wallIsInvariantOpen}, \texttt{wallIdealsPrincipal}, \texttt{exists\_dominates\_mu\_mem\_of\_mem\_wall} (\texttt{TorificIdealOnWall.lean} l.34), \texttt{WallPointIsTorsorLocalization} (\texttt{TorsorLocalization.lean}), \texttt{MuInvariantChartDescends} (\texttt{MuGradingWall.lean} l.48) & R; finite generation of E\_\allowbreak{}0 by Gordan's lemma, and (d) fraction field of E\_\allowbreak{}0 for every x in K\_\allowbreak{}A: N (Lean's ``Laurent evaluation'' skimmed) \\
 9.11 & \texttt{weightIdeal}, \texttt{torificIdeal} (\texttt{LogBlowupPoints.lean} l.28--30) & R \\
-9.12 & \texttt{ExistsTorificationData}, \texttt{QuotientUnramifiedOverMonomials} (\texttt{TorificChartMonoid.lean} l.77--84), \texttt{ExistsHomogeneousLogCoord} (\texttt{GlobalPresentations/StableRefinement.lean} l.40) & R; graded-localization facts (G1), (G2): N (the Lean's \texttt{GradingProperties}, \texttt{LargestHomogeneousLocalization} are statement-only) (proofs read in full: (a) \texttt{existsHomogeneousLogCoord\_of\_torusPresentations} (\texttt{HomogeneousLogCoordinates.lean}), (b) \texttt{existsTorificationData\_of\_existsHomogeneousLogCoord} (\texttt{SeriesFamilies/TorificationData.lean}), (c) \texttt{quotientUnramifiedOverMonomials\_of\_existsLogChartNearPoint} (\texttt{TorusChartUnramified.lean}); the paper prints them as (a)-(c) with the data \texttt{HomogeneousLogCoordinates} (l.34-61), instantiated in \texttt{LogBlowupsAndTaylorMaps.lean} l.439-451, 694-705; (c) without the splitting of P\_0; the graded-localization facts (G1), (G2) proved in the paper, N, Lean \texttt{GradingProperties}, \texttt{LargestHomogeneousLocalization} statement-only) \\
+9.12 & \texttt{ExistsTorificationData}, \texttt{QuotientUnramifiedOverMonomials} (\texttt{TorificChartMonoid.lean} l.77--84), \texttt{ExistsHomogeneousLogCoord} (\texttt{GlobalPresentations/StableRefinement.lean} l.40) & R; graded-localization facts (G1), (G2): N (the Lean's \texttt{GradingProperties}, \texttt{LargestHomogeneousLocalization} are statement-only) (proofs read in full: (a) \texttt{existsHomogeneousLogCoord\_of\_torusPresentations} (\texttt{HomogeneousLogCoordinates.lean}), (b) \texttt{existsTorificationData\_of\_existsHomogeneousLogCoord} (\texttt{SeriesFamilies/TorificationData.lean}), (c) \texttt{quotientUnramifiedOverMonomials\_of\_existsLogChartNearPoint} (\texttt{TorusChartUnramified.lean}); the paper prints them as (a)-(c) with the data \texttt{HomogeneousLogCoordinates} (l.34-61), instantiated in \texttt{LogBlowupsAndTaylorMaps.lean} l.439-451, 694-705; (c) without the splitting of P\_\allowbreak{}0; the graded-localization facts (G1), (G2) proved in the paper, N, Lean \texttt{GradingProperties}, \texttt{LargestHomogeneousLocalization} statement-only) \\
 9.13 & \texttt{ExistsWallTorification} (\texttt{BallFamilies.lean} l.42); \texttt{existsWallTorification\_of\_extendStrictlyStableIdeal} (\texttt{WallTorification.lean}), \texttt{TorusIdealStrictlyStableOnWall}, \texttt{TorificationBlowupPreservesGoodOnWall}, \texttt{TorificationBlowupPreservesGood} (\texttt{TorificChartMonoid.lean} l.85), \texttt{TorificationLatticeSplits} (\texttt{TorificationChartMonoidSplit.lean}), \texttt{UnramifiedOverMonoidAlgebraGood} & R* (Steps 1-3 and lattice lemma read; Step 3 compared with the Lean (\texttt{exists\_torificChart\_isLogRegular\_of\_mem\_normalizedBlowup}, \texttt{isLogRegular\_comap\_of\_mem\_spec\_torificChart}); toric description of blowup charts: argument given here; etaleness from the proof of Thm 3.4(2)) \\
-\end{tabular}
+\end{longtable}
 \end{center}
 %OPEN:
 
@@ -4639,10 +4648,10 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 %CONT:
 \SourcePage{149}
 {\footnotesize
-\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.08\linewidth}>{\raggedright\arraybackslash}p{0.52\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash\hspace{0pt}}p{0.08\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.52\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.34\linewidth}@{}}
 \toprule
 Statement & Declarations and files & Relation of the printed proof to the formalization \\
-\midrule
+\midrule\endfirsthead
 9.14 & \texttt{ExistsWallQuotient} (\texttt{BallFamilies.lean} l.48); \texttt{existsWallQuotient\_of\_extend\_of\_wall} (\texttt{WallQuotient.lean}), \texttt{WallQuotientLiesOverOpen}, \texttt{WallQuotientMemBlowupWeightZero}, \texttt{WallIsBlowupOfPullback}, \texttt{weightZeroIdealIsCoherent\_of\_gradingProperties} (\texttt{CoherentWeightZeroIdeal.lean}) & R* (Steps 1, 4, 5 the Lean's; Step 2 coherence; Step 3 a separatedness argument ``R'' = R''' in place of the Lean's chart containment, both read; also \texttt{WallQuotientMemBlowupWeightZero} (\texttt{WeightZeroIdealDefs.lean} l.32), \texttt{wallQuotientMemBlowupWeightZero\_of\_theories}, \texttt{le\_of\_dominates\_of\_isNormal}) \\
 9.15 & \texttt{TorusWeightIsMonomial} (\texttt{BallFamilies.lean} l.39), PROVED: \texttt{torusWeightIsMonomial\_of\_cubeProperties} (\texttt{TorusWeightMonomiality.lean}) $=$ \texttt{isMonomialIdeal\_weightIdeal} (\texttt{MonomialWeightIdeals.lean}) after \texttt{isLocalizationOfHomogeneousMonomials\_of\_cubeProperties} (\texttt{HomogeneousMonomialsOfCubes.lean}); instantiated in \texttt{SemistableReductionInputs.lean} l.47 (\texttt{torMono}) & R (the proof is the Lean's; the paper states it for iterated log blowups, equivalent to the Lean's single log blowup by Lemma lem:centres(h)) \\
 9.16 & \texttt{IsSlice} (\texttt{PointwiseOrderReduction.lean} l.20), \texttt{IsWallModelSequence}, \texttt{WallCenterData} (\texttt{WallCenterData.lean}) & R \\
@@ -4654,9 +4663,9 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 10.2 & \texttt{ExistsGammaRadius} (l.110), \texttt{existsGammaRadius} (\texttt{GammaRadius.lean}), \texttt{exists\_isStable\_idealNorm\_eq\_gammaRadius} (\texttt{StableIdealOfGammaRadius.lean}) & R* (both files read in full; the formula for a is the Lean's) \\
 10.3 & \texttt{ExistsLambdaRadius} (l.119), \texttt{existsLambdaRadius\_of\_existsStableIdealNormEq} (\texttt{LambdaRadius.lean}), \texttt{StableIdealData.lean}, \texttt{lambda\_mem\_Ioc\_and\_exists\_point} (\texttt{LambdaBounds.lean}) & R* (these three files read in full; helpers \texttt{ballSup\_le\_ballSup\_div\_iff}, \texttt{pow\_mul\_max\_le\_iff}, \texttt{BalancedSumIdeal.lean} not opened, their content (elementary real arithmetic) reconstructed). \\
 10.4 & \texttt{roundIdeal}, \texttt{roundSpace}, \texttt{IsRoundConstruction} (l.36--49), \texttt{AppendsBallFamily}, \texttt{IsBallLocalization} & R \\
-10.5 & (1) \texttt{ExistsRoundDecreasingCodim} (l.77), \texttt{existsRoundDecreasingCodim} (\texttt{RoundDecreasingCodim.lean}), \texttt{RoundTubeDescription} (l.81); (2) \texttt{RoundExtendsToCube} (l.90), \texttt{TubeBallSup.lean}, \texttt{RoundIdealPullback.lean}; (3)(i) \texttt{RoundSpacesAgreeAtCommonPoint} (l.104), \texttt{RoundCentersAgree.lean} (core lemma read); (3)(ii) \texttt{RoundTransportsToOverlap} (l.99), \texttt{ballCoeffsIndependentOfNeighborhood} & R* ((1) codimension hypothesis (iii) of the drop theorem supplied by an argument from strict monotonicity (abs(d) = n), the Lean's \texttt{exists\_ballPresentation\_coeff\_eq\_idealNorm} not opened; (1) last clause at every point of C\_R via Lemma lem:s05-characters (no log regularity, as in the Lean's \texttt{roundSpace}); (2)(b) via axiom (unit) + Prop.\ logsub instead of the Lean's codim-0 field; (2) equivalence transfer written out) \\
+10.5 & (1) \texttt{ExistsRoundDecreasingCodim} (l.77), \texttt{existsRoundDecreasingCodim} (\texttt{RoundDecreasingCodim.lean}), \texttt{RoundTubeDescription} (l.81); (2) \texttt{RoundExtendsToCube} (l.90), \texttt{TubeBallSup.lean}, \texttt{RoundIdealPullback.lean}; (3)(i) \texttt{RoundSpacesAgreeAtCommonPoint} (l.104), \texttt{RoundCentersAgree.lean} (core lemma read); (3)(ii) \texttt{RoundTransportsToOverlap} (l.99), \texttt{ballCoeffsIndependentOfNeighborhood} & R* ((1) codimension hypothesis (iii) of the drop theorem supplied by an argument from strict monotonicity (abs(d) = n), the Lean's \texttt{exists\_ballPresentation\_coeff\_eq\_idealNorm} not opened; (1) last clause at every point of C\_\allowbreak{}R via Lemma lem:s05-characters (no log regularity, as in the Lean's \texttt{roundSpace}); (2)(b) via axiom (unit) + Prop.\ logsub instead of the Lean's codim-0 field; (2) equivalence transfer written out) \\
 10.6 & \texttt{PointwiseRelativeExtensionOfUniform} (l.64), \texttt{pointwiseRelativeExtensionOfUniform} (\texttt{PointwiseRelativeExtension.lean}), \texttt{localizingOpen} (\texttt{LocalizingOpens.lean} l.34) & R (union open set) \\
-\end{tabular}
+\end{longtable}
 }
 %OPEN:
 
@@ -4665,30 +4674,30 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 \SourcePage{150}
 \begin{center}
 \small
-\begin{tabular}{>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{8.2cm}>{\raggedright\arraybackslash}p{5.6cm}}
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.967\dimexpr 1.4cm\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{0.967\dimexpr 8.2cm\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{0.967\dimexpr 5.6cm\relax}}
 \toprule
 Statement & Declarations and files & Relation of the printed proof to the formalization \\
-\midrule
+\midrule\endfirsthead
 10.7 & \texttt{LocalizedFrame.PointwiseOrderReduction} (l.54) & R \\
 10.8 & \texttt{PointwiseOrderReductionInduction} (l.132), \texttt{pointwiseOrderReductionInduction\_of\_exists\_round\_and\_cube} (\texttt{PointwiseOrderReductionInduction.lean}), \texttt{isGoodAtCenter\_and\_boundsMutually\_of\_log\_sub\_le} (\texttt{StableExtensionPrincipal.lean} l.48--118) & R$^*$ (overlap argument written out; threshold x'' = (x'+x)/2) \\
 10.9 & \texttt{ExistsPatchingFamilyOfLowerCodim}, \texttt{ExistsPatchingFamily} (\texttt{LocalDominatingModels.lean} l.33--41), \texttt{forall\_of\_pointwiseOrderReductionInduction} (\texttt{PatchingFamilyFromOrderReduction.lean}), \texttt{of\_codim\_of\_lower} (\texttt{CodimensionInduction.lean}), \texttt{existsPatchingFamily} (\texttt{PatchingFamily.lean}) & R \\
 10.10 & \texttt{HasTaylorRadiusFormula} (\texttt{LocalDominatingModels.lean} l.19); radius not named in Lean & R (Berkovich reading) \\
-10.11 & \texttt{ExistsModelOnAnnulusOfLowerCodim}, \texttt{ExistsModelOnAnnulus} (l.42--50), \texttt{existsModelOnAnnulusOfLowerCodim\_of\_existsRoundDecreasingCodim} (\texttt{ModelOnAnnulus.lean}), \texttt{ModelOnAnnulusCodimZero.lean}, \texttt{exists\_isLogRegular\_isModelCenter\_chain} (\texttt{LogRegularModelCenterChain.lean}), generator lemmas (\texttt{PowerIdealGenerators.lean}, \texttt{QuotientIdealGenerators.lean}), \texttt{InductionData.exists\_roundFrame\_point\_boundsMutually} (\texttt{RoundFramePointBounds.lean}), \texttt{exists\_isLogRegular\_isModelCenter\_roundIdeal} (\texttt{LogRegularRoundIdeal.lean}) & R (structure the Lean's: relative pointwise (R); the small-radius lemma is the formalization's route: z\_c dominates the centre y' of u on X\_\{s'\}, where pi\{\}\{M\_0+1\}+(v) is principal because the restriction of t is good at u; V is not shrunk) \\
+10.11 & \texttt{ExistsModelOnAnnulusOfLowerCodim}, \texttt{ExistsModelOnAnnulus} (l.42--50), \texttt{existsModelOnAnnulusOfLowerCodim\_of\_existsRoundDecreasingCodim} (\texttt{ModelOnAnnulus.lean}), \texttt{ModelOnAnnulusCodimZero.lean}, \texttt{exists\_isLogRegular\_isModelCenter\_chain} (\texttt{LogRegularModelCenterChain.lean}), generator lemmas (\texttt{PowerIdealGenerators.lean}, \texttt{QuotientIdealGenerators.lean}), \texttt{InductionData.exists\_roundFrame\_point\_boundsMutually} (\texttt{RoundFramePointBounds.lean}), \texttt{exists\_isLogRegular\_isModelCenter\_roundIdeal} (\texttt{LogRegularRoundIdeal.lean}) & R (structure the Lean's: relative pointwise (R); the small-radius lemma is the formalization's route: z\_\allowbreak{}c dominates the centre y' of u on X\_\{s'\}, where pi\{\}\{M\_\allowbreak{}0+1\}+(v) is principal because the restriction of t is good at u; V is not shrunk) \\
 10.12 & none & N \\
 \textbf{Section 11} & & \\
 11.1 (a) & \texttt{TubeTopology.cont}; \texttt{existsRefinementOfSmallerCodim} & R (= Prop.~2.7(v)) \\
-11.1 (b) & \texttt{LocalizedFrame.levelSet} (LocalDominatingModels/LocalizedFrames.lean l.33), \texttt{ModelAsFrame} & R$^*$ \\
-11.1 (c) & \texttt{StratumClosureProperties}, \texttt{BoundaryStrataProperties} (GaussPointPrincipalizationDefs.lean l.64, l.68) & first assertion = Prop.~4.19(b) (R); second assertion N (Lean statement-only) \\
-11.1 (d) & \texttt{GoodSncLociStableIdeals} (GoodSncLociIdeals.lean, read), from \texttt{GoodLocusIsOpen}, \texttt{GoodLocusInvariant} (\texttt{goodLocusInvariant}, SeriesFamilies/GoodLocusInvariance.lean: invariance derived from descent) & N (via Prop.~4.19(c) and Prop.~4.12(4); criterion \texttt{StableIdealSheafProperties.compl} not read) \\
-11.2 & \texttt{card\_le\_latticeRank\_of\_linearIndependent\_log} (SncBlowups/LatticeRankBound.lean l.46) & R \\
-11.3 & \texttt{ExistsLogResolutionGoodLocus} (SncBlowups/LogResolutionGoodLocus.lean, read); unit-radius clause \texttt{UnitRadiusSncOfLocalization} (UnitRadiusSncDefs.lean) & R$^*$ \\
-11.4 & \texttt{MonomialIdealProperties} (second clause, used in SncBlowups/LogRegularBelowStrata.lean l.72) & N (Lean statement only) \\
-11.5 & \texttt{IsStrictlyStable}, \texttt{IsCutOutByBoundary} (JacobianCriterionDefs.lean l.18), \texttt{SncWhereRadiusUnit}, \texttt{IsStablePrincipal}; \texttt{StratumHypotheses} (StableSncModelDefs.lean l.65); def:cut = \texttt{IsTransverseCut} (Transversalization.lean l.11) & D \\
-11.6 & \texttt{ExistsRestrictionToClosure}, \texttt{IsRestrictionToClosure} (StableSncModelDefs.lean l.84/130, l.29-31); proof \texttt{BallFamilies.existsRestrictionToClosure} (SeriesFamilies/ RestrictionToClosure.lean), \texttt{RestrictedFrame.lean}, \texttt{RestrictIdealBoundary.lean}, \texttt{RestrictSpaceMembership.lean}, \texttt{RestrictIdealLogSmooth.lean} (all read); \texttt{Induced*.lean}, \texttt{ResidueMapInducedPresentationProperties} (statement-only), \texttt{CarrierBaseChange} (read), \texttt{NormalizedClosureProperties} (statement-only) & R$^*$ (Step 1, algebraicity of the induced flows: the proof of Lemma 4.20 (\texttt{CarrierBaseChange}, read in full) applied to rho\_*(B), the only new point being the equal fraction fields; Step 2 (model) S) \\
-11.8 & \texttt{resolutionFrameOfCutStratum} (SncBlowups/ResolutionFrameOfCutStratum.lean); dimension formula \texttt{TrdegResidueEqEffPlusRank} replaced by Lemma 2.3 & R \\
-11.9 & \texttt{CodimLEOfRestriction} (GlobalPresentations/StableRefinement.lean l.10), \texttt{codimLEAt\_of\_isRestrictionToClosure} (SeriesFamilies/ClosureRestrictionCodim.lean), \texttt{restrictionWordsReduce}, \texttt{ratiosAlgIndependentAt\_of\_mul\_laurent\_eq} & R$^*$ (read in full; the printed proof is an orbit-form reformulation of the Lean's witness count); the sharper bound cod(z')¡=cod(z)-c: N \\
+11.1 (b) & \texttt{LocalizedFrame.levelSet} (Local\allowbreak{}Dominating\allowbreak{}Models/\allowbreak{}Localized\allowbreak{}Frames.lean l.33), \texttt{ModelAsFrame} & R$^*$ \\
+11.1 (c) & \texttt{StratumClosureProperties}, \texttt{BoundaryStrataProperties} (Gauss\allowbreak{}Point\allowbreak{}Principalization\allowbreak{}Defs.lean l.64, l.68) & first assertion = Prop.~4.19(b) (R); second assertion N (Lean statement-only) \\
+11.1 (d) & \texttt{GoodSncLociStableIdeals} (Good\allowbreak{}Snc\allowbreak{}Loci\allowbreak{}Ideals.lean, read), from \texttt{GoodLocusIsOpen}, \texttt{GoodLocusInvariant} (\texttt{goodLocusInvariant}, Series\allowbreak{}Families/\allowbreak{}Good\allowbreak{}Locus\allowbreak{}Invariance.lean: invariance derived from descent) & N (via Prop.~4.19(c) and Prop.~4.12(4); criterion \texttt{StableIdealSheafProperties.compl} not read) \\
+11.2 & \texttt{card\_le\_latticeRank\_of\_linearIndependent\_log} (SncBlowups/\allowbreak{}Lattice\allowbreak{}Rank\allowbreak{}Bound.lean l.46) & R \\
+11.3 & \texttt{ExistsLogResolutionGoodLocus} (SncBlowups/\allowbreak{}Log\allowbreak{}Resolution\allowbreak{}Good\allowbreak{}Locus.lean, read); unit-radius clause \texttt{UnitRadiusSncOfLocalization} (Unit\allowbreak{}Radius\allowbreak{}Snc\allowbreak{}Defs.lean) & R$^*$ \\
+11.4 & \texttt{MonomialIdealProperties} (second clause, used in SncBlowups/\allowbreak{}Log\allowbreak{}Regular\allowbreak{}Below\allowbreak{}Strata.lean l.72) & N (Lean statement only) \\
+11.5 & \texttt{IsStrictlyStable}, \texttt{IsCutOutByBoundary} (Jacobian\allowbreak{}Criterion\allowbreak{}Defs.lean l.18), \texttt{SncWhereRadiusUnit}, \texttt{IsStablePrincipal}; \texttt{StratumHypotheses} (Stable\allowbreak{}Snc\allowbreak{}Model\allowbreak{}Defs.lean l.65); def:cut = \texttt{IsTransverseCut} (Transversalization.lean l.11) & D \\
+11.6 & \texttt{ExistsRestrictionToClosure}, \texttt{IsRestrictionToClosure} (Stable\allowbreak{}Snc\allowbreak{}Model\allowbreak{}Defs.lean l.84/130, l.29-31); proof \texttt{BallFamilies.existsRestrictionToClosure} (Series\allowbreak{}Families/ Restriction\allowbreak{}To\allowbreak{}Closure.lean), \texttt{RestrictedFrame.lean}, \texttt{RestrictIdealBoundary.lean}, \texttt{RestrictSpaceMembership.lean}, \texttt{RestrictIdealLogSmooth.lean} (all read); \texttt{Induced*.lean}, \texttt{ResidueMapInducedPresentationProperties} (statement-only), \texttt{CarrierBaseChange} (read), \texttt{NormalizedClosureProperties} (statement-only) & R$^*$ (Step 1, algebraicity of the induced flows: the proof of Lemma 4.20 (\texttt{CarrierBaseChange}, read in full) applied to rho\_*(B), the only new point being the equal fraction fields; Step 2 (model) S) \\
+11.8 & \texttt{resolutionFrameOfCutStratum} (SncBlowups/\allowbreak{}Resolution\allowbreak{}Frame\allowbreak{}Of\allowbreak{}Cut\allowbreak{}Stratum.lean); dimension formula \texttt{TrdegResidueEqEffPlusRank} replaced by Lemma 2.3 & R \\
+11.9 & \texttt{CodimLEOfRestriction} (Global\allowbreak{}Presentations/\allowbreak{}Stable\allowbreak{}Refinement.lean l.10), \texttt{codimLEAt\_of\_isRestrictionToClosure} (Series\allowbreak{}Families/\allowbreak{}Closure\allowbreak{}Restriction\allowbreak{}Codim.lean), \texttt{restrictionWordsReduce}, \texttt{ratiosAlgIndependentAt\_of\_mul\_laurent\_eq} & R$^*$ (read in full; the printed proof is an orbit-form reformulation of the Lean's witness count); the sharper bound cod(z')¡=cod(z)-c: N \\
 \bottomrule
-\end{tabular}
+\end{longtable}
 \end{center}
 %OPEN:
 
@@ -4696,110 +4705,108 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 %CONT:
 \SourcePage{151}
 \begingroup\small
-\noindent\begin{tabular}{>{\raggedright\arraybackslash}p{0.7in}>{\raggedright\arraybackslash}p{3.2in}>{\raggedright\arraybackslash}p{2.1in}}
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.965\dimexpr 0.7in\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{0.965\dimexpr 3.2in\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{0.965\dimexpr 2.1in\relax}}
 \toprule
 Statement & Declarations and files & Relation of the printed proof to the formalization \\
-\midrule
-11.10 & \texttt{ResolutionFrameOfCutStratum} (CutStratumFrameDefs.lean l.12) & R \\
-11.11 (a),(b) & \texttt{StableIdealsRestrictAndPullBack} (StableSncModelDefs.lean l.127/139); SncBlowups/\allowbreak StableRestrictIdeal.lean, StablePreimageIntegralClosure.lean & R \\
-11.11 (c) & \texttt{RestrictionGoodNearLocus} (GaussPointPrincipalizationDefs.lean l.72), RestrictionNearLocus.lean; \texttt{StratumSncForTrace} (statement-only) & R* (trace argument N; Lean concludes membership + log regularity, paper states snc, true via the trace argument) \\
-11.11 (d) & \texttt{DeltaIdealStableGeneratedByMinors} (CutStratumFrameDefs.lean l.7); DeltaIdealGeneratedByMinors.lean, MulInvIdealCoeffs.lean & R \\
-11.11 (e) & \texttt{ExistsStableSingularLocusIdeal} (GaussPointPrincipalizationDefs.lean l.95); StableSingularLocusIdeal.lean, JacobianFailureLocusStable.lean, BadLocusIdeal.lean; \texttt{Jacobian\allowbreak CriterionIffCut} statement-only & R (Jacobian criterion C) \\
-11.12 & \texttt{SncOfFiniteCoverBlowup} (GaussPointPrincipalizationDefs.lean l.79; misnomer), \texttt{local\allowbreak Generation\_of\_integralClosure} (LocalGenerationOfIntegralClosure.lean); global/chart gluing \texttt{GluedStarIdeal.lean} skimmed; transverse-cut clause from \texttt{InductiveTransversalization}, \texttt{GluedTransversalization}, \texttt{ChartTransversalization} & R* (uniformity ``for all s,d exists e'' is the Lean proof's, not its statement) \\
-11.13 & \texttt{ExistsChartBlowupSnc} (StableSncModelDefs.lean l.133/145), \texttt{existsChartBlowupSnc} (ChartBlowupSnc.lean) & R; Step 0 (a),(b): N (Lean statement-only); Step 0(c): Lean form \texttt{exists\_pow\_mem\_spanIn\_of\_prod\_\allowbreak mem\_radical} (NonUnitSpan.lean l.168) with radical identity \texttt{radical\_eq\_radical\_mul\_prod\_div\_pow} (RadicalOfProductDivPow.lean l.44) proved here: N; Step 2: N \\
-11.14 & \texttt{NormalizedBlowupChartEqAdjoinPow}, \texttt{BlowupIdentification} (JacobianCriterionDefs.lean l.82, l.85) & N ((i) standard + SH citations; Lean \texttt{Blowup\allowbreak Identification} compared, exact) \\
-11.15 & \texttt{ChartBlowupGeneratesClosureIdeal} (JacobianCriterionDefs.lean l.62), ChartBlowupGeneratesClosureIdeal.lean, DivPowMaximalIdeal.lean & R \\
-11.16 & \texttt{ConormalGenOfDeltaPrincipal}, ConormalGeneratorOfDeltaPrincipal.lean & R \\
-11.17 & \texttt{ExistsSncLogCoordOfResidue} (SncLogCoordinatesFromResidue.lean) + \texttt{LogCoordinatesLift\allowbreak FromResidue} (Transversalization.lean l.17; LogCoordinateLifts.lean) & R* (B essentially of finite type assumed, as needed mathematically; the Lean's snc is formal; only the y-clause of regcrit+ stated) \\
+\midrule\endfirsthead
+11.10 & \texttt{ResolutionFrameOfCutStratum} (Cut\allowbreak{}Stratum\allowbreak{}Frame\allowbreak{}Defs.lean l.12) & R \\
+11.11 (a),(b) & \texttt{StableIdealsRestrictAndPullBack} (Stable\allowbreak{}Snc\allowbreak{}Model\allowbreak{}Defs.lean l.127/139); SncBlowups/\allowbreak Stable\allowbreak{}Restrict\allowbreak{}Ideal.lean, Stable\allowbreak{}Preimage\allowbreak{}Integral\allowbreak{}Closure.lean & R \\
+11.11 (c) & \texttt{RestrictionGoodNearLocus} (Gauss\allowbreak{}Point\allowbreak{}Principalization\allowbreak{}Defs.lean l.72), Restriction\allowbreak{}Near\allowbreak{}Locus.lean; \texttt{StratumSncForTrace} (statement-only) & R* (trace argument N; Lean concludes membership + log regularity, paper states snc, true via the trace argument) \\
+11.11 (d) & \texttt{DeltaIdealStableGeneratedByMinors} (Cut\allowbreak{}Stratum\allowbreak{}Frame\allowbreak{}Defs.lean l.7); Delta\allowbreak{}Ideal\allowbreak{}Generated\allowbreak{}By\allowbreak{}Minors.lean, Mul\allowbreak{}Inv\allowbreak{}Ideal\allowbreak{}Coeffs.lean & R \\
+11.11 (e) & \texttt{ExistsStableSingularLocusIdeal} (Gauss\allowbreak{}Point\allowbreak{}Principalization\allowbreak{}Defs.lean l.95); Stable\allowbreak{}Singular\allowbreak{}Locus\allowbreak{}Ideal.lean, Jacobian\allowbreak{}Failure\allowbreak{}Locus\allowbreak{}Stable.lean, Bad\allowbreak{}Locus\allowbreak{}Ideal.lean; \texttt{Jacobian\allowbreak CriterionIffCut} statement-only & R (Jacobian criterion C) \\
+11.12 & \texttt{SncOfFiniteCoverBlowup} (Gauss\allowbreak{}Point\allowbreak{}Principalization\allowbreak{}Defs.lean l.79; misnomer), \texttt{local\allowbreak Generation\_of\_integralClosure} (Local\allowbreak{}Generation\allowbreak{}Of\allowbreak{}Integral\allowbreak{}Closure.lean); global/\allowbreak{}chart gluing \texttt{GluedStarIdeal.lean} skimmed; transverse-cut clause from \texttt{InductiveTransversalization}, \texttt{GluedTransversalization}, \texttt{ChartTransversalization} & R* (uniformity ``for all s,d exists e'' is the Lean proof's, not its statement) \\
+11.13 & \texttt{ExistsChartBlowupSnc} (Stable\allowbreak{}Snc\allowbreak{}Model\allowbreak{}Defs.lean l.133/145), \texttt{existsChartBlowupSnc} (Chart\allowbreak{}Blowup\allowbreak{}Snc.lean) & R; Step 0 (a),(b): N (Lean statement-only); Step 0(c): Lean form \texttt{exists\_pow\_mem\_spanIn\_of\_prod\_\allowbreak mem\_radical} (NonUnitSpan.lean l.168) with radical identity \texttt{radical\_eq\_radical\_mul\_prod\_div\_pow} (Radical\allowbreak{}Of\allowbreak{}Product\allowbreak{}Div\allowbreak{}Pow.lean l.44) proved here: N; Step 2: N \\
+11.14 & \texttt{NormalizedBlowupChartEqAdjoinPow}, \texttt{BlowupIdentification} (Jacobian\allowbreak{}Criterion\allowbreak{}Defs.lean l.82, l.85) & N ((i) standard + SH citations; Lean \texttt{Blowup\allowbreak Identification} compared, exact) \\
+11.15 & \texttt{ChartBlowupGeneratesClosureIdeal} (Jacobian\allowbreak{}Criterion\allowbreak{}Defs.lean l.62), Chart\allowbreak{}Blowup\allowbreak{}Generates\allowbreak{}Closure\allowbreak{}Ideal.lean, Div\allowbreak{}Pow\allowbreak{}Maximal\allowbreak{}Ideal.lean & R \\
+11.16 & \texttt{ConormalGenOfDeltaPrincipal}, Conormal\allowbreak{}Generator\allowbreak{}Of\allowbreak{}Delta\allowbreak{}Principal.lean & R \\
+11.17 & \texttt{ExistsSncLogCoordOfResidue} (Snc\allowbreak{}Log\allowbreak{}Coordinates\allowbreak{}From\allowbreak{}Residue.lean) + \texttt{LogCoordinatesLift\allowbreak FromResidue} (Transversalization.lean l.17; Log\allowbreak{}Coordinate\allowbreak{}Lifts.lean) & R* (B essentially of finite type assumed, as needed mathematically; the Lean's snc is formal; only the y-clause of regcrit+ stated) \\
 11.18 & --- & N (example, recomputed in char 2, 3) \\
-11.19 & \texttt{SingularLocusIdeals.ExistsStableSncModel} (StableSncModelDefs.lean l.146); \texttt{existsStable\allowbreak SncModel\_of\_existsLogResolutionGoodLocus} (StableSncModel.lean), StableTaylorNormBound.lean, StableNormalizedBlowup.lean (\texttt{exists\_isStable\_liesOver\_\allowbreak normalizedBlowup}), IdealNormOnTube.lean (case abs(pi)=1, l.27-34) & R* (Step 2 printed via Prop. step + Lemma 11.3) \\
-11.20 & \texttt{ExistsStableIdealSncNearClosure} (StableSncModelDefs.lean l.151), StableIdealSncNearClosure.lean; transverse-cut and unit-off-closure clauses \texttt{Inductive\allowbreak Transversalization} (Transversalization.lean l.47, InductiveTransversalization.lean) & R \\
-11.21 & \texttt{ExistsBlowupSncAtNextStratum} (GaussPointPrincipalizationDefs.lean l.87), \texttt{existsBlowupSnc\allowbreak AtNextStratum\_of\_perfectBaseField} (SncBlowupNextStratum.lean), PartialPrincipalization.lean, StableIdealBelowStratum.lean, LogRegularBelowStrata.lean & R* (strata facts: N; (D3) verification added) \\
-11.22 & \texttt{ExistsBlowupSncAboveStrata} (GaussPointPrincipalizationDefs.lean l.92), SncBlowupAboveStrata.lean, SncBlowupAboveRank.lean & R \\
-\end{tabular}
+11.19 & \texttt{SingularLocusIdeals.ExistsStableSncModel} (Stable\allowbreak{}Snc\allowbreak{}Model\allowbreak{}Defs.lean l.146); \texttt{existsStable\allowbreak SncModel\_of\_existsLogResolutionGoodLocus} (Stable\allowbreak{}Snc\allowbreak{}Model.lean), Stable\allowbreak{}Taylor\allowbreak{}Norm\allowbreak{}Bound.lean, Stable\allowbreak{}Normalized\allowbreak{}Blowup.lean (\texttt{exists\_isStable\_liesOver\_\allowbreak normalizedBlowup}), Ideal\allowbreak{}Norm\allowbreak{}On\allowbreak{}Tube.lean (case abs(pi)=1, l.27-34) & R* (Step 2 printed via Prop. step + Lemma 11.3) \\
+11.20 & \texttt{ExistsStableIdealSncNearClosure} (Stable\allowbreak{}Snc\allowbreak{}Model\allowbreak{}Defs.lean l.151), Stable\allowbreak{}Ideal\allowbreak{}Snc\allowbreak{}Near\allowbreak{}Closure.lean; transverse-cut and unit-off-closure clauses \texttt{Inductive\allowbreak Transversalization} (Transversalization.lean l.47, Inductive\allowbreak{}Transversalization.lean) & R \\
+11.21 & \texttt{ExistsBlowupSncAtNextStratum} (Gauss\allowbreak{}Point\allowbreak{}Principalization\allowbreak{}Defs.lean l.87), \texttt{existsBlowupSnc\allowbreak AtNextStratum\_of\_perfectBaseField} (Snc\allowbreak{}Blowup\allowbreak{}Next\allowbreak{}Stratum.lean), Partial\allowbreak{}Principalization.lean, Stable\allowbreak{}Ideal\allowbreak{}Below\allowbreak{}Stratum.lean, Log\allowbreak{}Regular\allowbreak{}Below\allowbreak{}Strata.lean & R* (strata facts: N; (D3) verification added) \\
+11.22 & \texttt{ExistsBlowupSncAboveStrata} (Gauss\allowbreak{}Point\allowbreak{}Principalization\allowbreak{}Defs.lean l.92), Snc\allowbreak{}Blowup\allowbreak{}Above\allowbreak{}Strata.lean, Snc\allowbreak{}Blowup\allowbreak{}Above\allowbreak{}Rank.lean & R \\
+\end{longtable}
 \endgroup
 %OPEN:
 
 % ===== page 152 =====
 %CONT:
 \SourcePage{152}
-\noindent
-\begin{tabular}{@{}p{0.11\linewidth}p{0.53\linewidth}p{0.30\linewidth}@{}}
+\begin{longtable}{@{}>{\hspace{0pt}}p{0.11\linewidth}>{\hspace{0pt}}p{0.53\linewidth}>{\hspace{0pt}}p{0.30\linewidth}@{}}
 \toprule
 Statement & Declarations and files & Relation of the printed proof to the formalization \\
-\midrule
-11.23 & \texttt{Cubes.ExistsRefinementOfSmallerCodim} / \texttt{ExistsRefinementOfRank} (LocalDominatingModels.lean l.85, l.26); \texttt{SingularLocusIdeals.existsRefinementOfSmallerCodim} (SncBlowups/RefinementOfSmallerCodim.lean l.35); Step 1: \texttt{ExistsBlowupPrincipalizesGoodLocus} -¿ \texttt{exists\_isMonomialBlowupStep\_liesOver} (MonomialBlowupLiesOver.lean), \texttt{ExistsLogResolutionGoodLocus} & R$^*$ \\
+\midrule\endfirsthead
+11.23 & \texttt{Cubes.ExistsRefinementOfSmallerCodim} / \texttt{ExistsRefinementOfRank} (Local\allowbreak{}Dominating\allowbreak{}Models.lean l.85, l.26); \texttt{SingularLocusIdeals.existsRefinementOfSmallerCodim} (SncBlowups/\allowbreak{}Refinement\allowbreak{}Of\allowbreak{}Smaller\allowbreak{}Codim.lean l.35); Step 1: \texttt{ExistsBlowupPrincipalizesGoodLocus} -¿ \texttt{exists\_isMonomialBlowupStep\_liesOver} (Monomial\allowbreak{}Blowup\allowbreak{}Lies\allowbreak{}Over.lean), \texttt{ExistsLogResolutionGoodLocus} & R$^*$ \\
 11.25 & --- & N \\
 \textbf{Section 12} & & \\
-LU & \texttt{strong\_embedded\_local\_uniformization} / \texttt{HasMonomialChartUniformizationOfTrdegLE}, converted by \texttt{localUniformizationOfValuedFunctionFields} (PolydiscInvariance/LocalUniformizationOfValuedFunctionFields.lean) & I ([P1b]) \\
-SC & \texttt{ExistsStableChartAdaptedToAxes} (PolydiscInvariance/RegularLocalCharts.lean l.52-72), \texttt{ExistsStableChartAdaptedToAxesInAllAmbients}; formal proof \texttt{existsStableChartAdaptedToAxesInAllAmbients} (StableCharts/StableChartsInAllAmbients.lean l.76), not reviewed & I \\
-12.2 & \texttt{GaussBoundOfTorusInvariant} (LocalUniformizationDefs.lean l.79), proof \texttt{gaussBoundOfTorusInvariant} (TorusInvariantGaussBound.lean) & R$^*$ (proof here via Prop.~7.6(e); Lean: induction on variables, one-variable step statement-only) \\
-12.3 & \texttt{LocalUniformizationGaussExtension} (LocalUniformizationDefs.lean l.74); \texttt{localUniformizationGaussExtension\_of\_perfectBaseField} (GaussExtensionLocalUniformization.lean l.62), \texttt{hasLocalMonomialization\_sup\_adjoin\_of\_isGaussVariable} (StableCharts/TorusInvariantMonomialization.lean), \texttt{productChartsCofinal\_of\_existsProductChart} (ProductChartCofinality.lean), \texttt{exists\_eval\_eq\_unit\_mul\_laurentMonomial} (ProductChartCofinalityEval.lean), \texttt{ExistsProductChartSeeingMonomials} (ProductCharts.lean) & R$^*$ for reduction, dominant term, cofinality (read); \textbf{N} for the product-chart construction (Lean chart library statement-only; written here following the toric-chart argument, with the regular-cone lemma) \\
-12.4 & \texttt{RealHahnSeries}, \texttt{LargeField}, \texttt{IsGaussTuple}, \texttt{MonomialChart}, \texttt{HasLocalMonomializationAtAllEmbeddings}, \texttt{IsFullValuation}/\texttt{IsLogJacobian} (MonomialCharts.lean l.16-73), \texttt{IsometricFamily}, \texttt{Moves}, \texttt{IsNear}, \texttt{IsGroupLaw}, \texttt{IsTorus} (StableCharts/IsometricFamilies.lean), \texttt{StableAt} (StableCharts/ToricRefinement.lean l.19), \texttt{localHenselization}, \texttt{henselization}, \texttt{RegularLocalChart}, \texttt{CoordinateTranslation}, \texttt{IsNormNonincreasing}, \texttt{IsExtension} (PolydiscInvariance/RegularLocalCharts.lean l.9-48) & D \\
-12.5 & \texttt{LargeAndComplete}, \texttt{hahnSeriesIsAlgClosed}, \texttt{ExistsHahnEmbedding} (HahnEmbedding/HahnEmbedding.lean l.9), \texttt{existsHahnEmbedding} (EquivariantFamilies/HahnEmbedding.lean l.29) & C $+$ N (algebraic-closure route; steps (1), (2) of the extension of isometries; citations Poo93 (algebraic closedness), Kap42 (embedding, uniqueness)); Lean not read \\
+LU & \texttt{strong\_embedded\_local\_uniformization} / \texttt{HasMonomialChartUniformizationOfTrdegLE}, converted by \texttt{localUniformizationOfValuedFunctionFields} (Polydisc\allowbreak{}Invariance/\allowbreak{}Local\allowbreak{}Uniformization\allowbreak{}Of\allowbreak{}Valued\allowbreak{}Function\allowbreak{}Fields.lean) & I ([P1b]) \\
+SC & \texttt{ExistsStableChartAdaptedToAxes} (Polydisc\allowbreak{}Invariance/\allowbreak{}Regular\allowbreak{}Local\allowbreak{}Charts.lean l.52-72), \texttt{ExistsStableChartAdaptedToAxesInAllAmbients}; formal proof \texttt{existsStableChartAdaptedToAxesInAllAmbients} (Stable\allowbreak{}Charts/\allowbreak{}Stable\allowbreak{}Charts\allowbreak{}In\allowbreak{}All\allowbreak{}Ambients.lean l.76), not reviewed & I \\
+12.2 & \texttt{GaussBoundOfTorusInvariant} (Local\allowbreak{}Uniformization\allowbreak{}Defs.lean l.79), proof \texttt{gaussBoundOfTorusInvariant} (Torus\allowbreak{}Invariant\allowbreak{}Gauss\allowbreak{}Bound.lean) & R$^*$ (proof here via Prop.~7.6(e); Lean: induction on variables, one-variable step statement-only) \\
+12.3 & \texttt{LocalUniformizationGaussExtension} (Local\allowbreak{}Uniformization\allowbreak{}Defs.lean l.74); \texttt{localUniformizationGaussExtension\_of\_perfectBaseField} (Gauss\allowbreak{}Extension\allowbreak{}Local\allowbreak{}Uniformization.lean l.62), \texttt{hasLocalMonomialization\_sup\_adjoin\_of\_isGaussVariable} (Stable\allowbreak{}Charts/\allowbreak{}Torus\allowbreak{}Invariant\allowbreak{}Monomialization.lean), \texttt{productChartsCofinal\_of\_existsProductChart} (Product\allowbreak{}Chart\allowbreak{}Cofinality.lean), \texttt{exists\_eval\_eq\_unit\_mul\_laurentMonomial} (Product\allowbreak{}Chart\allowbreak{}Cofinality\allowbreak{}Eval.lean), \texttt{ExistsProductChartSeeingMonomials} (Product\allowbreak{}Charts.lean) & R$^*$ for reduction, dominant term, cofinality (read); \textbf{N} for the product-chart construction (Lean chart library statement-only; written here following the toric-chart argument, with the regular-cone lemma) \\
+12.4 & \texttt{RealHahnSeries}, \texttt{LargeField}, \texttt{IsGaussTuple}, \texttt{MonomialChart}, \texttt{HasLocalMonomializationAtAllEmbeddings}, \texttt{IsFullValuation}/\texttt{IsLogJacobian} (Monomial\allowbreak{}Charts.lean l.16-73), \texttt{IsometricFamily}, \texttt{Moves}, \texttt{IsNear}, \texttt{IsGroupLaw}, \texttt{IsTorus} (Stable\allowbreak{}Charts/\allowbreak{}Isometric\allowbreak{}Families.lean), \texttt{StableAt} (Stable\allowbreak{}Charts/\allowbreak{}Toric\allowbreak{}Refinement.lean l.19), \texttt{localHenselization}, \texttt{henselization}, \texttt{RegularLocalChart}, \texttt{CoordinateTranslation}, \texttt{IsNormNonincreasing}, \texttt{IsExtension} (Polydisc\allowbreak{}Invariance/\allowbreak{}Regular\allowbreak{}Local\allowbreak{}Charts.lean l.9-48) & D \\
+12.5 & \texttt{LargeAndComplete}, \texttt{hahnSeriesIsAlgClosed}, \texttt{ExistsHahnEmbedding} (Hahn\allowbreak{}Embedding/\allowbreak{}Hahn\allowbreak{}Embedding.lean l.9), \texttt{existsHahnEmbedding} (Equivariant\allowbreak{}Families/\allowbreak{}Hahn\allowbreak{}Embedding.lean l.29) & C $+$ N (algebraic-closure route; steps (1), (2) of the extension of isometries; citations Poo93 (algebraic closedness), Kap42 (embedding, uniqueness)); Lean not read \\
 12.6 & --- & N (interpretive) \\
 12.7 & --- & N (example) \\
-12.8 & \texttt{boundedAlgebraicSeriesAlgebra}, \texttt{IsIsometricEvaluation}, \texttt{Represents} (LocalUniformizationDefs.lean l.28-39) & D \\
+12.8 & \texttt{boundedAlgebraicSeriesAlgebra}, \texttt{IsIsometricEvaluation}, \texttt{Represents} (Local\allowbreak{}Uniformization\allowbreak{}Defs.lean l.28-39) & D \\
 12.9 (a) & \texttt{imageField\_properties\_of\_torusInvariantData}, \texttt{MinimalCenteredSubalgebraOfTorusInvariantData} & R$^*$ (LM intrinsically via Prop.~12.3, not via the Hahn route) \\
-12.9 (b) & \texttt{FullOfInvariantBall}, \texttt{isFullValuation\_of\_isInvariantUnderBall} (FullValuationOfInvariantBall.lean) & R (determinant bound \texttt{norm\_det\_derivativeMatrix\_le} statement-only; elementary bound given) \\
+12.9 (b) & \texttt{FullOfInvariantBall}, \texttt{isFullValuation\_of\_isInvariantUnderBall} (Full\allowbreak{}Valuation\allowbreak{}Of\allowbreak{}Invariant\allowbreak{}Ball.lean) & R (determinant bound \texttt{norm\_det\_derivativeMatrix\_le} statement-only; elementary bound given) \\
 12.9 (c) & \texttt{ChartGivesImageChart}, \texttt{ChartOfImageComesFromChart}, \texttt{ImageChartCorrespondence} & N (by definition $+$ Lemma~7.2) \\
 \bottomrule
-\end{tabular}
+\end{longtable}
 %OPEN:
 
 % ===== page 153 =====
 %CONT:
 \SourcePage{153}
 \noindent{\footnotesize
-\begin{tabular}{@{}p{1.4cm}p{8.4cm}p{4.8cm}@{}}
+\begin{longtable}{@{}>{\hspace{0pt}}p{1.4cm}>{\hspace{0pt}}p{8.4cm}>{\hspace{0pt}}p{4.8cm}@{}}
 \toprule
 Statement & Declarations and files & Relation of the printed proof to the formalization \\
-\midrule
-12.9 (d) & \texttt{IsometricEvaluationExists}, \texttt{apply\_expand\_eq\_of\_isIsometricEvaluation}, \texttt{FamilyRepresented\allowbreak ByIsometricAut}, \texttt{RepresentingAutPreservesHenselization}, \texttt{RepresentingAutIsGroupFamily} (exact law: by the proof, RepresentingAutGroupFamily.lean l.99-109), \texttt{RepresentingAutOf\allowbreak TorusIsTorus}, \texttt{InverseAutRepresentsInverse} & R (inverse: S); the identification of the group law (composite of evaluations is an isometric evaluation of the double series): N (one sentence) \\
+\midrule\endfirsthead
+12.9 (d) & \texttt{IsometricEvaluationExists}, \texttt{apply\_expand\_eq\_of\_isIsometricEvaluation}, \texttt{FamilyRepresented\allowbreak ByIsometricAut}, \texttt{RepresentingAutPreservesHenselization}, \texttt{RepresentingAutIsGroupFamily} (exact law: by the proof, Representing\allowbreak{}Aut\allowbreak{}Group\allowbreak{}Family.lean l.99-109), \texttt{RepresentingAutOf\allowbreak TorusIsTorus}, \texttt{InverseAutRepresentsInverse} & R (inverse: S); the identification of the group law (composite of evaluations is an isometric evaluation of the double series): N (one sentence) \\
 12.9 (e) & \texttt{ExistsImageDirectionWithSameRadii} & R \\
 12.9 (f) & \texttt{IsometricEmbeddingExtendsToGaussExtension}, \texttt{FamilyExtendsToGaussExtension}, \texttt{RepresentationExtends}, \texttt{VariableTorusIsFamily} & R / S (variable torus) \\
 12.9 (g) & \texttt{StableChartPreservesFamily}, \texttt{LocalHenselizationUnitCoeff} & R (Hensel-root chart and Gauss-lemma cancellation statement-only in the Lean, argued here) \\
 12.9 (h) & \texttt{scaledDeformation\_properties\_of\_chartRel} & R \\
-12.10 & \texttt{VisibleCoordinateChartsOnGaussExtension} (PolydiscInvariance/GaussExtensions.lean l.13-26); proof \texttt{visibleCoordinateChartsOnGaussExtension\_of\_existsHahnEmbedding} (VisibleCoordinateCharts.lean), ChartExistence.lean & R \\
-12.11 & \texttt{ExistsRegularAtMultiGaussExtension} (SncBlowups/CubeLocalUniformization.lean l.16-26); proof MultiGaussExtensionRegularity.lean & R \\
+12.10 & \texttt{VisibleCoordinateChartsOnGaussExtension} (Polydisc\allowbreak{}Invariance/\allowbreak{}Gauss\allowbreak{}Extensions.lean l.13-26); proof \texttt{visibleCoordinateChartsOnGaussExtension\_of\_existsHahnEmbedding} (Visible\allowbreak{}Coordinate\allowbreak{}Charts.lean), Chart\allowbreak{}Existence.lean & R \\
+12.11 & \texttt{ExistsRegularAtMultiGaussExtension} (SncBlowups/\allowbreak{}Cube\allowbreak{}Local\allowbreak{}Uniformization.lean l.16-26); proof Multi\allowbreak{}Gauss\allowbreak{}Extension\allowbreak{}Regularity.lean & R \\
 \textbf{Section 13} & & \\
-13.1 & \texttt{SingularLocusIdeals.PreparedChart} (SncBlowups/PreparedCharts.lean l.9-30) & D (adaptedness of Psi is the extra conjunct of \texttt{ExistsPreparedChartSeeing}) \\
-13.2 & \texttt{ExistsSeparatingInvariantCoordinates} (PolydiscInvariance/GaussExtensions.lean l.42); \texttt{existsSeparatingInvariantCoordinates\_of\_coeffSpanProperties} (SeparatingInvariantCoordinates.lean), SeparablyGeneratedInvariants.lean, InvariantFieldTranscendenceBasis.lean, EvaluationKernel.lean, \texttt{eq\_zero\_of\_sum\_mul\_coeff\allowbreak Vectors\_eq\_zero} (ComposeListExpand.lean l.89) & R$^*$ (``v separating over L'' and the regularity of K/L (relative algebraic closedness) are not in the Lean statement: the first from the proof, the second N) \\
-13.3 & \texttt{SmallFiberBallsInvariant} (GaussExtensions.lean l.47); \texttt{smallFiberBallsInvariant\_of\_\allowbreak weightedBoundProperties} (SmallFiberBallsAndTrivialValuation.lean l.38), \texttt{exists\_taylorMap\allowbreak Subst\_eq\_C\_add\_X\_pow} (TaylorMapNormalForm.lean); exchange lemma and implicit function theorem (\texttt{TranscendenceBasisExchange}, \texttt{TaylorMapExtension}) skimmed; contraction-embedding facts statement-only & R$^*$ (standard inputs S) \\
-13.4 & \texttt{ChartsSeeingFunctionsExist} (GaussExtensions.lean l.9); Lean proof goes through a Hahn embedding (\texttt{chartsSeeingFunctionsExist\_of\_existsHahnEmbedding}) & N (intrinsic proof via Thm LU + Prop 12.3 + Lemma 7.2; the Lean embeds in the Hahn field) \\
-13.5 & \texttt{ExistsPreparedChartSeeing} (SncBlowups/GaussExtensionRegularity.lean l.36); \texttt{preparationIn\allowbreak Dim} (ChartPreparation.lean l.11) and its lemmas (InvariantBallStandardEtale, MonomialDenominatorCharts, RegularChartOfSetup, IntermediateAffineCharts, StandardEtaleOfRange); \texttt{BallsAndStandardEtaleFormsExist} statement-only & R$^*$ \\
-13.6 & \texttt{ExistsGaussExtensionLiftOfRadiusPow}, structure \texttt{GaussExtensionLiftPreservingCoords} (GaussExtensionRegularity.lean l.40, l.11); proof \texttt{existsGaussExtensionLiftOfRadiusPow} (GaussExtensionLiftOfRadius.lean) & R (exported form stated; ``push'' and ``psi = B'\^{}\{\}(u)'' only in a remark) \\
-13.7 & \texttt{ExistsLiftToGaussExtension} (GaussExtensionLiftDefs.lean); \texttt{existsLiftToGaussExtension} (GaussExtensionLift.lean) & R \\
-13.8 & \texttt{ExistsRegularDescendingFromPushed} (CubeLocalUniformization.lean l.27); \texttt{existsRegular\allowbreak DescendingFromPushed\_of\_chartComesFromInvariantBlowup} (RegularDescent.lean), \texttt{preserves\allowbreak Chart\_of\_localization} (ChartLocalization.lean) & R \\
-\end{tabular}}
+13.1 & \texttt{SingularLocusIdeals.PreparedChart} (SncBlowups/\allowbreak{}Prepared\allowbreak{}Charts.lean l.9-30) & D (adaptedness of Psi is the extra conjunct of \texttt{ExistsPreparedChartSeeing}) \\
+13.2 & \texttt{ExistsSeparatingInvariantCoordinates} (Polydisc\allowbreak{}Invariance/\allowbreak{}Gauss\allowbreak{}Extensions.lean l.42); \texttt{existsSeparatingInvariantCoordinates\_of\_coeffSpanProperties} (Separating\allowbreak{}Invariant\allowbreak{}Coordinates.lean), Separably\allowbreak{}Generated\allowbreak{}Invariants.lean, Invariant\allowbreak{}Field\allowbreak{}Transcendence\allowbreak{}Basis.lean, Evaluation\allowbreak{}Kernel.lean, \texttt{eq\_zero\_of\_sum\_mul\_coeff\allowbreak Vectors\_eq\_zero} (Compose\allowbreak{}List\allowbreak{}Expand.lean l.89) & R$^*$ (``v separating over L'' and the regularity of K/\allowbreak{}L (relative algebraic closedness) are not in the Lean statement: the first from the proof, the second N) \\
+13.3 & \texttt{SmallFiberBallsInvariant} (Gauss\allowbreak{}Extensions.lean l.47); \texttt{smallFiberBallsInvariant\_of\_\allowbreak weightedBoundProperties} (Small\allowbreak{}Fiber\allowbreak{}Balls\allowbreak{}And\allowbreak{}Trivial\allowbreak{}Valuation.lean l.38), \texttt{exists\_taylorMap\allowbreak Subst\_eq\_C\_add\_X\_pow} (Taylor\allowbreak{}Map\allowbreak{}Normal\allowbreak{}Form.lean); exchange lemma and implicit function theorem (\texttt{TranscendenceBasisExchange}, \texttt{TaylorMapExtension}) skimmed; contraction-embedding facts statement-only & R$^*$ (standard inputs S) \\
+13.4 & \texttt{ChartsSeeingFunctionsExist} (Gauss\allowbreak{}Extensions.lean l.9); Lean proof goes through a Hahn embedding (\texttt{chartsSeeingFunctionsExist\_of\_existsHahnEmbedding}) & N (intrinsic proof via Thm LU + Prop 12.3 + Lemma 7.2; the Lean embeds in the Hahn field) \\
+13.5 & \texttt{ExistsPreparedChartSeeing} (SncBlowups/\allowbreak{}Gauss\allowbreak{}Extension\allowbreak{}Regularity.lean l.36); \texttt{preparationIn\allowbreak Dim} (Chart\allowbreak{}Preparation.lean l.11) and its lemmas (Invariant\allowbreak{}Ball\allowbreak{}Standard\allowbreak{}Etale, Monomial\allowbreak{}Denominator\allowbreak{}Charts, Regular\allowbreak{}Chart\allowbreak{}Of\allowbreak{}Setup, Intermediate\allowbreak{}Affine\allowbreak{}Charts, Standard\allowbreak{}Etale\allowbreak{}Of\allowbreak{}Range); \texttt{BallsAndStandardEtaleFormsExist} statement-only & R$^*$ \\
+13.6 & \texttt{ExistsGaussExtensionLiftOfRadiusPow}, structure \texttt{GaussExtensionLiftPreservingCoords} (Gauss\allowbreak{}Extension\allowbreak{}Regularity.lean l.40, l.11); proof \texttt{existsGaussExtensionLiftOfRadiusPow} (Gauss\allowbreak{}Extension\allowbreak{}Lift\allowbreak{}Of\allowbreak{}Radius.lean) & R (exported form stated; ``push'' and ``psi = B'\^{}\{\}(u)'' only in a remark) \\
+13.7 & \texttt{ExistsLiftToGaussExtension} (Gauss\allowbreak{}Extension\allowbreak{}Lift\allowbreak{}Defs.lean); \texttt{existsLiftToGaussExtension} (Gauss\allowbreak{}Extension\allowbreak{}Lift.lean) & R \\
+13.8 & \texttt{ExistsRegularDescendingFromPushed} (Cube\allowbreak{}Local\allowbreak{}Uniformization.lean l.27); \texttt{existsRegular\allowbreak DescendingFromPushed\_of\_chartComesFromInvariantBlowup} (Regular\allowbreak{}Descent.lean), \texttt{preserves\allowbreak Chart\_of\_localization} (Chart\allowbreak{}Localization.lean) & R \\
+\end{longtable}}
 %OPEN:
 
 % ===== page 154 =====
 %CONT:
 \SourcePage{154}
 {\small
-\noindent
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.53\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}}
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.977\dimexpr 0.07\linewidth\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{0.977\dimexpr 0.53\linewidth\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{0.977\dimexpr 0.34\linewidth\relax}}
 \toprule
 Statement & Declarations and files & Relation of the printed proof to the formalization \\
-\midrule
-13.9 & \texttt{ExistsStableChartAtMultiGaussExtension} (CubeLocalUniformization.lean l.33); \texttt{existsStableChartAtMultiGaussExtension} (MultiGaussExtensionStableChart.lean, 331 lines, read); instantiated in ProjectiveResolutionValuedFields.lean l.46-62 with LU, SC and \texttt{toricRefinementExists} & R* (bookkeeping step (9) read); step (9) membership ``p\_s\^{}\{\}\{N\_1+1\} p\^{}\{\}N / v\_a in C'.R'': N \\
+\midrule\endfirsthead
+13.9 & \texttt{ExistsStableChartAtMultiGaussExtension} (Cube\allowbreak{}Local\allowbreak{}Uniformization.lean l.33); \texttt{existsStableChartAtMultiGaussExtension} (Multi\allowbreak{}Gauss\allowbreak{}Extension\allowbreak{}Stable\allowbreak{}Chart.lean, 331 lines, read); instantiated in Projective\allowbreak{}Resolution\allowbreak{}Valued\allowbreak{}Fields.lean l.46-62 with LU, SC and \texttt{toricRefinementExists} & R* (bookkeeping step (9) read); step (9) membership ``p\_\allowbreak{}s\^{}\{\}\{N\_\allowbreak{}1+1\} p\^{}\{\}N / v\_\allowbreak{}a in C'.R'': N \\
 13.10 & --- & N (interpretive) \\
-13.11 & \texttt{HasCubeModelSeeing}, \texttt{exists\_isStable\_sees\_pullback\_on\_cube} (SncBlowups/StablePullbackOnCube.lean); inputs \texttt{CubeGaussPoints}, \texttt{CentersOnCubesAndBlowups}, \texttt{KeptRegularComesFromStableModel}, \texttt{TorusCarriedAndCubeTorusOfVariables} (statement-only) & R* (the flatness argument for the centre on the blown-up cube is given here, not taken from the Lean; the inputs \texttt{TorusSplitsAlongWeightBasis}, \texttt{TorusCarriedAndCubeTorusOfVariables} are Lemma lem:s07-gausspointdata(iv)) \\
-13.12 & \texttt{ExistsModelNearClassOfCube} (CubeLocalUniformization.lean l.54); \texttt{existsModelNearClassOfCube\_of\_existsCubeSystem} (SncBlowups/CubeSystemModels.lean), \texttt{exists\_model\_of\_slice\_of\_linearIndependent\_logAbs}, \texttt{exists\_model\_of\_interior\_on\_constant\_slice} (SemistableReduction/Patching/SliceModels.lean); cube codimension \texttt{codim\_frame\_of\_codim\_frame\_empty} (GermFamily.lean l.31) & R* (Lean argues in the patching-system language with multi-variable slicing along log-Q-functions; printed: one variable at a time with Prop 9.11) \\
-13.13 & \texttt{Cubes.HasLocalDominatingModelsUpToDim} (LocalDominatingModels.lean l.84); \texttt{hasLocalDominatingModelsUpToDim} (ProjectiveResolutionValuedFields.lean l.71; StableModelConditions.lean l.355); case split \texttt{localPrincipalizationOrCube} (LocalPrincipalizationOrCube.lean); case (i) \texttt{chartsOfGaussPointSupport\_of\_logResolution} (ChartsOfGaussPointSupport.lean); case (ii)(a) first branch of \texttt{allChartsOfCubeLocalUniformization\_of\_existsModelNearClassOfCube} (CubeChartsUniformization.lean) & R* \\
+13.11 & \texttt{HasCubeModelSeeing}, \texttt{exists\_isStable\_sees\_pullback\_on\_cube} (SncBlowups/\allowbreak{}Stable\allowbreak{}Pullback\allowbreak{}On\allowbreak{}Cube.lean); inputs \texttt{CubeGaussPoints}, \texttt{CentersOnCubesAndBlowups}, \texttt{KeptRegularComesFromStableModel}, \texttt{TorusCarriedAndCubeTorusOfVariables} (statement-only) & R* (the flatness argument for the centre on the blown-up cube is given here, not taken from the Lean; the inputs \texttt{TorusSplitsAlongWeightBasis}, \texttt{TorusCarriedAndCubeTorusOfVariables} are Lemma lem:s07-gausspointdata(iv)) \\
+13.12 & \texttt{ExistsModelNearClassOfCube} (Cube\allowbreak{}Local\allowbreak{}Uniformization.lean l.54); \texttt{existsModelNearClassOfCube\_of\_existsCubeSystem} (SncBlowups/\allowbreak{}Cube\allowbreak{}System\allowbreak{}Models.lean), \texttt{exists\_model\_of\_slice\_of\_linearIndependent\_logAbs}, \texttt{exists\_model\_of\_interior\_on\_constant\_slice} (Semistable\allowbreak{}Reduction/\allowbreak{}Patching/\allowbreak{}SliceModels.lean); cube codimension \texttt{codim\_frame\_of\_codim\_frame\_empty} (GermFamily.lean l.31) & R* (Lean argues in the patching-system language with multi-variable slicing along log-Q-functions; printed: one variable at a time with Prop 9.11) \\
+13.13 & \texttt{Cubes.HasLocalDominatingModelsUpToDim} (Local\allowbreak{}Dominating\allowbreak{}Models.lean l.84); \texttt{hasLocalDominatingModelsUpToDim} (Projective\allowbreak{}Resolution\allowbreak{}Valued\allowbreak{}Fields.lean l.71; Stable\allowbreak{}Model\allowbreak{}Conditions.lean l.355); case split \texttt{localPrincipalizationOrCube} (Local\allowbreak{}Principalization\allowbreak{}Or\allowbreak{}Cube.lean); case (i) \texttt{chartsOfGaussPointSupport\_of\_logResolution} (Charts\allowbreak{}Of\allowbreak{}Gauss\allowbreak{}Point\allowbreak{}Support.lean); case (ii)(a) first branch of \texttt{allChartsOfCubeLocalUniformization\_of\_existsModelNearClassOfCube} (Cube\allowbreak{}Charts\allowbreak{}Uniformization.lean) & R* \\
 13.14 & --- & N \\
 \multicolumn{3}{l}{\textbf{Section 14}} \\
-14.1 & \texttt{IsInvariantUnderUnitBall} (PolydiscInvariance/CubeDecompositionDefs.lean l.12) & D \\
-14.2 & \texttt{Cubes.CubeSystem.ExistsLocalRadiusModel}, \texttt{ExistsLocalRadiusModelUpToDim} (LocalDominatingModels/LocalDominatingModels.lean l.67, 83); \texttt{allLocalCases} (CubeCharts/LocalCasesInduction.lean) & R (assembly) \\
+14.1 & \texttt{IsInvariantUnderUnitBall} (Polydisc\allowbreak{}Invariance/\allowbreak{}Cube\allowbreak{}Decomposition\allowbreak{}Defs.lean l.12) & D \\
+14.2 & \texttt{Cubes.CubeSystem.ExistsLocalRadiusModel}, \texttt{ExistsLocalRadiusModelUpToDim} (Local\allowbreak{}Dominating\allowbreak{}Models/\allowbreak{}Local\allowbreak{}Dominating\allowbreak{}Models.lean l.67, 83); \texttt{allLocalCases} (CubeCharts/\allowbreak{}Local\allowbreak{}Cases\allowbreak{}Induction.lean) & R (assembly) \\
 14.3 & \texttt{pointwiseCalculus\_localCubeCondition} & R \\
-14.4 & \texttt{CubeHypotheses}, \texttt{CubeSquare}, \texttt{CubeConclusion} (CubeDecompositionDefs.lean l.13-37) & D \\
-14.5 & \texttt{RhoCriteria.trans}(ii), \texttt{hasTaylorRadiusFormula\_of\_isGaussPoint} (TaylorRadiusAtGaussPoint.lean) & analytic core $=$ Thm.~7.8(3)(ii); the rest (descent of t-principality and of the boundary sections m\_1, m\_2) N; the Lean uses ball-sup comparison lemmas (BallSupremumComparison/Bound.lean), statement-only \\
-14.6 & \texttt{existsLocalRadiusModelUpToDim\_of\_cubeConclusions} (CubeCharts/LocalRadiusModelOfCubes.lean l.46) & R \\
-14.7 & \texttt{WeightedBoundProperties.integral/.cancel/.inv}, \texttt{BoundednessLiftsToBlowup.up} (WeightedBounds.lean l.55-57; BoundednessBlowup.lean l.12-71) & R (read in full; multiplicativity repackaged: R*) \\
-14.8 & \texttt{WeightedBoundProperties.integral/.cancel/.inv}, \texttt{BoundednessLiftsToBlowup.up} (WeightedBounds.lean l.55-57; BoundednessBlowup.lean l.12-71) & R (read in full; multiplicativity repackaged: R*) \\
-14.9 & \texttt{ConstantNormIffBallInUnitBall} (CubeDecompositionDefs.lean l.85), \texttt{ballSup\_le\_idealNorm\_iff} (BallSupremumIdealNorm.lean), \texttt{ballIn\_iff\_ballIn\_of\_isModelCenter} (MonomialsAndModelCenters.lean), \texttt{BoundednessLiftsToBlowup.mono} & R \\
-\end{tabular}
+14.4 & \texttt{CubeHypotheses}, \texttt{CubeSquare}, \texttt{CubeConclusion} (Cube\allowbreak{}Decomposition\allowbreak{}Defs.lean l.13-37) & D \\
+14.5 & \texttt{RhoCriteria.trans}(ii), \texttt{hasTaylorRadiusFormula\_of\_isGaussPoint} (Taylor\allowbreak{}Radius\allowbreak{}At\allowbreak{}Gauss\allowbreak{}Point.lean) & analytic core $=$ Thm.~7.8(3)(ii); the rest (descent of t-principality and of the boundary sections m\_\allowbreak{}1, m\_\allowbreak{}2) N; the Lean uses ball-sup comparison lemmas (Ball\allowbreak{}Supremum\allowbreak{}Comparison/\allowbreak{}Bound.lean), statement-only \\
+14.6 & \texttt{existsLocalRadiusModelUpToDim\_of\_cubeConclusions} (CubeCharts/\allowbreak{}Local\allowbreak{}Radius\allowbreak{}Model\allowbreak{}Of\allowbreak{}Cubes.lean l.46) & R \\
+14.7 & \texttt{WeightedBoundProperties.integral/.cancel/.inv}, \texttt{BoundednessLiftsToBlowup.up} (Weighted\allowbreak{}Bounds.lean l.55-57; Boundedness\allowbreak{}Blowup.lean l.12-71) & R (read in full; multiplicativity repackaged: R*) \\
+14.8 & \texttt{WeightedBoundProperties.integral/.cancel/.inv}, \texttt{BoundednessLiftsToBlowup.up} (Weighted\allowbreak{}Bounds.lean l.55-57; Boundedness\allowbreak{}Blowup.lean l.12-71) & R (read in full; multiplicativity repackaged: R*) \\
+14.9 & \texttt{ConstantNormIffBallInUnitBall} (Cube\allowbreak{}Decomposition\allowbreak{}Defs.lean l.85), \texttt{ballSup\_le\_idealNorm\_iff} (Ball\allowbreak{}Supremum\allowbreak{}Ideal\allowbreak{}Norm.lean), \texttt{ballIn\_iff\_ballIn\_of\_isModelCenter} (Monomials\allowbreak{}And\allowbreak{}Model\allowbreak{}Centers.lean), \texttt{BoundednessLiftsToBlowup.mono} & R \\
+\end{longtable}
 }
 %OPEN:
 
@@ -4808,20 +4815,20 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 \SourcePage{155}
 \begin{center}
 \small
-\begin{tabular}{>{\raggedright\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}p{7.2cm}>{\raggedright\arraybackslash}p{5.2cm}}
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{1.3cm}>{\raggedright\arraybackslash\hspace{0pt}}p{7.2cm}>{\raggedright\arraybackslash\hspace{0pt}}p{5.2cm}}
 \toprule
 Statement & Declarations and files & Relation of the printed proof to the formalization \\
-\midrule
-14.10 & \texttt{toFun\_\allowbreak le\_\allowbreak and\_\allowbreak ballIn\_\allowbreak iff\_\allowbreak of\_\allowbreak monomial\_\allowbreak ratio} (PolydiscInvariance/MonomialRatioBall.lean), \texttt{RhoCriteria.ring}, \texttt{ModelCriterionOfLogBall} (statement now includes the coordinate-ball form, statement read) & R (q-to-$\tau$ substitution: S); the reduction to tau: N \\
-14.11 & \texttt{hasTaylorRadiusFormula\_\allowbreak of\_\allowbreak isPrincipalAtCenter} (CubeCharts/TaylorRadiusFormula.lean l.39) & R \\
-14.12 & \texttt{cubeConclusionOfInvariantUnderUnitBall\_\allowbreak of\_\allowbreak gaussExtension} (CubeCharts/\allowbreak CubeOfInvariantUnderUnitBall.lean l.44) & R \\
-14.13 & \texttt{IsCubeModel} (PolydiscInvariance/CubeCellDecomposition.lean l.42) & D \\
-14.14 & \texttt{existsGoodModelOnProductCube\_\allowbreak of\_\allowbreak perfectBaseField} (CubeCharts/\allowbreak GoodModelOnProductCube.lean) & R for the assembly; helper \texttt{MonomialsOrderedBy\allowbreak StableBlowup}: now the formalization's construction (\texttt{exists\_\allowbreak isStable\_\allowbreak monomial\_\allowbreak pullback\_\allowbreak ordering\_\allowbreak quotients}, MonomialQuotientOrdering.lean, read in full): R*; \texttt{ScaledDirectionDictionary}: N (homogeneity plus comparison of multipliers; the formalization instead assumes that the variable tori of the frozen copy preserve z, \texttt{DirectionHomogeneous\allowbreak Weights} + \texttt{ScaledDirectionDictionary}, statements read); \texttt{TorusPreservesCoeffsStableModel}: N (torus flow as a member at x); the other helpers (\texttt{Exists\allowbreak CoordinateBallAtCubeCenter}, \texttt{IntegralClosure\allowbreak MonomialOfHomogeneousIdeal}, \texttt{PreservesCoeffsLog\allowbreak BlowupOfCube}, \texttt{LogBlowupPullbackCube}) N (statement-only in the Lean; short arguments given here) \\
-14.15 & \texttt{DirectionHypotheses} (torus directions = \texttt{.tor}), \texttt{CentredPointData}, \texttt{LiesOverRegular} (``over R''), \texttt{DirectionConclusion} (PolydiscInvariance/Directions.lean) & D (exact now; the torus flow is added to P, which the formalization keeps separately in the word; the radical clause of Def.~14.16 is implied by the formalization's clause ``boundary sections for (p prod v) = monomials of C'') \\
-14.16 & \texttt{DirectionHypotheses} (torus directions = \texttt{.tor}), \texttt{CentredPointData}, \texttt{LiesOverRegular} (``over R''), \texttt{DirectionConclusion} (PolydiscInvariance/Directions.lean) & D (exact now; the torus flow is added to P, which the formalization keeps separately in the word; the radical clause of Def.~14.16 is implied by the formalization's clause ``boundary sections for (p prod v) = monomials of C'') \\
-14.17 & \texttt{directionConclusionOfInvariantBall\_\allowbreak of\_\allowbreak toricRefinement} (ToricRefinementGrowthBounds.lean), \texttt{exists\_\allowbreak blowup\_\allowbreak logCoordinateSystem\_\allowbreak of\_\allowbreak isGauss\allowbreak Extension} (BlowupLogCoordinates.lean) & R; case (a) transfer C\_1 -\textquestiondown{} C\_2 -\textquestiondown{} C' (hinge with the extended flows and variable tori) and the radical clause: N \\
-14.18 & \texttt{directionConclusionOfNotInvariantBall\_\allowbreak of\_\allowbreak ballIsProductOfAxes} (DirectionOfNonInvariantBall.lean), \texttt{exists\_\allowbreak isMaximalFixingPush\_\allowbreak of\_\allowbreak not\_\allowbreak isInvariantUnder\allowbreak Polydisc} (MaximalFixingPush.lean), \texttt{exists\_\allowbreak torusInvariantData\_\allowbreak of\_\allowbreak isMaximalFixingPush} (TorusInvariantData.lean), \texttt{exists\_\allowbreak blowup\_\allowbreak logCoordinateSystem\_\allowbreak preservesChart} (BlowupChartOfLogCoordinates.lean), \texttt{preservesCoeffs\_\allowbreak and\_\allowbreak visible\_\allowbreak rescaleSeries\_\allowbreak of\_\allowbreak specialization} (RescaledSeriesOfSpecialization.lean) & R (top level, MFP, TID); specialization internals S; Step 1 (rescaling for the new ``over R'', M \textquestiondown= nN) and (iv) (radical clause): N \\
-\end{tabular}
+\midrule\endfirsthead
+14.10 & \texttt{toFun\_\allowbreak le\_\allowbreak and\_\allowbreak ballIn\_\allowbreak iff\_\allowbreak of\_\allowbreak monomial\_\allowbreak ratio} (Polydisc\allowbreak{}Invariance/\allowbreak{}Monomial\allowbreak{}Ratio\allowbreak{}Ball.lean), \texttt{RhoCriteria.ring}, \texttt{ModelCriterionOfLogBall} (statement now includes the coordinate-ball form, statement read) & R (q-to-$\tau$ substitution: S); the reduction to tau: N \\
+14.11 & \texttt{hasTaylorRadiusFormula\_\allowbreak of\_\allowbreak isPrincipalAtCenter} (CubeCharts/\allowbreak{}Taylor\allowbreak{}Radius\allowbreak{}Formula.lean l.39) & R \\
+14.12 & \texttt{cubeConclusionOfInvariantUnderUnitBall\_\allowbreak of\_\allowbreak gaussExtension} (CubeCharts/\allowbreak Cube\allowbreak{}Of\allowbreak{}Invariant\allowbreak{}Under\allowbreak{}Unit\allowbreak{}Ball.lean l.44) & R \\
+14.13 & \texttt{IsCubeModel} (Polydisc\allowbreak{}Invariance/\allowbreak{}Cube\allowbreak{}Cell\allowbreak{}Decomposition.lean l.42) & D \\
+14.14 & \texttt{existsGoodModelOnProductCube\_\allowbreak of\_\allowbreak perfectBaseField} (CubeCharts/\allowbreak Good\allowbreak{}Model\allowbreak{}On\allowbreak{}Product\allowbreak{}Cube.lean) & R for the assembly; helper \texttt{MonomialsOrderedBy\allowbreak StableBlowup}: now the formalization's construction (\texttt{exists\_\allowbreak isStable\_\allowbreak monomial\_\allowbreak pullback\_\allowbreak ordering\_\allowbreak quotients}, Monomial\allowbreak{}Quotient\allowbreak{}Ordering.lean, read in full): R*; \texttt{ScaledDirectionDictionary}: N (homogeneity plus comparison of multipliers; the formalization instead assumes that the variable tori of the frozen copy preserve z, \texttt{DirectionHomogeneous\allowbreak Weights} + \texttt{ScaledDirectionDictionary}, statements read); \texttt{TorusPreservesCoeffsStableModel}: N (torus flow as a member at x); the other helpers (\texttt{Exists\allowbreak CoordinateBallAtCubeCenter}, \texttt{IntegralClosure\allowbreak MonomialOfHomogeneousIdeal}, \texttt{PreservesCoeffsLog\allowbreak BlowupOfCube}, \texttt{LogBlowupPullbackCube}) N (statement-only in the Lean; short arguments given here) \\
+14.15 & \texttt{DirectionHypotheses} (torus directions = \texttt{.tor}), \texttt{CentredPointData}, \texttt{LiesOverRegular} (``over R''), \texttt{DirectionConclusion} (Polydisc\allowbreak{}Invariance/\allowbreak{}Directions.lean) & D (exact now; the torus flow is added to P, which the formalization keeps separately in the word; the radical clause of Def.~14.16 is implied by the formalization's clause ``boundary sections for (p prod v) = monomials of C'') \\
+14.16 & \texttt{DirectionHypotheses} (torus directions = \texttt{.tor}), \texttt{CentredPointData}, \texttt{LiesOverRegular} (``over R''), \texttt{DirectionConclusion} (Polydisc\allowbreak{}Invariance/\allowbreak{}Directions.lean) & D (exact now; the torus flow is added to P, which the formalization keeps separately in the word; the radical clause of Def.~14.16 is implied by the formalization's clause ``boundary sections for (p prod v) = monomials of C'') \\
+14.17 & \texttt{directionConclusionOfInvariantBall\_\allowbreak of\_\allowbreak toricRefinement} (Toric\allowbreak{}Refinement\allowbreak{}Growth\allowbreak{}Bounds.lean), \texttt{exists\_\allowbreak blowup\_\allowbreak logCoordinateSystem\_\allowbreak of\_\allowbreak isGauss\allowbreak Extension} (Blowup\allowbreak{}Log\allowbreak{}Coordinates.lean) & R; case (a) transfer C\_\allowbreak{}1 -\textquestiondown{} C\_\allowbreak{}2 -\textquestiondown{} C' (hinge with the extended flows and variable tori) and the radical clause: N \\
+14.18 & \texttt{directionConclusionOfNotInvariantBall\_\allowbreak of\_\allowbreak ballIsProductOfAxes} (Direction\allowbreak{}Of\allowbreak{}Non\allowbreak{}Invariant\allowbreak{}Ball.lean), \texttt{exists\_\allowbreak isMaximalFixingPush\_\allowbreak of\_\allowbreak not\_\allowbreak isInvariantUnder\allowbreak Polydisc} (Maximal\allowbreak{}Fixing\allowbreak{}Push.lean), \texttt{exists\_\allowbreak torusInvariantData\_\allowbreak of\_\allowbreak isMaximalFixingPush} (Torus\allowbreak{}Invariant\allowbreak{}Data.lean), \texttt{exists\_\allowbreak blowup\_\allowbreak logCoordinateSystem\_\allowbreak preservesChart} (Blowup\allowbreak{}Chart\allowbreak{}Of\allowbreak{}Log\allowbreak{}Coordinates.lean), \texttt{preservesCoeffs\_\allowbreak and\_\allowbreak visible\_\allowbreak rescaleSeries\_\allowbreak of\_\allowbreak specialization} (Rescaled\allowbreak{}Series\allowbreak{}Of\allowbreak{}Specialization.lean) & R (top level, MFP, TID); specialization internals S; Step 1 (rescaling for the new ``over R'', M \textquestiondown= nN) and (iv) (radical clause): N \\
+\end{longtable}
 \end{center}
 %OPEN:
 
@@ -4830,26 +4837,26 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 \SourcePage{156}
 \begin{center}
 \scriptsize
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.08\linewidth}>{\raggedright\arraybackslash}p{0.52\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash\hspace{0pt}}p{0.08\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.52\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.33\linewidth}@{}}
 \toprule
 Statement & Declarations and files & Relation of the printed proof to the formalization \\
-\midrule
-14.19 & \texttt{ExistsCubeModel} (CubeCellDecomposition.lean l.70), \texttt{of\_directionConclusionOfInvariantBall}, \texttt{exists\_radii\_isCubeModel\_of\_isGaussExtension} (CubeModelRadii.lean, InvariantBallDirection.lean); \texttt{ExistsCubeTranslationData} (CubeTranslationData.lean) & R$^*$ for Step 1 (follows \texttt{existsCubeTranslationData\_of\_existsCubePointChart} (CubeTranslationData.lean), \texttt{existsCubePointChart}, \texttt{exists\_isModelCenter\_isPrincipalAt\_factors}, \texttt{map\_mem\_and\_isLocalizationOf\_cellChart}, read; the coordinate tori by the \texttt{FixesSeminormOfScalesHomogeneous} route; no unit radius = \texttt{IsInvariantUnderUnitBallOfUnitRadius}, statement only, proof N;\texttt{exists\_finite\_isLocalizationOf\_adjoin\_union} not read, argued in the paper: N); Steps 3, 4: N (global ideal, ``\textexclamdown='' via Lemma 5.3(f), torus flow of A\_U in the word, radical clause of Def.~14.16) \\
+\midrule\endfirsthead
+14.19 & \texttt{ExistsCubeModel} (Cube\allowbreak{}Cell\allowbreak{}Decomposition.lean l.70), \texttt{of\_directionConclusionOfInvariantBall}, \texttt{exists\_radii\_isCubeModel\_of\_isGaussExtension} (Cube\allowbreak{}Model\allowbreak{}Radii.lean, Invariant\allowbreak{}Ball\allowbreak{}Direction.lean); \texttt{ExistsCubeTranslationData} (Cube\allowbreak{}Translation\allowbreak{}Data.lean) & R$^*$ for Step 1 (follows \texttt{existsCubeTranslationData\_of\_existsCubePointChart} (Cube\allowbreak{}Translation\allowbreak{}Data.lean), \texttt{existsCubePointChart}, \texttt{exists\_isModelCenter\_isPrincipalAt\_factors}, \texttt{map\_mem\_and\_isLocalizationOf\_cellChart}, read; the coordinate tori by the \texttt{FixesSeminormOfScalesHomogeneous} route; no unit radius = \texttt{IsInvariantUnderUnitBallOfUnitRadius}, statement only, proof N;\texttt{exists\_finite\_isLocalizationOf\_adjoin\_union} not read, argued in the paper: N); Steps 3, 4: N (global ideal, ``\textexclamdown='' via Lemma 5.3(f), torus flow of A\_\allowbreak{}U in the word, radical clause of Def.~14.16) \\
 14.20 & --- & N (worked example) \\
 \multicolumn{3}{@{}l}{\textbf{Section 16}} \\
 16.1 & \texttt{SchemeModels.RegularNormalCrossingsModelOfInitialFrame} (\texttt{SchemeModels/LogResolutionProperties.lean} l.24), proof \texttt{regularNormalCrossingsModelOfInitialFrame} (\texttt{SchemeModels/RegularNormalCrossingsModel.lean} l.14); (R) from \texttt{initialFrameTrivialChainProperty\_of\_localRefinementUpToDim}; centres \texttt{exists\_mem\_link\_hasCenter\_of\_one\_not\_mem\_pullback} (\texttt{ExistenceOfCenters.lean}) & R; toric step C (Thm 3.15); composed form R$^*$ (as in the proof of Thm 1.2) \\
-16.2 & \texttt{exists\_principal\_model\_regular\_iff\_off\_ideal} (\texttt{StalkSpecialization/PrincipalModelRegularIffOffIdeal.lean} l.18), \texttt{ExistsInitialFrameOfModel} (\texttt{BirationalModelPropertiesSupplement.lean} l.46), \texttt{RegularLocusIsOpen} & R$^*$ (stated for arbitrary I\_0, as in the formal proof of Thm 1.2); (a) C (excellence; the Lean uses the Jacobian criterion) \\
+16.2 & \texttt{exists\_principal\_model\_regular\_iff\_off\_ideal} (\texttt{StalkSpecialization/PrincipalModelRegularIffOffIdeal.lean} l.18), \texttt{ExistsInitialFrameOfModel} (\texttt{BirationalModelPropertiesSupplement.lean} l.46), \texttt{RegularLocusIsOpen} & R$^*$ (stated for arbitrary I\_\allowbreak{}0, as in the formal proof of Thm 1.2); (a) C (excellence; the Lean uses the Jacobian criterion) \\
 16.3 & \texttt{ConductorContainsPow}, \texttt{NormalizedBlowupChartEqAdjoinPow} (\texttt{SncBlowups/NormalizedBlowupChart.lean} l.102), core chart lemma \texttt{specBlowupChartMemNormalizedChart\_of\_integralClosure} (\texttt{SpecBlowupChart.lean}) & N (global form; Lean chart lemmas statement-only) / C (finiteness, Rees) \\
 16.4 & \texttt{LogResolution.SingleBlowupResolution.exists\_blowup\_le\_of\_normalizedBlowup\_isRegular} (\texttt{ChartIdealBoundsSupplement.lean} l.246), twin \texttt{exists\_regular\_blowup\_dominating\_normalizedBlowup} (\texttt{ComponentBlowups/NormalizationGeneratorsSupplement.lean} l.301) & R$^*$ (global form of the chart argument); the formal statement asserts only that the local rings of W are points of Y \\
 16.5 & -- & N \\
 16.6 & -- & N \\
 \multicolumn{3}{@{}l}{\textbf{Section 17}} \\
-17.1 & \texttt{StageNormalizedBlowup} (LR/StageBlowups/StageNormalizedBlowup.lean l.114), \texttt{NormalizedBlowupCompClosed} (LR/BlowupComposition/ClosedUnderComposition.lean l.83); \texttt{PrincipalStage}, \texttt{CentersSeparated}, \texttt{IsTransverseCutCenter}, \texttt{TrivialFrameOfStage} (\texttt{PrincipalStages.lean}) & R \\
-17.2 & \texttt{exists\_generic\_points\_of\_reduced\_ideal} (GenericPointStalks.lean l.84), \texttt{isTransverseCut\_of\_regular\_quotient} (TransverseCutOfRegularQuotient.lean l.364) & R; standard inputs C \\
-17.3 & \texttt{SeparateCenters}, \texttt{separateCenters\_of\_perfect} (SeparationOfCenters.lean l.139) & R (the paper drops the formal hypothesis ``xi\_i not the generic point'': harmless) \\
-17.4 & \texttt{TransverseCutOneCenter}, \texttt{transverseCutOneCenter\_of\_inductiveTransversalization} (LR/OneCenterCut/TransverseCutsForOneCenter.lean l.181); \texttt{transverseCutAllCenters\_of\_oneCenter} (\texttt{TransverseCutsForAllCenters.lean} l.55) & R \\
+17.1 & \texttt{StageNormalizedBlowup} (LR/\allowbreak{}Stage\allowbreak{}Blowups/\allowbreak{}Stage\allowbreak{}Normalized\allowbreak{}Blowup.lean l.114), \texttt{NormalizedBlowupCompClosed} (LR/\allowbreak{}Blowup\allowbreak{}Composition/\allowbreak{}Closed\allowbreak{}Under\allowbreak{}Composition.lean l.83); \texttt{PrincipalStage}, \texttt{CentersSeparated}, \texttt{IsTransverseCutCenter}, \texttt{TrivialFrameOfStage} (\texttt{PrincipalStages.lean}) & R \\
+17.2 & \texttt{exists\_generic\_points\_of\_reduced\_ideal} (Generic\allowbreak{}Point\allowbreak{}Stalks.lean l.84), \texttt{isTransverseCut\_of\_regular\_quotient} (Transverse\allowbreak{}Cut\allowbreak{}Of\allowbreak{}Regular\allowbreak{}Quotient.lean l.364) & R; standard inputs C \\
+17.3 & \texttt{SeparateCenters}, \texttt{separateCenters\_of\_perfect} (Separation\allowbreak{}Of\allowbreak{}Centers.lean l.139) & R (the paper drops the formal hypothesis ``xi\_\allowbreak{}i not the generic point'': harmless) \\
+17.4 & \texttt{TransverseCutOneCenter}, \texttt{transverseCutOneCenter\_of\_inductiveTransversalization} (LR/\allowbreak{}One\allowbreak{}Center\allowbreak{}Cut/\allowbreak{}Transverse\allowbreak{}Cuts\allowbreak{}For\allowbreak{}One\allowbreak{}Center.lean l.181); \texttt{transverseCutAllCenters\_of\_oneCenter} (\texttt{TransverseCutsForAllCenters.lean} l.55) & R \\
 \bottomrule
-\end{tabular}
+\end{longtable}
 \end{center}
 %OPEN:
 
@@ -4858,7 +4865,7 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 \SourcePage{157}
 \begin{center}
 \footnotesize
-\begin{tabular}{@{}p{0.08\linewidth}p{0.52\linewidth}p{0.34\linewidth}@{}}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}>{\hspace{0pt}}p{0.08\linewidth}>{\hspace{0pt}}p{0.52\linewidth}>{\hspace{0pt}}p{0.34\linewidth}@{}}
 \toprule
 Statement & Declarations and files & Relation of the printed proof to the formalization \\
 \midrule
@@ -4870,7 +4877,7 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 17.10 & -- & N \\
 17.11 & -- & N \\
 \bottomrule
-\end{tabular}
+\end{tabular}\end{adjustbox}
 \end{center}
 %OPEN:
 

@@ -29,12 +29,23 @@
     \tl_replace_all:Nnn \l__drop_tt_tl {.} {.\allowbreak}
     \tl_replace_all:Nnn \l__drop_tt_tl {\_} {\_\allowbreak}
     \tl_replace_all:Nnn \l__drop_tt_tl {/} {/\allowbreak}
+    \regex_replace_all:nnN { ([a-z])([A-Z]) } { \1 \c{allowbreak} \2 } \l__drop_tt_tl
     \exp_args:NV \__drop_orig_texttt:n \l__drop_tt_tl
   }
 \ExplSyntaxOff
 \renewcommand{\SourcePage}[1]{\ifinner\else\ifvmode\else\leavevmode\fi\marginpar{\footnotesize\textsf{[p.\,#1]}}\fi\phantomsection\label{srcpage:#1}\ignorespaces}
 \setlength{\emergencystretch}{4em}
 \tolerance=2000
+\setlist[description]{style=unboxed}
+\usepackage{adjustbox}
+\usepackage{xltabular}
+\makeatletter
+\let\drop@tikzcd\tikzcd
+\let\drop@endtikzcd\endtikzcd
+\renewenvironment{tikzcd}{\begin{adjustbox}{max width=\linewidth}\drop@tikzcd}{\drop@endtikzcd\end{adjustbox}}
+\makeatother
+\renewcommand{\TocLine}[3]{\par\noindent\begin{minipage}[t]{\dimexpr\linewidth-3em\relax}\raggedright\ifx\relax#1\relax\else#1\quad\fi#2\end{minipage}\hfill\makebox[2.5em][r]{#3}\par}
+\tolerance=9999
 \begin{document}
 
 % ===== page 1 =====
@@ -1689,7 +1700,7 @@ For the last assertion: assuming $\mathrm{PF}_F$, Theorem 1.5 holds for every $n
 %CONT: 
 \SourcePage{56}
 \begin{center}
-\begin{tabular}{@{}p{0.2\linewidth}p{0.33\linewidth}p{0.37\linewidth}@{}}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}>{\hspace{0pt}}p{0.2\linewidth}>{\hspace{0pt}}p{0.33\linewidth}>{\hspace{0pt}}p{0.37\linewidth}@{}}
 \toprule
 place & what is applied & triples, inputs\\
 \midrule
@@ -1701,7 +1712,7 @@ place & what is applied & triples, inputs\\
 (c) (P8$^{\mathrm{irr}}$) & Proposition 8.10 on $X_\emptyset$ & the same; LU$_F$ in trdeg $\leq n$, SC$_F$\\
 conclusion & Theorem 4.2: Glob(1) on irrational walls of $\mathcal{G}(X)$ & ---\\
 \bottomrule
-\end{tabular}
+\end{tabular}\end{adjustbox}
 \end{center}
 As explained after Theorem 4.4, (R) is never used at $(n,m,j)$ itself, and every frame, of every torus rank, admissible or not, receives (R) only through Theorem 1.4, which is unconditional. Inside (P7) and (P5), [1a, Props. 10.6, 10.8] carry their own hypotheses ((R) in codimension $\leq m-1$; $\mathrm{POR}_\nu$, by the inner induction on $\nu$ of the proof of [1a, Prop. 10.9]), discharged by Low as in [1a].
 
@@ -2615,18 +2626,18 @@ The rank invariants of $l'(U')$ are those of $L$: it is dense in $\operatorname{
 \end{minipage}
 
 \medskip
-\begin{tabular}{@{}l p{0.6\linewidth} l@{}}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}l>{\hspace{0pt}}p{0.6\linewidth}l@{}}
 \toprule
 \# & field (ground) & thickness \\
 \midrule
 1 & $l$ ($\kappa$), the initial chart & Lemma 14.3 from $L$ \\
-2--6 & $l_\sigma$ ($\kappa_\sigma$): chart refinements (recentre/adjoin; $\operatorname{pot} = 0$, Lemmas 14.9, 14.10; ramified; exchange) & (S2) \\
+2--6 & $l_\sigma$ ($\kappa_\sigma$): chart refinements (recentre/\allowbreak{}adjoin; $\operatorname{pot} = 0$, Lemmas 14.9, 14.10; ramified; exchange) & (S2) \\
 7, 8 & $l_\sigma(c)$, $l_\sigma(a)$ ($\kappa_\sigma$) & Prop.\ 14.7 \\
 9 & $l_1$ ($\kappa_1$), chart of the fold & Prop.\ 14.7 \\
 10, 11 & base of the next state of a ramified step, unfolded / folded & Prop.\ 14.7 \\
 12 & $\phi_0(\kappa_\sigma)(\phi_0(S'), T_1)$ ($\phi_0(\kappa_\sigma)$) & Prop.\ 14.7 \\
 \bottomrule
-\end{tabular}
+\end{tabular}\end{adjustbox}
 \end{center}
 
 \Subsection{14.4.}{The chain, potential zero, and backward transport.}
@@ -2989,25 +3000,25 @@ This appendix lists, for every numbered statement of the paper, the correspondin
 \medskip
 \noindent
 {\footnotesize
-\begin{tabular}{@{}p{0.09\linewidth}p{0.47\linewidth}p{0.36\linewidth}@{}}
+\begin{longtable}{@{}>{\hspace{0pt}}p{0.09\linewidth}>{\hspace{0pt}}p{0.47\linewidth}>{\hspace{0pt}}p{0.36\linewidth}@{}}
 \toprule
 Statement & Declarations and files & Relation of the printed proof to the formalization \\
-\midrule
+\midrule\endfirsthead
 \multicolumn{3}{@{}l}{\textbf{Section 1 (main theorems and inputs)}} \\
 1.1 & \texttt{LogResolutionOfFiniteFrobenius}, proof \texttt{logResolutionOfFiniteFrobenius\_of\_relRes}; ``Moreover'': \texttt{isSimpleNormalCrossingsAt\_of\_isIso\_restrict}, \texttt{isIso\_restrict\_effectiveCartierLocus} & statement exact; proof in \S10, see rows 10.x \\
 1.2 & \texttt{ReducedSncResolutionByOneBlowupOverFFiniteField}; variant without the snc clause \texttt{ReducedResolutionByOneBlowup...} & statement exact; proof in \S10 \\
 1.3 & \texttt{hasRelativeResolutionOfEffectiveDimLE} & statement exact except the degree bound: the formal hypothesis is $\mathrm{LU}_F$ in all transcendence degrees; the restriction to degree $\leq n$ printed here is read off the proof; proof in \S9 \\
 1.4 & \texttt{ResolutionOfRankSuccResolution}, \texttt{framesReturnOverFFiniteGround} & statement exact; proof in \S5 \\
-1.5 & \texttt{LocalUniformizationThickAllDegrees} (TLU/LocalUniformizationThick.lean l.72) & statement exact as MCU; the bound ``$\mathrm{PF}_F$ in transcendence degree $\leq n$'' is read off the proof (Thm 13.9; Remark 11.1); proof in \S15; it depends on statements (A), (B) in the forward part of the proof of Proposition 14.14, read only at statement level (row 14.14) \\
-1.6 & \texttt{ChartsAlongAxesAfterGaussExtension} (IB/GaussExtensionLocalUniformization l.17), \texttt{valuationChartsOverFFinite\_of\_stableTranslationChart} & statement exact except the degree bound on $\mathrm{LU}_F$, read off the proof as for 1.3; the constant is $\gamma$; proof in \S8 \\
+1.5 & \texttt{LocalUniformizationThickAllDegrees} (TLU/\allowbreak{}Local\allowbreak{}Uniformization\allowbreak{}Thick.lean l.72) & statement exact as MCU; the bound ``$\mathrm{PF}_F$ in transcendence degree $\leq n$'' is read off the proof (Thm 13.9; Remark 11.1); proof in \S15; it depends on statements (A), (B) in the forward part of the proof of Proposition 14.14, read only at statement level (row 14.14) \\
+1.6 & \texttt{ChartsAlongAxesAfterGaussExtension} (IB/\allowbreak{}Gauss\allowbreak{}Extension\allowbreak{}Local\allowbreak{}Uniformization l.17), \texttt{valuationChartsOverFFinite\_of\_stableTranslationChart} & statement exact except the degree bound on $\mathrm{LU}_F$, read off the proof as for 1.3; the constant is $\gamma$; proof in \S8 \\
 --- $\mathrm{PF}_F$ & \texttt{PolynomialFamilyExists} (NGC l.94); ambient-free \texttt{ExistsPolynomialPBasisAction}; closed term over the 13 prime-field properties; closure 2515 modules / 314.4k lines & I \\
---- $\mathrm{SC}_F$ & \texttt{ExistsStableTranslationChartOverAllGrounds} (STC/StableChartDescentAllGrounds l.7); closure 1456 modules / 157.5k lines including Theorem H; neither input imports the other nor the engine that consumes them & I \\
+--- $\mathrm{SC}_F$ & \texttt{ExistsStableTranslationChartOverAllGrounds} (STC/\allowbreak{}Stable\allowbreak{}Chart\allowbreak{}Descent\allowbreak{}All\allowbreak{}Grounds l.7); closure 1456 modules / 157.5k lines including Theorem H; neither input imports the other nor the engine that consumes them & I \\
 \multicolumn{3}{@{}l}{\textbf{Sections 2--4}} \\
 2.1 & \texttt{pdeg}, \texttt{HasPDegree}, \texttt{pDegreeEqTrdegAddPDegree} & D \\
 2.2 & \texttt{ringHom\_ext\_of\_pBasis}, \texttt{exists\_ringHom\_mvPowerSeries\_of\_isPBasis} & R; existence cited (formal \'etaleness) \\
-2.3 & \texttt{IsPBasisRegularParamsAppendResidueLift}, \texttt{isPBasisRegularParamsAppendResidueLift} (PB/PBasisFractionRing) & N (alternative proof: Cohen + faithfully flat descent) \\
+2.3 & \texttt{IsPBasisRegularParamsAppendResidueLift}, \texttt{isPBasisRegularParamsAppendResidueLift} (PB/\allowbreak{}PBasis\allowbreak{}Fraction\allowbreak{}Ring) & N (alternative proof: Cohen + faithfully flat descent) \\
 \bottomrule
-\end{tabular}
+\end{longtable}
 }
 \medskip
 %OPEN:
@@ -3017,10 +3028,10 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 \SourcePage{105}
 \begin{center}
 \footnotesize
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.55in}>{\raggedright\arraybackslash}p{2.85in}>{\raggedright\arraybackslash}p{2.3in}}
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.55in}>{\raggedright\arraybackslash\hspace{0pt}}p{2.85in}>{\raggedright\arraybackslash\hspace{0pt}}p{2.3in}}
 \toprule
 Statement & Declarations and files & Relation of the printed proof to the formalization\\
-\midrule
+\midrule\endfirsthead
 2.4 & \texttt{GlobalPresentations.LogCoordinates}, \texttt{IsResiduePBasisLift} & D\\
 2.5(1) & none (Lean defines log regularity by coordinates) & N\\
 2.5(2) & \texttt{LogCoordinatesGenerate}, \texttt{logCoordPBasisTaylorIntegral} & N (Nakayama over R\^{}p); Lean SKIMMED\\
@@ -3030,7 +3041,7 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 2.8 & \texttt{GoodLocusIsOpen}, \texttt{LogChartRingPointsGood}, \texttt{RegularLocalRingLogRegular}, \texttt{SncIffRegularMonomialBoundary}, \texttt{GlobalPresentations.ToricResolution} & REF 1a 3.5, 3.14 with $\Sigma$6; (c),(d) N (short); (e) 1a 3.15 verbatim (Lean \texttt{LocalToricProperties} S)\\
 2.9 & \texttt{taylorMapExistsUnique}, \texttt{TaylorMapExistsUniqueAtPoint} & R; preservation proof N (p\^{}m-trick)\\
 2.10 & \texttt{taylorStableIdealIsMonomial}, \texttt{HasseSystem...eq\_span\_\allowbreak yFree\_monomial\_of\_hasseDeriv\_mem} & N (coefficient field $\kappa \supseteq$ W with $\kappa = \kappa$\^{}\{p\^{}m\}[W]; the formalization uses approximately constant lifts instead)\\
-2.11, 2.12 rem/ex & --- & N (examples)\\
+2.11, 2.12 rem/\allowbreak{}ex & --- & N (examples)\\
 3.1 & \texttt{LocalPresentation}, \texttt{IsAdaptedToChart} & D\\
 3.2 & \texttt{PresentationChain} (fields unit, rat; blk $=$ 0 always) & D (no block axiom; App.~A: formalization carries a block of length 0)\\
 3.3(a) & wrappers in \texttt{LogChartProperties} & REF verbatim\\
@@ -3050,7 +3061,7 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 3.10 & --- & N (worked example)\\
 4.1 & \texttt{InteriorModelOfIndependentValues}, \texttt{HasChartsAtIrrationalPoints} & D\\
 4.2 & \texttt{idealsResolvedOfGeometricInputs}, \texttt{fillsCubeNearClass} & R* (read at top level; helpers: 1a \S8 written proofs)\\
-\end{tabular}
+\end{longtable}
 \end{center}
 %OPEN:
 
@@ -3059,10 +3070,10 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 \SourcePage{106}
 \begin{center}
 \footnotesize
-\begin{tabular}{>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{8.2cm}>{\raggedright\arraybackslash}p{5.6cm}}
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.967\dimexpr 1.4cm\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{0.967\dimexpr 8.2cm\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{0.967\dimexpr 5.6cm\relax}}
 \toprule
 Statement & Declarations and files & Relation of the printed proof to the formalization \\
-\midrule
+\midrule\endfirsthead
 4.3 & \texttt{FrameFamily}, \texttt{ResolvedInLowerCodim}, \texttt{ResolvedForSmaller} & D \\
 4.4 & \texttt{relativeExtensionInductionPrinciple\_of\_fillsCubeNearClass} & R* \\
 4.5 & \texttt{boundedDimSystems}, \texttt{smaller\_frame\_of\_smaller\_glued}, \texttt{RelativeExtensionOnWall} lemmas & REF (a)-(c) 1a 9.4, 9.5; (d), (e) R* \\
@@ -3072,7 +3083,7 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 4.9 & \texttt{StrictDecreaseOfSmallerCodim} & REF 1a 11.23 with s+1 \\
 4.10 & --- & --- \\
 \multicolumn{3}{l}{\textbf{Sections 5, 9, 10}} \\
-5.1 & \texttt{IsPBasisWithDualDerivations}, \texttt{jacobianMinors}, \texttt{jacobianIdeal} (NullPresentation) & D \\
+5.1 & \texttt{IsPBasisWithDualDerivations}, \texttt{jacobianMinors}, \texttt{jacobianIdeal} (Null\allowbreak{}Presentation) & D \\
 5.2(a) & \texttt{JacobianCriterionRegular} $\leftarrow$ \texttt{RegularIffKaehlerLocallyGenerated} & N (short proof; Lean criterion unread) / C \\
 5.2(b) & \texttt{PowUniformizerLeJacobianIdeal} & R \\
 5.2(c) & \texttt{JacobianIdealStrictlyStable}, \texttt{preserves\_jacobianIdeal\_of\_preserves} & N (conceptual proof; Lean matrix proof skimmed) \\
@@ -3091,7 +3102,7 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 5.9 & \texttt{NullFamilyOfCover}, \texttt{IsNullFrameOver}, \texttt{NullExtensionFrameProperties}, \texttt{appendStableMemberPreservesCodimLE}, \texttt{isLogSubmersive\_and\_isRationalAt\_of\_isUnitIn}, \texttt{presentationsCommute\_of\_fixes\_of\_moves\_by\_mul}, torus commutation (S) & R*; (nor) R: the formalization's route through the substitution G (\texttt{presentationsCommute\_of\_fixes\_of\_moves\_by\_mul}); torus case N (Lean statement-level); codimension by specialization Y=0 (R*) \\
 5.10 & \texttt{FrameAdmissibleOfTorusCoordinate}, \texttt{gaussPointSupportEqTop}, \texttt{gaussPointsStabilizeBallOfTorusCoordinate} & trivial support R; \'etale-ball invariance N (explicit inverse substitution h, radius r = $|\lambda|_\eta$; the Lean uses a general polydisc lemma with rescaling) \\
 \bottomrule
-\end{tabular}
+\end{longtable}
 \end{center}
 %OPEN:
 
@@ -3099,33 +3110,33 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 %CONT:
 \SourcePage{107}
 {\footnotesize
-\noindent\begin{tabular}{@{}p{0.13\linewidth}p{0.47\linewidth}p{0.34\linewidth}@{}}
+\begin{longtable}{@{}>{\hspace{0pt}}p{0.13\linewidth}>{\hspace{0pt}}p{0.47\linewidth}>{\hspace{0pt}}p{0.34\linewidth}@{}}
 \toprule
 Statement & Declarations and files & Relation of the printed proof to the formalization\\
-\midrule
+\midrule\endfirsthead
 5.12, 5.13, 5.14, 5.15 lem:I0, lem:liftctrl, lem:band, lem:extcube & \texttt{RelativeEquivalenceOfLocalizations}, \texttt{UnitIdealDominatesOnNullFrame}, \texttt{NearOnWallExtendsToBand}, \texttt{StableIdealExtendsToCube} & R* (statements exact; proofs reorganized: I0 and extcube via 1a 5.6 Gauss characterization)\\
 proof 1.4 & \texttt{ResolutionOfRankSuccResolution}, \texttt{framesReturnOverFFiniteGround}, \texttt{relativeEquivalenceWithUnitIdeal\_of\_\allowbreak extendsModelFromRegionOn} & R\\
 proof 1.3 & \texttt{hasRelativeResolutionOfEffectiveDimLE} & R*\\
 9.2 & \texttt{ResolutionHypothesesOfCharP}, \texttt{CharPosWindowHypotheses}, \texttt{pointwiseRelativeSeeingOfUniform} & REF to 1a items via \S\S2--4; (p1) by 1a 10.6 (same route as Lean); (p2) N (induction on $\nu$ over all frames)\\
 10.1 & \texttt{IsSimpleNormalCrossingsAt}, \texttt{effectiveCartierLocus}, \texttt{IsBlowupAlong} & D\\
-10.2 & \texttt{normalizationFinite}, \texttt{isOpenRegularLocus\_of\_\allowbreak dimensionFormula}, \texttt{goodOfRegularOfOneMem/\allowbreak regularPointGoodFFinite} & REF 1a 16.1, 16.2; Lean proves finiteness/openness from finite Frobenius (route differs)\\
+10.2 & \texttt{normalizationFinite}, \texttt{isOpenRegularLocus\_of\_\allowbreak dimensionFormula}, \texttt{goodOfRegularOfOneMem/\allowbreak regularPointGoodFFinite} & REF 1a 16.1, 16.2; Lean proves finiteness/\allowbreak{}openness from finite Frobenius (route differs)\\
 10.3 & \texttt{ClosureIdealProducts} & R\\
 10.4 & \texttt{levelBlowupProperties}, \texttt{logRegularModelOfPrincipalLevelIdeal\_of\_\allowbreak relRes}, \texttt{existsStableIdealSncAboveRank\_of\_\allowbreak hasRelativeResolution}, \texttt{GlobalPresentations.\allowbreak ToricResolution} & R* (strata induction internals unread $\to$ 1a 11.22 written proof, N ''1a's proof'')\\
-10.5 & \texttt{exists\_regular\_blowup\_into\_normalizedBlowup} & N (1a's proof Bl\_a X = Y; the Lean proves only ''local rings of Bl\_a X are points of Y''); new clause R (Lean l.130--169)\\
+10.5 & \texttt{exists\_regular\_blowup\_into\_normalizedBlowup} & N (1a's proof Bl\_\allowbreak{}a X = Y; the Lean proves only ''local rings of Bl\_\allowbreak{}a X are points of Y''); new clause R (Lean l.130--169)\\
 proof 1.1 & \texttt{LogResolutionOfFiniteFrobenius}, \texttt{logResolutionOfFiniteFrobenius\_of\_\allowbreak relRes} & R* (assembly read)\\
 10.6 & \texttt{isSimpleNormalCrossingsAt\_of\_isIso\_\allowbreak restrict}, \texttt{isIso\_restrict\_\allowbreak effectiveCartierLocus} & R*; the inclusion $G_D \subseteq E(\mathfrak{a})$ argued stalkwise from (iv) (N)\\
-split lemma & \texttt{SplitOfEffectiveCartierPullback}, \texttt{BlowupOfSplitIdealIsSigma\_of\_\allowbreak splitOfEffectiveCartierPullback} & N (Lean splitting lemma only skimmed/statement)\\
+split lemma & \texttt{SplitOfEffectiveCartierPullback}, \texttt{BlowupOfSplitIdealIsSigma\_of\_\allowbreak splitOfEffectiveCartierPullback} & N (Lean splitting lemma only skimmed/\allowbreak{}statement)\\
 proof 1.2 & \texttt{ReducedSncResolutionByOneBlowupOverFFiniteField}, \texttt{existsSncResolvingBlowupOfReduced\_\allowbreak of\_components}, \texttt{IrreducibleComponentsRegularLocus} & R* assembly; component facts and ''a $\leq$ e'' variant N (the ''a $\leq$ e'' variant is literally 1a 16.4 with e)\\
 10.7, 5.14 & --- & N (examples)\\
 10.9 & --- & N\\
 Remarks 5.x rem:s05-* & --- & N\\
 \multicolumn{3}{@{}l}{\textbf{Sections 6--8}}\\
-6.1 & \texttt{IsThick}, \texttt{IsPIndependent} (TLU/LocalUniformizationThick.lean l.19--23); \texttt{isThick\_map}, \texttt{thickComapOfPIndependentPreserved} & D; \texttt{IsPIndependent} = ``linearly $p$-independent'' of Def.~6.1, not Def.~2.1's notion\\
+6.1 & \texttt{IsThick}, \texttt{IsPIndependent} (TLU/\allowbreak{}Local\allowbreak{}Uniformization\allowbreak{}Thick.lean l.19--23); \texttt{isThick\_map}, \texttt{thickComapOfPIndependentPreserved} & D; \texttt{IsPIndependent} = ``linearly $p$-independent'' of Def.~6.1, not Def.~2.1's notion\\
 6.2 & --- & N\\
-6.3 & \texttt{existsBoundedDualDerivationsOfThick} (TLU/FrobeniusEvaluation), \texttt{isThick\_of\_isPBasis\_of\_\allowbreak derivation\_bounded} (CFC/ThickOfBoundedDerivation), \texttt{isThick\_of\_boundedMultipliers\_\allowbreak natCast} (TLU/BoundedMultipliers), \texttt{hasBoundedPthPowerCoefficients\_of\_\allowbreak components} (HenselFunctions/PthPowerCoefficients) & R\\
+6.3 & \texttt{existsBoundedDualDerivationsOfThick} (TLU/\allowbreak{}Frobenius\allowbreak{}Evaluation), \texttt{isThick\_of\_isPBasis\_of\_\allowbreak derivation\_bounded} (CFC/\allowbreak{}Thick\allowbreak{}Of\allowbreak{}Bounded\allowbreak{}Derivation), \texttt{isThick\_of\_boundedMultipliers\_\allowbreak natCast} (TLU/\allowbreak{}Bounded\allowbreak{}Multipliers), \texttt{hasBoundedPthPowerCoefficients\_of\_\allowbreak components} (Hensel\allowbreak{}Functions/\allowbreak{}Pth\allowbreak{}Power\allowbreak{}Coefficients) & R\\
 6.4 & --- & N; for every F-finite k by a linear-disjointness argument; divisorial $\Rightarrow$ thick by excellence (cited)\\
 \bottomrule
-\end{tabular}
+\end{longtable}
 }
 %OPEN:
 
@@ -3133,29 +3144,29 @@ Remarks 5.x rem:s05-* & --- & N\\
 %CONT:
 \SourcePage{108}
 {\footnotesize
-\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{7.4cm}>{\raggedright\arraybackslash}p{5cm}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash\hspace{0pt}}p{1.6cm}>{\raggedright\arraybackslash\hspace{0pt}}p{7.4cm}>{\raggedright\arraybackslash\hspace{0pt}}p{5cm}@{}}
 \toprule
 Statement & Declarations and files & Relation of the printed proof to the formalization \\
-\midrule
-6.5(a) & \texttt{isThickOfInvariantUnderEtaleBall} (TLU/ThickOfEtaleBallInvariance l.44), statement \texttt{IsThickOfInvariantUnderEtaleBall} (TLU/ChevalleyLemmaDefs l.16); wrapper \texttt{imageIsThickOfBallInvariant} & R* (reorganized: the dual derivations of the \'etale-ball p-basis x itself are used, the Lean passes through an auxiliary p-basis t and Steps 2--5) \\
-6.5(b) & \texttt{GaussExtensionInvariantUnderBall} (IB/BallInvariance l.7), proof \texttt{FoundationalProperties.} \texttt{gaussExtensionInvariantUnderBall} (GaussExtensionBallInvariance l.137--196) & N (Lean SKIMMED) \\
-6.6 & \texttt{exists\_pos\_forall\_valuation\_lt\_mem\_pow} (TLU/HenselFunctionIdentityPrinciple l.36), \texttt{IsThickPBasisRing}; (b) \texttt{completionImage\_subset\_closure}, \texttt{closure\_subset\_completionImage} (TLU/CompletionImageClosure), \texttt{isChartRing\_of\_isNoetherianRing}; applicability \texttt{isThickPBasisRing\_comap\_chartRing} (FFC/ChartRingPBasis l.223) & (a) R; (b) R; applicability N (Prop 2.3) \\
+\midrule\endfirsthead
+6.5(a) & \texttt{isThickOfInvariantUnderEtaleBall} (TLU/\allowbreak{}Thick\allowbreak{}Of\allowbreak{}Etale\allowbreak{}Ball\allowbreak{}Invariance l.44), statement \texttt{IsThickOfInvariantUnderEtaleBall} (TLU/\allowbreak{}Chevalley\allowbreak{}Lemma\allowbreak{}Defs l.16); wrapper \texttt{imageIsThickOfBallInvariant} & R* (reorganized: the dual derivations of the \'etale-ball p-basis x itself are used, the Lean passes through an auxiliary p-basis t and Steps 2--5) \\
+6.5(b) & \texttt{GaussExtensionInvariantUnderBall} (IB/\allowbreak{}Ball\allowbreak{}Invariance l.7), proof \texttt{FoundationalProperties.} \texttt{gaussExtensionInvariantUnderBall} (Gauss\allowbreak{}Extension\allowbreak{}Ball\allowbreak{}Invariance l.137--196) & N (Lean SKIMMED) \\
+6.6 & \texttt{exists\_pos\_forall\_valuation\_lt\_mem\_pow} (TLU/\allowbreak{}Hensel\allowbreak{}Function\allowbreak{}Identity\allowbreak{}Principle l.36), \texttt{IsThickPBasisRing}; (b) \texttt{completionImage\_subset\_closure}, \texttt{closure\_subset\_completionImage} (TLU/\allowbreak{}Completion\allowbreak{}Image\allowbreak{}Closure), \texttt{isChartRing\_of\_isNoetherianRing}; applicability \texttt{isThickPBasisRing\_comap\_chartRing} (FFC/\allowbreak{}Chart\allowbreak{}Ring\allowbreak{}PBasis l.223) & (a) R; (b) R; applicability N (Prop 2.3) \\
 6.7 & --- & --- \\
-7.1 & \texttt{IsRankOneFunctionFieldValuation}, \texttt{MonomialChartUniformization} (ResolutionAndUniformization l.13, 56), \texttt{ValuationChart}, \texttt{HasLocalMonomialization} (LM/ValuationCharts l.28--86) & D; consequences N \\
-7.2 & \texttt{IsNormalized}, \texttt{IsResiduePBasis}, \texttt{IsValueGroupModPBasis} (GC/NormalizedGroundChange l.16--61) & D \\
---- Theorem PF\_F & \texttt{PolynomialFamilyExists} (NGC l.94); ambient-free \texttt{ExistsPolynomialPBasisAction} & I (closure 2515 modules / 314.4k lines) \\
+7.1 & \texttt{IsRankOneFunctionFieldValuation}, \texttt{MonomialChartUniformization} (Resolution\allowbreak{}And\allowbreak{}Uniformization l.13, 56), \texttt{ValuationChart}, \texttt{HasLocalMonomialization} (LM/\allowbreak{}Valuation\allowbreak{}Charts l.28--86) & D; consequences N \\
+7.2 & \texttt{IsNormalized}, \texttt{IsResiduePBasis}, \texttt{IsValueGroupModPBasis} (GC/\allowbreak{}Normalized\allowbreak{}Ground\allowbreak{}Change l.16--61) & D \\
+--- Theorem PF\_\allowbreak{}F & \texttt{PolynomialFamilyExists} (NGC l.94); ambient-free \texttt{ExistsPolynomialPBasisAction} & I (closure 2515 modules / 314.4k lines) \\
 7.3 & --- & N \\
-7.4 & \texttt{henselizationOver}, \texttt{sharpClosure} (HF/PowerSeriesSystem l.34), \texttt{localHenselizationOver}, \texttt{IsPresentedFunctionWithResidue}, \texttt{IsAdmissible} & D (coefficients in $k\cap F$, exactly as \texttt{henselizationOver} $\kappa$ F = \texttt{sharpClosure} ($\kappa\sqcap$F) F; local version over $R_D$); remarks N (field property; = F\textasciicircum{}h for r = 0, strictness); existence and uniqueness of y after the definition N \\
+7.4 & \texttt{henselizationOver}, \texttt{sharpClosure} (HF/\allowbreak{}Power\allowbreak{}Series\allowbreak{}System l.34), \texttt{localHenselizationOver}, \texttt{IsPresentedFunctionWithResidue}, \texttt{IsAdmissible} & D (coefficients in $k\cap F$, exactly as \texttt{henselizationOver} $\kappa$ F = \texttt{sharpClosure} ($\kappa\sqcap$F) F; local version over $R_D$); remarks N (field property; = F\textasciicircum{}h for r = 0, strictness); existence and uniqueness of y after the definition N \\
 7.5 & \texttt{IsSmall}, \texttt{SharpClosureProperties.IsGround}, \texttt{IsAffineModel}, \texttt{ValuationChart}, \texttt{RegularLogCoordinates}, \texttt{CoordinateTranslation}, \texttt{AutomorphismFamily}, \texttt{IsStableUnderAlgEquiv}, \texttt{HasLocalMonomializationAtThick} & D \\
---- Theorem SC\_F & \texttt{ExistsStableTranslationChartOverAllGrounds} (STC/StableChartDescentAllGrounds l.7), \texttt{ExistsStableTranslationChart} (STC/CoordinateTranslations l.57) & I (closure 1456 / 157.5k incl.\ Theorem H) \\
+--- Theorem SC\_\allowbreak{}F & \texttt{ExistsStableTranslationChartOverAllGrounds} (STC/\allowbreak{}Stable\allowbreak{}Chart\allowbreak{}Descent\allowbreak{}All\allowbreak{}Grounds l.7), \texttt{ExistsStableTranslationChart} (STC/\allowbreak{}Coordinate\allowbreak{}Translations l.57) & I (closure 1456 / 157.5k incl.\ Theorem H) \\
 7.6 & --- & N ((iii) with the proviso on local monomialization) \\
-7.7 & \texttt{HahnFieldIsLargeComplete} (HahnFieldEmbeddings/AdditivePointMap l.43), \texttt{hahnSeriesIsAlgClosed}, \texttt{existsHahnFieldRealizingValuations} & C (Kaplansky, Poonen) + sketch N (1a 12.5 with ''small'') \\
-7.8 & \texttt{localMonomializationOverGroundOfCharP\_of\_fFiniteCharPos} (IB/LocalMonomializationCharP l.46); dictionary \texttt{localUniformizationOverGroundIff\_of\_charP} (S); trivial case \texttt{localUniformizationOfTrivialValuation\_of\_charP} & R (top level) + dictionary N (MCU $\Rightarrow$ p-basis chart by Prop 2.3 and toric refinement) \\
+7.7 & \texttt{HahnFieldIsLargeComplete} (Hahn\allowbreak{}Field\allowbreak{}Embeddings/\allowbreak{}Additive\allowbreak{}Point\allowbreak{}Map l.43), \texttt{hahnSeriesIsAlgClosed}, \texttt{existsHahnFieldRealizingValuations} & C (Kaplansky, Poonen) + sketch N (1a 12.5 with ''small'') \\
+7.8 & \texttt{localMonomializationOverGroundOfCharP\_of\_fFiniteCharPos} (IB/\allowbreak{}Local\allowbreak{}Monomialization\allowbreak{}Char\allowbreak{}P l.46); dictionary \texttt{localUniformizationOverGroundIff\_of\_charP} (S); trivial case \texttt{localUniformizationOfTrivialValuation\_of\_charP} & R (top level) + dictionary N (MCU $\Rightarrow$ p-basis chart by Prop 2.3 and toric refinement) \\
 7.9, 7.10 ex:s07-SC, ex:s07-PF & --- & N (1a Ex 12.7 adapted; 1b \S7.7) \\
-8.1 & \texttt{LogRegularLocalRing}, \texttt{IsChart}, \texttt{IsCoordinateTranslation}, \texttt{IsCarriedBy}, \texttt{MovesPBasisRationally}, \texttt{IsFamily}, \texttt{TorusInvariantData} (IB/PolydiscInvariance) & D \\
-8.2 & \texttt{ToricRefinement}, \texttt{GaussExtensionProperties}, \texttt{RegularChartLogCoord}, cells, hinge twins (statement-level); \texttt{chainMembersAtGaussPoint\_of\_gaussPointExistsUnique} (TC/ChainMembersAtGaussPoint, read) & N (1a's proofs; 7.9(iii) ''carried'': following the Lean proof: (rat) at the generic point) \\
+8.1 & \texttt{LogRegularLocalRing}, \texttt{IsChart}, \texttt{IsCoordinateTranslation}, \texttt{IsCarriedBy}, \texttt{MovesPBasisRationally}, \texttt{IsFamily}, \texttt{TorusInvariantData} (IB/\allowbreak{}Polydisc\allowbreak{}Invariance) & D \\
+8.2 & \texttt{ToricRefinement}, \texttt{GaussExtensionProperties}, \texttt{RegularChartLogCoord}, cells, hinge twins (statement-level); \texttt{chainMembersAtGaussPoint\_of\_gaussPointExistsUnique} (TC/\allowbreak{}Chain\allowbreak{}Members\allowbreak{}At\allowbreak{}Gauss\allowbreak{}Point, read) & N (1a's proofs; 7.9(iii) ''carried'': following the Lean proof: (rat) at the generic point) \\
 \bottomrule
-\end{tabular}
+\end{longtable}
 }
 %OPEN:
 
@@ -3164,25 +3175,25 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 \SourcePage{109}
 \begin{center}
 \footnotesize
-\begin{tabular}{>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{7.6cm}>{\raggedright\arraybackslash}p{4.6cm}}
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{1.5cm}>{\raggedright\arraybackslash\hspace{0pt}}p{7.6cm}>{\raggedright\arraybackslash\hspace{0pt}}p{4.6cm}}
 \toprule
 Statement & Declarations and files & Relation of the printed proof to the formalization \\
-\midrule
---- Thm 1.6 restated & \texttt{ChartsAlongAxesAfterGaussExtension} (IB/GaussExtensionLocalUniformization l.17) & (proved below) \\
-8.3 & \texttt{HasValueAt} (TLU/BoundedCoeffSeries l.10), \texttt{ApproxRepresents} (IB/ImageChartsOverPrimeField l.22) & D \\
-8.4 & \texttt{HasValueAt.unique}, \texttt{exists\_\allowbreak hasValueAt\_\allowbreak of\_\allowbreak approx\_\allowbreak quotients}, \texttt{HasValueAt.subst}, \texttt{.map\_\allowbreak isometry}, \texttt{isBoundedSeriesHomWithValues\_\allowbreak mapCoeffsToSumHom}, \texttt{exists\_\allowbreak hasValueAt\_\allowbreak subst\_\allowbreak formalGroupInverse} (BoundedCoeffSeries, FormalGroupLaw: unread) & R$^*$ (BoundedCoeffSeries, BoundedSeriesSubstitution, FormalGroupLaw read in full; the printed route is the Lean's, reorganized) \\
-8.5 & \texttt{mem\_\allowbreak sharpClosure\_\allowbreak of\_\allowbreak coeffs\_\allowbreak subset\_\allowbreak sharpClosure}, \texttt{mapMemSharpClosureOfPBasis} (TLU/SharpClosurePBasis, read), \texttt{exists\_\allowbreak generators\_\allowbreak frobenius\_\allowbreak presentation}, \texttt{apply\_\allowbreak eq\_\allowbreak evalSeries\_\allowbreak taylorMap\_\allowbreak of\_\allowbreak isTwist}, \texttt{image\_\allowbreak sharpClosure\_\allowbreak subset\_\allowbreak of\_\allowbreak isTwist} (TLU/TwistTaylorSeries) & R$^*$ (SharpClosureSubfield, NondegenerateZero, HF/TaylorTwist, TaylorUniqueness, FrobeniusPresentation, SharpClosurePBasis, TwistTaylorSeries read in full) \\
-8.6 & \texttt{existsIsometricAutomorphismRepresenting}, \texttt{satisfiesGroupLawOfRepresents}, \texttt{preservesSharpClosureOfRepresents}, \texttt{hasValueAt\_\allowbreak inverseMove\_\allowbreak symm} (TLU/SharpFamilyRepresentation, 202 lines) & R$^*$ (SharpFamilyRepresentation read in full; reverse inclusion of (iii) $=$ the Lean's exists\_\allowbreak hasValueAt\_\allowbreak subst\_\allowbreak formalGroupInverse) \\
-8.7 & (a) \texttt{SetupImageIsAffineOverGround}; (b) \texttt{imageIsThickOfBallInvariant}; (c) \texttt{ChartOverGroundLifts} (IB/PullbackChart); (d) \texttt{familyGivesAmbientFamily}, \texttt{TorusMapsToTorus}; (e) \texttt{ExistsImageCoordinateTranslationWithAffineCenter}, \texttt{ImageOfDirectionIsDirection}; (f) \texttt{EmbeddingExtendsToGaussExtension}, \texttt{FamilyExtendsToGaussExtension}, \texttt{RepresentationExtendsToGaussExtension}, \texttt{TorusOfVariableIsFamily}, \texttt{DirectionExtendsAlongGaussExtension}, \texttt{GaussExtensionInvariantUnderBall}; (g) \texttt{StableChartKeepsFamilyOfThick} (IB/ThickStableCharts, IB/ThickAdjoinTuple), \texttt{preservesRingAndMonomialsOfClosure}, \texttt{dvd\_\allowbreak coeff\_\allowbreak of\_\allowbreak forall\_\allowbreak approximation} (TLU/CoeffNormEstimates), \texttt{henselValues\_\allowbreak subset\_\allowbreak completionImage}; (h) \texttt{preservesRingAndMonomials\_\allowbreak and\_\allowbreak movesVisibly\_\allowbreak rescaleFamily} (IB/ChartsAlongAxes l.33) & (a),(e),(f),(h) REF to 1a 12.9 with changes; (b) R; (c) R$^*$ (pull-back read in part); (d) $=$ 8.6; (g) R$^*$ (step (2) core read; step (1) read; assembly SKIMMED); Step 1 of (g) is the Newton argument for a square system of power series (N) \\
---- proof of Thm 1.6 & \texttt{valuationChartsOverFFinite\_\allowbreak of\_\allowbreak stableTranslationChart} $\to$ \texttt{chartsAlongAxesAfterGaussExtension\_\allowbreak of\_\allowbreak stableChart} (IB/ChartsAlongAxes l.110) & R$^*$ (skeleton read; the consuming lemma supplies all hypotheses) \\
-8.8 & \texttt{existsStableChartAtMultiGaussExtension\_\allowbreak of\_\allowbreak toricRefinement} (TC/ToricRefinement l.49) & R \\
-8.9 & \texttt{localPrincipalizationOrCube\_\allowbreak of\_\allowbreak existsStableChart} (TC/LocalPrincipalizationFromStableCharts l.11); \texttt{exists\_\allowbreak isStable\_\allowbreak of\_\allowbreak isCube} ($=$ 1a 13.11, SKIMMED) & R $+$ 1a 13.11 N (1a's proof) \\
-8.10 & \texttt{chartsOfLocalPrincipalizationOrCube\_\allowbreak of\_\allowbreak chartsOfCube} (TC/ChartsOfLocalPrincipalization l.12), \texttt{chartsOfCubeWithIrrationalRatio\_\allowbreak of\_\allowbreak existsCubeSystem}; structural properties \texttt{GaussPointMemClass}, \texttt{LogRegularAndSncLociAreOpen}, \texttt{ModelIsBlowupOfFrame}, \texttt{MonomializationCalculus}, \dots & R \\
-8.11 & \texttt{hasLocalCubeCoveringOfDimLE\_\allowbreak of\_\allowbreak localConclusionMonomial} (LocalCubeCovering l.44), \texttt{thetaCubeExists\_\allowbreak of\_\allowbreak cubeCoordinateDataExists} (ThetaCube), \texttt{localHypotheses\_\allowbreak of\_\allowbreak isDominatedAt\_\allowbreak near} (ExtraVariables l.10) & R (assembly) $+$ 1a 14.3--14.16, 14.19 N (''1a's proof'') \\
-8.12 & \texttt{DirectionConclusionOfBallInvariant.of\_\allowbreak chartsAlongAxesAfterGaussExtension} (IB/ChartsAlongAxesAfterGaussExtension l.35); \texttt{exists\_\allowbreak blowup\_\allowbreak chart\_\allowbreak logRegular\_\allowbreak of\_\allowbreak gaussExtension} (S) & R \\
+\midrule\endfirsthead
+--- Thm 1.6 restated & \texttt{ChartsAlongAxesAfterGaussExtension} (IB/\allowbreak{}Gauss\allowbreak{}Extension\allowbreak{}Local\allowbreak{}Uniformization l.17) & (proved below) \\
+8.3 & \texttt{HasValueAt} (TLU/\allowbreak{}Bounded\allowbreak{}Coeff\allowbreak{}Series l.10), \texttt{ApproxRepresents} (IB/\allowbreak{}Image\allowbreak{}Charts\allowbreak{}Over\allowbreak{}Prime\allowbreak{}Field l.22) & D \\
+8.4 & \texttt{HasValueAt.unique}, \texttt{exists\_\allowbreak hasValueAt\_\allowbreak of\_\allowbreak approx\_\allowbreak quotients}, \texttt{HasValueAt.subst}, \texttt{.map\_\allowbreak isometry}, \texttt{isBoundedSeriesHomWithValues\_\allowbreak mapCoeffsToSumHom}, \texttt{exists\_\allowbreak hasValueAt\_\allowbreak subst\_\allowbreak formalGroupInverse} (Bounded\allowbreak{}Coeff\allowbreak{}Series, Formal\allowbreak{}Group\allowbreak{}Law: unread) & R$^*$ (Bounded\allowbreak{}Coeff\allowbreak{}Series, Bounded\allowbreak{}Series\allowbreak{}Substitution, Formal\allowbreak{}Group\allowbreak{}Law read in full; the printed route is the Lean's, reorganized) \\
+8.5 & \texttt{mem\_\allowbreak sharpClosure\_\allowbreak of\_\allowbreak coeffs\_\allowbreak subset\_\allowbreak sharpClosure}, \texttt{mapMemSharpClosureOfPBasis} (TLU/\allowbreak{}Sharp\allowbreak{}Closure\allowbreak{}PBasis, read), \texttt{exists\_\allowbreak generators\_\allowbreak frobenius\_\allowbreak presentation}, \texttt{apply\_\allowbreak eq\_\allowbreak evalSeries\_\allowbreak taylorMap\_\allowbreak of\_\allowbreak isTwist}, \texttt{image\_\allowbreak sharpClosure\_\allowbreak subset\_\allowbreak of\_\allowbreak isTwist} (TLU/\allowbreak{}Twist\allowbreak{}Taylor\allowbreak{}Series) & R$^*$ (Sharp\allowbreak{}Closure\allowbreak{}Subfield, Nondegenerate\allowbreak{}Zero, HF/\allowbreak{}TaylorTwist, Taylor\allowbreak{}Uniqueness, Frobenius\allowbreak{}Presentation, Sharp\allowbreak{}Closure\allowbreak{}PBasis, Twist\allowbreak{}Taylor\allowbreak{}Series read in full) \\
+8.6 & \texttt{existsIsometricAutomorphismRepresenting}, \texttt{satisfiesGroupLawOfRepresents}, \texttt{preservesSharpClosureOfRepresents}, \texttt{hasValueAt\_\allowbreak inverseMove\_\allowbreak symm} (TLU/\allowbreak{}Sharp\allowbreak{}Family\allowbreak{}Representation, 202 lines) & R$^*$ (Sharp\allowbreak{}Family\allowbreak{}Representation read in full; reverse inclusion of (iii) $=$ the Lean's exists\_\allowbreak hasValueAt\_\allowbreak subst\_\allowbreak formal\allowbreak{}Group\allowbreak{}Inverse) \\
+8.7 & (a) \texttt{SetupImageIsAffineOverGround}; (b) \texttt{imageIsThickOfBallInvariant}; (c) \texttt{ChartOverGroundLifts} (IB/\allowbreak{}Pullback\allowbreak{}Chart); (d) \texttt{familyGivesAmbientFamily}, \texttt{TorusMapsToTorus}; (e) \texttt{ExistsImageCoordinateTranslationWithAffineCenter}, \texttt{ImageOfDirectionIsDirection}; (f) \texttt{EmbeddingExtendsToGaussExtension}, \texttt{FamilyExtendsToGaussExtension}, \texttt{RepresentationExtendsToGaussExtension}, \texttt{TorusOfVariableIsFamily}, \texttt{DirectionExtendsAlongGaussExtension}, \texttt{GaussExtensionInvariantUnderBall}; (g) \texttt{StableChartKeepsFamilyOfThick} (IB/\allowbreak{}Thick\allowbreak{}Stable\allowbreak{}Charts, IB/\allowbreak{}Thick\allowbreak{}Adjoin\allowbreak{}Tuple), \texttt{preservesRingAndMonomialsOfClosure}, \texttt{dvd\_\allowbreak coeff\_\allowbreak of\_\allowbreak forall\_\allowbreak approximation} (TLU/\allowbreak{}Coeff\allowbreak{}Norm\allowbreak{}Estimates), \texttt{henselValues\_\allowbreak subset\_\allowbreak completionImage}; (h) \texttt{preservesRingAndMonomials\_\allowbreak and\_\allowbreak movesVisibly\_\allowbreak rescaleFamily} (IB/\allowbreak{}Charts\allowbreak{}Along\allowbreak{}Axes l.33) & (a),(e),(f),(h) REF to 1a 12.9 with changes; (b) R; (c) R$^*$ (pull-back read in part); (d) $=$ 8.6; (g) R$^*$ (step (2) core read; step (1) read; assembly SKIMMED); Step 1 of (g) is the Newton argument for a square system of power series (N) \\
+--- proof of Thm 1.6 & \texttt{valuationChartsOverFFinite\_\allowbreak of\_\allowbreak stableTranslationChart} $\to$ \texttt{chartsAlongAxesAfterGaussExtension\_\allowbreak of\_\allowbreak stableChart} (IB/\allowbreak{}Charts\allowbreak{}Along\allowbreak{}Axes l.110) & R$^*$ (skeleton read; the consuming lemma supplies all hypotheses) \\
+8.8 & \texttt{existsStableChartAtMultiGaussExtension\_\allowbreak of\_\allowbreak toricRefinement} (TC/\allowbreak{}Toric\allowbreak{}Refinement l.49) & R \\
+8.9 & \texttt{localPrincipalizationOrCube\_\allowbreak of\_\allowbreak existsStableChart} (TC/\allowbreak{}Local\allowbreak{}Principalization\allowbreak{}From\allowbreak{}Stable\allowbreak{}Charts l.11); \texttt{exists\_\allowbreak isStable\_\allowbreak of\_\allowbreak isCube} ($=$ 1a 13.11, SKIMMED) & R $+$ 1a 13.11 N (1a's proof) \\
+8.10 & \texttt{chartsOfLocalPrincipalizationOrCube\_\allowbreak of\_\allowbreak chartsOfCube} (TC/\allowbreak{}Charts\allowbreak{}Of\allowbreak{}Local\allowbreak{}Principalization l.12), \texttt{chartsOfCubeWithIrrationalRatio\_\allowbreak of\_\allowbreak existsCubeSystem}; structural properties \texttt{GaussPointMemClass}, \texttt{LogRegularAndSncLociAreOpen}, \texttt{ModelIsBlowupOfFrame}, \texttt{MonomializationCalculus}, \dots & R \\
+8.11 & \texttt{hasLocalCubeCoveringOfDimLE\_\allowbreak of\_\allowbreak localConclusionMonomial} (Local\allowbreak{}Cube\allowbreak{}Covering l.44), \texttt{thetaCubeExists\_\allowbreak of\_\allowbreak cubeCoordinateDataExists} (ThetaCube), \texttt{localHypotheses\_\allowbreak of\_\allowbreak isDominatedAt\_\allowbreak near} (Extra\allowbreak{}Variables l.10) & R (assembly) $+$ 1a 14.3--14.16, 14.19 N (''1a's proof'') \\
+8.12 & \texttt{DirectionConclusionOfBallInvariant.of\_\allowbreak chartsAlongAxesAfterGaussExtension} (IB/\allowbreak{}Charts\allowbreak{}Along\allowbreak{}Axes\allowbreak{}After\allowbreak{}Gauss\allowbreak{}Extension l.35); \texttt{exists\_\allowbreak blowup\_\allowbreak chart\_\allowbreak logRegular\_\allowbreak of\_\allowbreak gaussExtension} (S) & R \\
 8.13 & --- & --- \\
 \multicolumn{3}{l}{\textbf{Sections 11, 13}} \\
-\end{tabular}
+\end{longtable}
 \end{center}
 %OPEN:
 
@@ -3191,28 +3202,28 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 \SourcePage{110}
 \begin{center}
 \footnotesize
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash\hspace{0pt}}p{0.13\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.47\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.32\linewidth}@{}}
 \toprule
 Statement & Declarations and files & Relation of the printed proof to the formalization \\
-\midrule
-\S11.1 conventions & \texttt{ExistsCompleteAlgClosedAmbient}, TLU/CompleteAlgClosedAmbient.lean (ambient) & R for the ambient; (11.1), (11.2) N (standard + cited EP05) \\
+\midrule\endfirsthead
+\S11.1 conventions & \texttt{ExistsCompleteAlgClosedAmbient}, TLU/\allowbreak{}Complete\allowbreak{}Alg\allowbreak{}Closed\allowbreak{}Ambient.lean (ambient) & R for the ambient; (11.1), (11.2) N (standard + cited EP05) \\
 11.1 & --- & N \\
-11.2 & none & N (no finite generation of $\kappa$\_v assumed) \\
+11.2 & none & N (no finite generation of $\kappa$\_\allowbreak{}v assumed) \\
 11.3 & none & N \\
-11.4 & \texttt{GroundChangeDirection} (GC/NormalizedGroundChange.lean l.63), \texttt{IsGroundChangeSetting} l.69, \texttt{IsThickGroundChangeSetting} l.112 & D. Equivalence with the Lean's ideal-$\mathfrak{n}$ form: see App.~A (ground directions). ''One side thick suffices'': \texttt{isThick\_of\_inValuationClosure\_of\_\allowbreak pBasis} (PSC/ThickGroundChange.lean l.173), \texttt{ThickPBasisTransferToClosure} (RPB) R; the printed proof via Prop 6.2 is N \\
+11.4 & \texttt{GroundChangeDirection} (GC/\allowbreak{}Normalized\allowbreak{}Ground\allowbreak{}Change.lean l.63), \texttt{IsGroundChangeSetting} l.69, \texttt{IsThickGroundChangeSetting} l.112 & D. Equivalence with the Lean's ideal-$\mathfrak{n}$ form: see App.~A (ground directions). ''One side thick suffices'': \texttt{isThick\_of\_inValuationClosure\_of\_\allowbreak pBasis} (PSC/\allowbreak{}Thick\allowbreak{}Ground\allowbreak{}Change.lean l.173), \texttt{ThickPBasisTransferToClosure} (RPB) R; the printed proof via Prop 6.2 is N \\
 Examples after 11.4 & --- & (a), (b) N; (c) N \\
-11.5(a) & \texttt{existsConductorPBasisLocalization} (PB/PBasisConductor.lean); adjoined fractions \texttt{exists\_\allowbreak pMonomial\_conductor\_sup\_adjoin} & R for existence; printed proofs N \\
-11.5(F1) & \texttt{ringHomCloseOfCloseOnPBasis} (AMC/AdicApproximation.lean l.222--228) & R \\
-11.5(F2) & \texttt{ringHomEqOfValuationCloseConductor} (PB/PBasisPropositions.lean l.85; PB/ValuationCloseRingHom.lean) & R \\
-11.5(F3) & \texttt{existsLiftModPowOfPIndepConductor} (PB/PBasisPropositions.lean l.75; PB/LiftModPow.lean, PB/ReducedPolynomial.lean) & R \\
-$\zeta$-adic series ring (text before 11.6) & \texttt{adicSeriesSet}, \texttt{adicSeriesSubring} (AMC/AdicSeries.lean) & R* (written as $\Sigma\zeta$\^{k} r\_k) \\
-11.6 & \texttt{ExistsAffineModelAdicApproximationWithUnitFactors} (AMC/CompletionChartPropositions.lean l.26); proof \texttt{adicApproxByCenterWithUnitFactors\_\allowbreak of\_existsApproxRingHomToSeries} with AMC/ApproxRingHomToSeries, CloseLiftOfGroundField, ApproximateRingHom, AdicApproximation & R* (printed with weaker hypotheses and a stronger conclusion than the formal statement, proof complete as printed); stated without the unused thickness hypothesis; Cohen lifting via Lemma 2.2(b) (Lean PB/PBasisLiftUniqueness STATEMENT-ONLY) \\
-11.7(a) & \texttt{ChartCompletionIsRegular} (AMC/CompletionChartPropositions.lean l.43; AMC/ChartCompletionRegular.lean, AMC/CompletionPBasis.lean) & R* (completion-theory sublemmas SKIMMED: S); W $\subseteq$ S \\
-11.7(b) & \texttt{exists\_le\_isRegularLocalRing\_localization\_maximalIdeal\_iff} (PB/RegularLocalizationPSpan.lean) & R for regularity; last claim N (length argument; Lean via PB/RegularLocalFormCoefficients, SKIMMED) \\
-11.7(c) & \texttt{ExistsChartOfCompletionData} (AMC/CompletionChartPropositions.lean l.117; AMC/ChartOfCompletionData.lean, RegularParametersPBasis, PBasisCardinality, DeterminantUnitTimesMonomial, MonomialDenominator, FiniteSubalgebraPSpan, RegularChartInCompletion, UnitTimesMonomial); also \texttt{existsChartDenMonomialOfMultiplier\_\allowbreak of\_isCompleteValuation}, IntersectCompletion.lean (the second copy) & R* (hypotheses simplified) \\
-11.8 & \texttt{MonomialChartUniformizationDescendsOfThickGroundChange} (GC/NormalizedGroundChange.lean l.125); \texttt{comparisonOfApproxAndCompletion} (AMC/ApproximationCompletionComparison.lean, 446 l.) & R*. Changes: Step 0 transfer \texttt{ratRankEqAndResTrdeg} replaced by Step 4(d) (N); Step 4(b) (\texttt{prod\_div\_mem\_\allowbreak of\_multiplicativelyIndependentValues}, AMC/LaurentMonomialUnits, S) proved here (UFD argument, N) \\
+11.5(a) & \texttt{existsConductorPBasisLocalization} (PB/\allowbreak{}PBasis\allowbreak{}Conductor.lean); adjoined fractions \texttt{exists\_\allowbreak pMonomial\_conductor\_sup\_adjoin} & R for existence; printed proofs N \\
+11.5(F1) & \texttt{ringHomCloseOfCloseOnPBasis} (AMC/\allowbreak{}Adic\allowbreak{}Approximation.lean l.222--228) & R \\
+11.5(F2) & \texttt{ringHomEqOfValuationCloseConductor} (PB/\allowbreak{}PBasis\allowbreak{}Propositions.lean l.85; PB/\allowbreak{}Valuation\allowbreak{}Close\allowbreak{}Ring\allowbreak{}Hom.lean) & R \\
+11.5(F3) & \texttt{existsLiftModPowOfPIndepConductor} (PB/\allowbreak{}PBasis\allowbreak{}Propositions.lean l.75; PB/\allowbreak{}LiftModPow.lean, PB/\allowbreak{}Reduced\allowbreak{}Polynomial.lean) & R \\
+$\zeta$-adic series ring (text before 11.6) & \texttt{adicSeriesSet}, \texttt{adicSeriesSubring} (AMC/\allowbreak{}AdicSeries.lean) & R* (written as $\Sigma\zeta$\^{k} r\_\allowbreak{}k) \\
+11.6 & \texttt{ExistsAffineModelAdicApproximationWithUnitFactors} (AMC/\allowbreak{}Completion\allowbreak{}Chart\allowbreak{}Propositions.lean l.26); proof \texttt{adicApproxByCenterWithUnitFactors\_\allowbreak of\_existsApproxRingHomToSeries} with AMC/\allowbreak{}Approx\allowbreak{}Ring\allowbreak{}Hom\allowbreak{}To\allowbreak{}Series, Close\allowbreak{}Lift\allowbreak{}Of\allowbreak{}Ground\allowbreak{}Field, Approximate\allowbreak{}Ring\allowbreak{}Hom, Adic\allowbreak{}Approximation & R* (printed with weaker hypotheses and a stronger conclusion than the formal statement, proof complete as printed); stated without the unused thickness hypothesis; Cohen lifting via Lemma 2.2(b) (Lean PB/\allowbreak{}PBasis\allowbreak{}Lift\allowbreak{}Uniqueness STATEMENT-ONLY) \\
+11.7(a) & \texttt{ChartCompletionIsRegular} (AMC/\allowbreak{}Completion\allowbreak{}Chart\allowbreak{}Propositions.lean l.43; AMC/\allowbreak{}Chart\allowbreak{}Completion\allowbreak{}Regular.lean, AMC/\allowbreak{}Completion\allowbreak{}PBasis.lean) & R* (completion-theory sublemmas SKIMMED: S); W $\subseteq$ S \\
+11.7(b) & \texttt{exists\_le\_isRegularLocalRing\_localization\_maximalIdeal\_iff} (PB/\allowbreak{}Regular\allowbreak{}Localization\allowbreak{}PSpan.lean) & R for regularity; last claim N (length argument; Lean via PB/\allowbreak{}Regular\allowbreak{}Local\allowbreak{}Form\allowbreak{}Coefficients, SKIMMED) \\
+11.7(c) & \texttt{ExistsChartOfCompletionData} (AMC/\allowbreak{}Completion\allowbreak{}Chart\allowbreak{}Propositions.lean l.117; AMC/\allowbreak{}Chart\allowbreak{}Of\allowbreak{}Completion\allowbreak{}Data.lean, Regular\allowbreak{}Parameters\allowbreak{}PBasis, PBasis\allowbreak{}Cardinality, Determinant\allowbreak{}Unit\allowbreak{}Times\allowbreak{}Monomial, Monomial\allowbreak{}Denominator, Finite\allowbreak{}Subalgebra\allowbreak{}PSpan, Regular\allowbreak{}Chart\allowbreak{}In\allowbreak{}Completion, Unit\allowbreak{}Times\allowbreak{}Monomial); also \texttt{existsChartDenMonomialOfMultiplier\_\allowbreak of\_isCompleteValuation}, Intersect\allowbreak{}Completion.lean (the second copy) & R* (hypotheses simplified) \\
+11.8 & \texttt{MonomialChartUniformizationDescendsOfThickGroundChange} (GC/\allowbreak{}Normalized\allowbreak{}Ground\allowbreak{}Change.lean l.125); \texttt{comparisonOfApproxAndCompletion} (AMC/\allowbreak{}Approximation\allowbreak{}Completion\allowbreak{}Comparison.lean, 446 l.) & R*. Changes: Step 0 transfer \texttt{ratRankEqAndResTrdeg} replaced by Step 4(d) (N); Step 4(b) (\texttt{prod\_div\_mem\_\allowbreak of\_multiplicativelyIndependentValues}, AMC/\allowbreak{}Laurent\allowbreak{}Monomial\allowbreak{}Units, S) proved here (UFD argument, N) \\
 \bottomrule
-\end{tabular}
+\end{longtable}
 \end{center}
 %OPEN:
 
@@ -3221,25 +3232,25 @@ $\zeta$-adic series ring (text before 11.6) & \texttt{adicSeriesSet}, \texttt{ad
 \SourcePage{111}
 \begin{center}
 \footnotesize
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.08\linewidth}>{\raggedright\arraybackslash}p{0.5\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}}
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.999\dimexpr 0.08\linewidth\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{0.999\dimexpr 0.5\linewidth\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{0.999\dimexpr 0.34\linewidth\relax}}
 \toprule
 Statement & Declarations and files & Relation of the printed proof to the formalization \\
-\midrule
+\midrule\endfirsthead
 11.9 & none & N \\
 13.1(a) & \texttt{isPIndependent\_sum\_elim\_of\_residue\_of\_value} (RPB) & R \\
-13.1(b) & \texttt{thick\_of\_corankZero}, \texttt{valueGroup\_free\_of\_ratRank}, \texttt{exists\_pow\_isMonomialValue} (PSC/ResidueSubfieldOfValuation.lean l.404--580, 959), \texttt{isThick\_of\_isPBasis\_append}, \texttt{isThick\_of\_components} & R* (READ top; minimal-polynomial sublemmas SKIMMED; the printed proof uses the fundamental inequality, N for that step) \\
-13.2(a) & \texttt{ExistsTrivialSubfieldLiftOfCenterResidue} (RPB/GroundFieldChangePropositions.lean l.58; RPB/TrivialSubfieldLift.lean); direction \texttt{CoefficientFieldExchange} (l.104) & R* (filtered Cohen lifting STATEMENT-ONLY); printed proof via the $\pi$-adic unit ball (as the corank-zero Lean) \\
-13.2(b) & \texttt{ExistsCoefficientFieldOfCorankZero} (PSC/ThickGroundChange.lean l.26), \texttt{existsResidueFieldLiftWithPBasis\_of\_existsLiftedResiduePBasis} (PSC/ClosureUnitBall.lean l.560--684), \texttt{exists\_triviallyValued\_subfield\_lift\_of\_isAdicComplete} (l.289), \texttt{groundChangeDirection\_of\_generators} (PSC/ResidueFieldLift.lean l.118--203) & R; IsThick hypothesis dropped \\
-13.3 & \texttt{ExistsSeparableDenseGenerator} (PB/GroundFieldChangeReductions.lean l.20); \texttt{existsSeparableDenseGenerator} (NNM/SeparableDenseGenerator.lean), NNM/TruncatedExpansion, ExpandedSystem, SeparableApproximationOfClosure & R (Frobenius presentation, fixed point, Jacobian criterion STATEMENT-ONLY $=$ standard, printed here); error bound $\rho$\textasciicircum\{p\textasciicircum n\} (note: $\rho$\textasciicircum\{n+1\}) \\
-13.4(a) & \texttt{abhyankarExtensionLocalUniformization} (PSC/LaurentMonomials.lean l.620) & N (toric proof; Lean SKIMMED) \\
-13.4(b) & \texttt{ImmediateSeparableSubsetClosure} (PSC/ThickGroundChange.lean l.40; PSC/LeadingMonomials.lean l.315), \texttt{MonomialHenselizationNoImmediateSeparable} (AbhyankarInequality/LocalMonomializationReductions.lean l.64; proof MonomialNoImmediateSeparable.lean, top READ) & C (Kuhlmann [Kuh10]); the formalization states the case of separable E and arbitrary trivially valued $\kappa_0$ (\texttt{ImmediateSeparableSubsetClosure}, PSC/ThickGroundChange.lean l.40--47); it proves $\kappa_0$ algebraically closed by an elementary route (\texttt{MonomialHenselizationNoImmediateSeparable}) and reduces the general case to it by linear algebra (read) \\
-13.5 & \texttt{LocalUniformizationOfCorankZero} (TLU l.56; CF/SliceTheorem.lean l.79), \texttt{localUniformizationOfCorankZero\_of\_thickGroundChange} (CF/CorankZeroUniformization.lean), \texttt{existsThickGroundChangeSetting\_of\_separableDenseGenerator} (PSC/SeparableDenseGenerator.lean), \texttt{exists\_adjoin\_sub\_lt\_of\_generates\_values\_residues} & R* (assembly read) \\
-13.6 & \texttt{ExistsNormalizedGroundChangeThick} (GC l.117); \texttt{changeOfGroundFieldOfPBasisLemmas\_of\_conjuncts} (RPB/GroundFieldChangeAssembly.lean); (h1)--(h7) RPB/GroundFieldChangePropositions.lean; perturbation \texttt{exists\_val\_sub\_lt\_one\_isPIndependent\_sumElim} (RPB/PBasisPerturbation.lean) & R (assembly RPB/GroundFieldChangeAssembly, (h1) CenterSubalgebraAdaptedPBasis, perturbation lemma exists\_val\_sub\_lt\_one\_isPIndependent\_sumElim (not vacuous), (h7) CoefficientFieldExchange read in full; (h2)-(h6) read); perturbation paragraph N (different argument). s' is needed in general \\
+13.1(b) & \texttt{thick\_of\_corankZero}, \texttt{valueGroup\_free\_of\_ratRank}, \texttt{exists\_pow\_isMonomialValue} (PSC/\allowbreak{}Residue\allowbreak{}Subfield\allowbreak{}Of\allowbreak{}Valuation.lean l.404--580, 959), \texttt{isThick\_of\_isPBasis\_append}, \texttt{isThick\_of\_components} & R* (READ top; minimal-polynomial sublemmas SKIMMED; the printed proof uses the fundamental inequality, N for that step) \\
+13.2(a) & \texttt{ExistsTrivialSubfieldLiftOfCenterResidue} (RPB/\allowbreak{}Ground\allowbreak{}Field\allowbreak{}Change\allowbreak{}Propositions.lean l.58; RPB/\allowbreak{}Trivial\allowbreak{}Subfield\allowbreak{}Lift.lean); direction \texttt{CoefficientFieldExchange} (l.104) & R* (filtered Cohen lifting STATEMENT-ONLY); printed proof via the $\pi$-adic unit ball (as the corank-zero Lean) \\
+13.2(b) & \texttt{ExistsCoefficientFieldOfCorankZero} (PSC/\allowbreak{}Thick\allowbreak{}Ground\allowbreak{}Change.lean l.26), \texttt{existsResidueFieldLiftWithPBasis\_of\_existsLiftedResiduePBasis} (PSC/\allowbreak{}Closure\allowbreak{}Unit\allowbreak{}Ball.lean l.560--684), \texttt{exists\_triviallyValued\_subfield\_lift\_of\_isAdicComplete} (l.289), \texttt{groundChangeDirection\_of\_generators} (PSC/\allowbreak{}Residue\allowbreak{}Field\allowbreak{}Lift.lean l.118--203) & R; IsThick hypothesis dropped \\
+13.3 & \texttt{ExistsSeparableDenseGenerator} (PB/\allowbreak{}Ground\allowbreak{}Field\allowbreak{}Change\allowbreak{}Reductions.lean l.20); \texttt{existsSeparableDenseGenerator} (NNM/\allowbreak{}Separable\allowbreak{}Dense\allowbreak{}Generator.lean), NNM/\allowbreak{}Truncated\allowbreak{}Expansion, Expanded\allowbreak{}System, Separable\allowbreak{}Approximation\allowbreak{}Of\allowbreak{}Closure & R (Frobenius presentation, fixed point, Jacobian criterion STATEMENT-ONLY $=$ standard, printed here); error bound $\rho$\textasciicircum\{p\textasciicircum n\} (note: $\rho$\textasciicircum\{n+1\}) \\
+13.4(a) & \texttt{abhyankarExtensionLocalUniformization} (PSC/\allowbreak{}Laurent\allowbreak{}Monomials.lean l.620) & N (toric proof; Lean SKIMMED) \\
+13.4(b) & \texttt{ImmediateSeparableSubsetClosure} (PSC/\allowbreak{}Thick\allowbreak{}Ground\allowbreak{}Change.lean l.40; PSC/\allowbreak{}Leading\allowbreak{}Monomials.lean l.315), \texttt{MonomialHenselizationNoImmediateSeparable} (Abhyankar\allowbreak{}Inequality/\allowbreak{}Local\allowbreak{}Monomialization\allowbreak{}Reductions.lean l.64; proof Monomial\allowbreak{}No\allowbreak{}Immediate\allowbreak{}Separable.lean, top READ) & C (Kuhlmann [Kuh10]); the formalization states the case of separable E and arbitrary trivially valued $\kappa_0$ (\texttt{ImmediateSeparableSubsetClosure}, PSC/\allowbreak{}Thick\allowbreak{}Ground\allowbreak{}Change.lean l.40--47); it proves $\kappa_0$ algebraically closed by an elementary route (\texttt{MonomialHenselizationNoImmediateSeparable}) and reduces the general case to it by linear algebra (read) \\
+13.5 & \texttt{LocalUniformizationOfCorankZero} (TLU l.56; CF/\allowbreak{}Slice\allowbreak{}Theorem.lean l.79), \texttt{localUniformizationOfCorankZero\_of\_thickGroundChange} (CF/\allowbreak{}Corank\allowbreak{}Zero\allowbreak{}Uniformization.lean), \texttt{existsThickGroundChangeSetting\_of\_separableDenseGenerator} (PSC/\allowbreak{}Separable\allowbreak{}Dense\allowbreak{}Generator.lean), \texttt{exists\_adjoin\_sub\_lt\_of\_generates\_values\_residues} & R* (assembly read) \\
+13.6 & \texttt{ExistsNormalizedGroundChangeThick} (GC l.117); \texttt{changeOfGroundFieldOfPBasisLemmas\_of\_conjuncts} (RPB/\allowbreak{}Ground\allowbreak{}Field\allowbreak{}Change\allowbreak{}Assembly.lean); (h1)--(h7) RPB/\allowbreak{}Ground\allowbreak{}Field\allowbreak{}Change\allowbreak{}Propositions.lean; perturbation \texttt{exists\_val\_sub\_lt\_one\_isPIndependent\_sumElim} (RPB/\allowbreak{}PBasis\allowbreak{}Perturbation.lean) & R (assembly RPB/\allowbreak{}Ground\allowbreak{}Field\allowbreak{}Change\allowbreak{}Assembly, (h1) Center\allowbreak{}Subalgebra\allowbreak{}Adapted\allowbreak{}PBasis, perturbation lemma exists\_\allowbreak{}val\_\allowbreak{}sub\_\allowbreak{}lt\_\allowbreak{}one\_\allowbreak{}is\allowbreak{}PIndependent\_\allowbreak{}sumElim (not vacuous), (h7) Coefficient\allowbreak{}Field\allowbreak{}Exchange read in full; (h2)-(h6) read); perturbation paragraph N (different argument). s' is needed in general \\
 13.7 & none & N \\
-13.8 & \texttt{TerminalDatumYieldsRefinedSetting} (GC l.130); \texttt{terminalDatumYieldsRefinedSetting\_of\_pDegree} (GC/PBasisMonomial.lean l.794--907); \texttt{finiteSpanNormEquivClosed} STATEMENT-ONLY (cited BGR84) & R (stronger form $=$ the proof's) \\
-13.9 & \texttt{ReduceTrdegOfPosCorank} (TLU l.42); \texttt{reduceTrdegOfPosCorank\_of\_groundChangeThick} (GC l.137--147); \texttt{reduceTrdegOfPosCorank\_of\_polynomialFamilyExists} (GC/TerminalDatumRefinement.lean l.15); \texttt{terminalDatumExists\_of\_sliceTheorem} (GC l.105) & R \\
+13.8 & \texttt{TerminalDatumYieldsRefinedSetting} (GC l.130); \texttt{terminalDatumYieldsRefinedSetting\_of\_pDegree} (GC/\allowbreak{}PBasis\allowbreak{}Monomial.lean l.794--907); \texttt{finiteSpanNormEquivClosed} STATEMENT-ONLY (cited BGR84) & R (stronger form $=$ the proof's) \\
+13.9 & \texttt{ReduceTrdegOfPosCorank} (TLU l.42); \texttt{reduceTrdegOfPosCorank\_of\_groundChangeThick} (GC l.137--147); \texttt{reduceTrdegOfPosCorank\_of\_polynomialFamilyExists} (GC/\allowbreak{}Terminal\allowbreak{}Datum\allowbreak{}Refinement.lean l.15); \texttt{terminalDatumExists\_of\_sliceTheorem} (GC l.105) & R \\
 \bottomrule
-\end{tabular}
+\end{longtable}
 \end{center}
 %OPEN:
 
@@ -3248,28 +3259,27 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 \SourcePage{112}
 \begingroup
 \footnotesize
-\noindent
-\begin{tabular}{@{}p{0.09\linewidth}p{0.55\linewidth}p{0.3\linewidth}@{}}
+\begin{longtable}{@{}>{\hspace{0pt}}p{0.09\linewidth}>{\hspace{0pt}}p{0.55\linewidth}>{\hspace{0pt}}p{0.3\linewidth}@{}}
 \toprule
 Statement & Declarations and files & Relation of the printed proof to the formalization \\
-\midrule
+\midrule\endfirsthead
 \multicolumn{3}{@{}l}{\textbf{Sections 12, 14, 15}} \\
-12.1 & \texttt{IsTerminalDatum} (GC/NormalizedGroundChange.lean l.76) & D \\
-12.2 & \texttt{IsConvergentFamily}, \texttt{HasPolynomialFamily} (CF/ValuedFieldDefs.lean); \texttt{IsAlmostIterativeAtRadius}, \texttt{HasBoundedDualDerivations}, \texttt{IsStableConvergentModel} (CF/StableConvergentModels.lean l.11--28) & D \\
-12.3 & \texttt{SliceTheorem} (GC l.99); \texttt{sliceTheorem} (CF/SliceTheorem.lean l.63); \texttt{sliceTheorem\_of\_\allowbreak existsAlmostIterativeModelWithGroundMargin} (CF/StableConvergentModels.lean l.88--127) & R \\
-12.4 & \texttt{twistedDerivation\_eq\_zero\_of\_pBasis} (PSC/TwistedDerivations.lean l.84--125) & R \\
-12.5(a) & \texttt{ExistsOrthogonalPBasis} (CF/FrobeniusApproximation.lean l.110); \texttt{existsOrthogonalPBasis\_\allowbreak of\_polyTermBoundByInfDist} (PSC/OrthogonalPBasis.lean); \texttt{inseparableRootFreeAndDerivBound} (PSC/DerivationBounds.lean) & REF 1b 6.9 with 2 changes --- R \\
+12.1 & \texttt{IsTerminalDatum} (GC/\allowbreak{}Normalized\allowbreak{}Ground\allowbreak{}Change.lean l.76) & D \\
+12.2 & \texttt{IsConvergentFamily}, \texttt{HasPolynomialFamily} (CF/\allowbreak{}Valued\allowbreak{}Field\allowbreak{}Defs.lean); \texttt{IsAlmostIterativeAtRadius}, \texttt{HasBoundedDualDerivations}, \texttt{IsStableConvergentModel} (CF/\allowbreak{}Stable\allowbreak{}Convergent\allowbreak{}Models.lean l.11--28) & D \\
+12.3 & \texttt{SliceTheorem} (GC l.99); \texttt{sliceTheorem} (CF/\allowbreak{}Slice\allowbreak{}Theorem.lean l.63); \texttt{sliceTheorem\_of\_\allowbreak existsAlmostIterativeModelWithGroundMargin} (CF/\allowbreak{}Stable\allowbreak{}Convergent\allowbreak{}Models.lean l.88--127) & R \\
+12.4 & \texttt{twistedDerivation\_eq\_zero\_of\_pBasis} (PSC/\allowbreak{}Twisted\allowbreak{}Derivations.lean l.84--125) & R \\
+12.5(a) & \texttt{ExistsOrthogonalPBasis} (CF/\allowbreak{}Frobenius\allowbreak{}Approximation.lean l.110); \texttt{existsOrthogonalPBasis\_\allowbreak of\_polyTermBoundByInfDist} (PSC/\allowbreak{}Orthogonal\allowbreak{}PBasis.lean); \texttt{inseparableRootFreeAndDerivBound} (PSC/\allowbreak{}Derivation\allowbreak{}Bounds.lean) & REF 1b 6.9 with 2 changes --- R \\
 12.5(b) & \texttt{existsTaylorMapOfOrthoPBasis} & REF 1b 6.10 verbatim; Lean S \\
-12.6 & \texttt{existsStableConvergentModel\_of\_iteratedTaylorSeriesBounded} (PSC/IteratedTaylorSeriesBounds.lean l.386--449; model l.286--367, recursion l.32--73, margin l.143, 236); \texttt{iteratedTaylorSeriesBoundedAtLargerRadius}, \texttt{ringHomDoubleSeriesBoundedAtLargerRadius}, \texttt{exists\_isOneBoundedWithTailUpTo\_of\_pBasis\_\allowbreak span} (PSC/TotalDegreeCoeffBound.lean l.311--918) & R* (new proof, not 1b 7.3's) \\
-12.7(a) & \texttt{ExistsAlmostIterativeModelWithGroundMargin} (CF/StableConvergentModels l.61); \texttt{exists\_\allowbreak hasBoundedDualDerivations\_of\_isStableConvergentModel} (PSC/TwistedDerivations.lean l.700--864), \texttt{hasBoundedDualDerivations\_strictDenominatorLocalizationOver} (l.573--662) & REF 1b 7.4 with changes (1)--(4): F-finite changes R; 1b's analytic steps (US/*, generic copy) S; change (1) also repairs an inherited slip of 1b 7.4 Step 1 (the $J_{ij}$ need not be polynomials) \\
-12.7(b) & \texttt{existsIndexDivisorCharP} (PSC/IndexDivisorCharP.lean); \texttt{existsDivisionData} (US/DivisionData.lean) & REF 1b 7.5--7.8 verbatim; Lean S \\
-12.7(c) & \texttt{hasPDegree\_fieldQuotient}, \texttt{isThick\_residueValuation} (PSC/CoefficientFieldGroundMargin.lean l.26--48), \texttt{derivation\_bounded\_residueValuation} (CFC/ThickOfBoundedDerivation.lean l.41--80) & REF 1b 7.9--7.11 with change (5): R; residue seminorm S \\
-12.7(d) & \texttt{exists\_isResidueLift} (CFC/ResidueLift.lean); US/TeichmullerApproximation, TeichmullerLift, TeichmullerLiftAdditive, TeichmullerRingHom; \texttt{exists\_ringHom\_factor\_\allowbreak toCompletion} (CFC/CompletionFactorization.lean) & REF 1b 7.12 with change (6): R; two radii S \\
-12.7(e) & \texttt{existsCoefficientFieldOfGroundMargin\_of\_existsOrthogonalPBasis} (PSC/CoefficientFieldGroundMargin.lean l.62--73), \texttt{exists\_coefficientField\_trdeg\_lt\_of\_\allowbreak isFFinite}, \texttt{exists\_coefficientField\_approx\_of\_essFiniteType}, \texttt{trdeg\_lt\_of\_\allowbreak algebraicIndependent\_lift}, \texttt{exists\_isPBasis\_sup\_adjoin\_of\_isPBasis} (CFC/*) & REF 1b 7.14 weakened, change (7): R; density lemma S (=1b) \\
-12.7(f) & \texttt{rankResidueTrdegOfApproximation}, \texttt{algebraicIndependentResidues\_of\_ringEquiv} (PSC/ResidueTranscendenceDegree.lean) & R*; printed proof short \\
+12.6 & \texttt{existsStableConvergentModel\_of\_iteratedTaylorSeriesBounded} (PSC/\allowbreak{}Iterated\allowbreak{}Taylor\allowbreak{}Series\allowbreak{}Bounds.lean l.386--449; model l.286--367, recursion l.32--73, margin l.143, 236); \texttt{iteratedTaylorSeriesBoundedAtLargerRadius}, \texttt{ringHomDoubleSeriesBoundedAtLargerRadius}, \texttt{exists\_isOneBoundedWithTailUpTo\_of\_pBasis\_\allowbreak span} (PSC/\allowbreak{}Total\allowbreak{}Degree\allowbreak{}Coeff\allowbreak{}Bound.lean l.311--918) & R* (new proof, not 1b 7.3's) \\
+12.7(a) & \texttt{ExistsAlmostIterativeModelWithGroundMargin} (CF/\allowbreak{}Stable\allowbreak{}Convergent\allowbreak{}Models l.61); \texttt{exists\_\allowbreak hasBoundedDualDerivations\_of\_isStableConvergentModel} (PSC/\allowbreak{}Twisted\allowbreak{}Derivations.lean l.700--864), \texttt{hasBoundedDualDerivations\_strictDenominatorLocalizationOver} (l.573--662) & REF 1b 7.4 with changes (1)--(4): F-finite changes R; 1b's analytic steps (US/*, generic copy) S; change (1) also repairs an inherited slip of 1b 7.4 Step 1 (the $J_{ij}$ need not be polynomials) \\
+12.7(b) & \texttt{existsIndexDivisorCharP} (PSC/\allowbreak{}Index\allowbreak{}Divisor\allowbreak{}Char\allowbreak{}P.lean); \texttt{existsDivisionData} (US/\allowbreak{}Division\allowbreak{}Data.lean) & REF 1b 7.5--7.8 verbatim; Lean S \\
+12.7(c) & \texttt{hasPDegree\_fieldQuotient}, \texttt{isThick\_residueValuation} (PSC/\allowbreak{}Coefficient\allowbreak{}Field\allowbreak{}Ground\allowbreak{}Margin.lean l.26--48), \texttt{derivation\_bounded\_residueValuation} (CFC/\allowbreak{}Thick\allowbreak{}Of\allowbreak{}Bounded\allowbreak{}Derivation.lean l.41--80) & REF 1b 7.9--7.11 with change (5): R; residue seminorm S \\
+12.7(d) & \texttt{exists\_isResidueLift} (CFC/\allowbreak{}ResidueLift.lean); US/\allowbreak{}Teichmuller\allowbreak{}Approximation, Teichmuller\allowbreak{}Lift, Teichmuller\allowbreak{}Lift\allowbreak{}Additive, Teichmuller\allowbreak{}Ring\allowbreak{}Hom; \texttt{exists\_ringHom\_factor\_\allowbreak toCompletion} (CFC/\allowbreak{}Completion\allowbreak{}Factorization.lean) & REF 1b 7.12 with change (6): R; two radii S \\
+12.7(e) & \texttt{existsCoefficientFieldOfGroundMargin\_of\_existsOrthogonalPBasis} (PSC/\allowbreak{}Coefficient\allowbreak{}Field\allowbreak{}Ground\allowbreak{}Margin.lean l.62--73), \texttt{exists\_coefficientField\_trdeg\_lt\_of\_\allowbreak isFFinite}, \texttt{exists\_coefficientField\_approx\_of\_essFiniteType}, \texttt{trdeg\_lt\_of\_\allowbreak algebraicIndependent\_lift}, \texttt{exists\_isPBasis\_sup\_adjoin\_of\_isPBasis} (CFC/*) & REF 1b 7.14 weakened, change (7): R; density lemma S (=1b) \\
+12.7(f) & \texttt{rankResidueTrdegOfApproximation}, \texttt{algebraicIndependentResidues\_of\_ringEquiv} (PSC/\allowbreak{}Residue\allowbreak{}Transcendence\allowbreak{}Degree.lean) & R*; printed proof short \\
 12.8 & --- & N \\
-14.1 & \texttt{IsAdjoinModel}, \texttt{IsPSpanningMultiplier}, \texttt{adicCompletion}, \texttt{IsMonomialInCompletion}, \texttt{monomialFractionClosure}, \texttt{RegularLocalChartData} (CF/RegularLocalCharts.lean) & D ((b) is the conductor of \S11; (c) with a/m $\in$ R; (d) ``chart data for $\kappa$'' WITHOUT the $p$-spanning clause (field \texttt{inv}) of \texttt{RegularLocalChartData}, whose uniform form is the last assertion of 14.2(a)) \\
-\end{tabular}
+14.1 & \texttt{IsAdjoinModel}, \texttt{IsPSpanningMultiplier}, \texttt{adicCompletion}, \texttt{IsMonomialInCompletion}, \texttt{monomialFractionClosure}, \texttt{RegularLocalChartData} (CF/\allowbreak{}Regular\allowbreak{}Local\allowbreak{}Charts.lean) & D ((b) is the conductor of \S11; (c) with a/\allowbreak{}m $\in$ R; (d) ``chart data for $\kappa$'' WITHOUT the $p$-spanning clause (field \texttt{inv}) of \texttt{RegularLocalChartData}, whose uniform form is the last assertion of 14.2(a)) \\
+\end{longtable}
 \endgroup
 %OPEN:
 
@@ -3278,20 +3288,20 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 \SourcePage{113}
 \begin{center}
 \footnotesize
-\begin{tabular}{@{}p{1.3cm}p{7.2cm}p{5.6cm}@{}}
+\begin{longtable}{@{}>{\hspace{0pt}}p{1.3cm}>{\hspace{0pt}}p{7.2cm}>{\hspace{0pt}}p{5.6cm}@{}}
 \toprule
 Statement & Declarations and files & Relation of the printed proof to the formalization \\
-\midrule
-14.2(a) & \texttt{ExistsRegularChartInClosureWithMultiplier} (CF/RegularLocalCharts.lean l.128); \texttt{existsRegularChartInClosureWithMultiplier} (PSC/RegularChartInClosure.lean l.494, wrappers l.442--497) & (a) R (assembly), with inputs 14.8(i),(ii) (formal S, printed REF 1b), 14.13 (R*) and statements (A), (B) of 14.14 (S); ''b\_0 monomial'': N/R (choice b\_0 in A\_l, Lean ExistsPBasisAndDenominatorElement, InitialState.lean read); ''kappa'' F-finite'' from the proof; new last assertion ((x\_1$\cdots$x\_r)\textasciicircum\{pK\} $\widehat{R} \subseteq \widehat{R}^{p}[\tau]$) N by Lemma 14.15; (b) R* (one line N) \\
-14.2(b) & \texttt{localUniformizationAdjoinTranscendental\_of\_chartWithMultiplier} (l.155); \texttt{localUniformizationOfMonomialCharts}, \texttt{monomialChartUniformization\_of\_exists\_chart} (PSC/MonomialChartUniformization.lean l.227--398); \texttt{adjoinModelFiniteIntegral} (PSC/AdjoinModel.lean) & R* (one line N) \\
-14.3 & \texttt{thickOfThickAdjoinTranscendental} (PSC/InitialChart.lean l.291) & R for l(T); separable case N \\
-14.4 & \texttt{UniformizationState}, \texttt{ThickUniformizationState}, \texttt{potential}, \texttt{zeroDegreeSum}, \texttt{InPotentialRegion} (CF/ChainToZeroPotential.lean l.14--27, 65, 282) & D \\
+\midrule\endfirsthead
+14.2(a) & \texttt{ExistsRegularChartInClosureWithMultiplier} (CF/\allowbreak{}Regular\allowbreak{}Local\allowbreak{}Charts.lean l.128); \texttt{existsRegularChartInClosureWithMultiplier} (PSC/\allowbreak{}Regular\allowbreak{}Chart\allowbreak{}In\allowbreak{}Closure.lean l.494, wrappers l.442--497) & (a) R (assembly), with inputs 14.8(i),(ii) (formal S, printed REF 1b), 14.13 (R*) and statements (A), (B) of 14.14 (S); ''b\_\allowbreak{}0 monomial'': N/\allowbreak{}R (choice b\_\allowbreak{}0 in A\_\allowbreak{}l, Lean Exists\allowbreak{}PBasis\allowbreak{}And\allowbreak{}Denominator\allowbreak{}Element, Initial\allowbreak{}State.lean read); ''kappa'' F-finite'' from the proof; new last assertion ((x\_\allowbreak{}1$\cdots$x\_\allowbreak{}r)\textasciicircum\{pK\} $\widehat{R} \subseteq \widehat{R}^{p}[\tau]$) N by Lemma 14.15; (b) R* (one line N) \\
+14.2(b) & \texttt{localUniformizationAdjoinTranscendental\_of\_chartWithMultiplier} (l.155); \texttt{localUniformizationOfMonomialCharts}, \texttt{monomialChartUniformization\_of\_exists\_chart} (PSC/\allowbreak{}Monomial\allowbreak{}Chart\allowbreak{}Uniformization.lean l.227--398); \texttt{adjoinModelFiniteIntegral} (PSC/\allowbreak{}AdjoinModel.lean) & R* (one line N) \\
+14.3 & \texttt{thickOfThickAdjoinTranscendental} (PSC/\allowbreak{}Initial\allowbreak{}Chart.lean l.291) & R for l(T); separable case N \\
+14.4 & \texttt{UniformizationState}, \texttt{ThickUniformizationState}, \texttt{potential}, \texttt{zeroDegreeSum}, \texttt{InPotentialRegion} (CF/\allowbreak{}Chain\allowbreak{}To\allowbreak{}Zero\allowbreak{}Potential.lean l.14--27, 65, 282) & D \\
 14.5 & \texttt{IsPrepared}, \texttt{StableDiscsNear} (l.110--118), \texttt{IsRecentreStepFull}, \texttt{IsAdjoinRootStep}, \texttt{IsRamifiedStepFull}, \texttt{IsExchangeStepFull}, \texttt{IsHasseDerivationAlong} (l.298--420), \texttt{StepRecord} (33 fields) & D (bookkeeping clauses summarized; ''prepared'' = minimal power approximation WITHOUT the stability clause of \texttt{IsPrepared}, not used by the printed proofs; (4) states D\textasciicircum\{(i)\}($\widehat{S}'$) $\subseteq \widehat{S}'$ and D\textasciicircum\{(i)\}w = 0 for i $\geq$ 2, both in \texttt{IsHasseDerivationAlong}) \\
-14.6 & \texttt{ExistsDerivationBoundOfDistToPthPowers} (PSC/DerivationBounds.lean l.292), \texttt{DistToPthPowersLeSupDerivation} (CF/FrobeniusApproximation.lean l.51) & R for the statement and for (b) from (a) (distToPthPowersLeSupDerivation\_of\_existsDerivationBound read); proof of (a) N (1b 5.2 with absolute derivations) \\
-14.7 & \texttt{pDegree\_eq\_and\_transcendental\_of\_dense}, \texttt{thick\_of\_dense\_adjoin} (PSC/ValuationClosure.lean l.813--914) & R; transcendence step printed differently (N); remark after it (rank invariants of every new field) N \\
-Table 1 & 12 applications (InitialChart 805, KrasnerApproximationOfUnstableDiscs 77, ClosestCenterWeierstrassFactorization 332, ToricCase 533, DominantMonomialTaylorExpansion 165, TwistedCaseDominantCoefficient 148, RecenteringStepConstruction 106, AdjoinRootFieldInvariants 194, FoldCaseOfZetaExpansion 92, FoldedNextChart 454/574, ExchangeNextChart 406) & R \\
+14.6 & \texttt{ExistsDerivationBoundOfDistToPthPowers} (PSC/\allowbreak{}Derivation\allowbreak{}Bounds.lean l.292), \texttt{DistToPthPowersLeSupDerivation} (CF/\allowbreak{}Frobenius\allowbreak{}Approximation.lean l.51) & R for the statement and for (b) from (a) (dist\allowbreak{}To\allowbreak{}Pth\allowbreak{}Powers\allowbreak{}Le\allowbreak{}Sup\allowbreak{}Derivation\_\allowbreak{}of\_\allowbreak{}exists\allowbreak{}Derivation\allowbreak{}Bound read); proof of (a) N (1b 5.2 with absolute derivations) \\
+14.7 & \texttt{pDegree\_eq\_and\_transcendental\_of\_dense}, \texttt{thick\_of\_dense\_adjoin} (PSC/\allowbreak{}Valuation\allowbreak{}Closure.lean l.813--914) & R; transcendence step printed differently (N); remark after it (rank invariants of every new field) N \\
+Table 1 & 12 applications (Initial\allowbreak{}Chart 805, Krasner\allowbreak{}Approximation\allowbreak{}Of\allowbreak{}Unstable\allowbreak{}Discs 77, Closest\allowbreak{}Center\allowbreak{}Weierstrass\allowbreak{}Factorization 332, ToricCase 533, Dominant\allowbreak{}Monomial\allowbreak{}Taylor\allowbreak{}Expansion 165, Twisted\allowbreak{}Case\allowbreak{}Dominant\allowbreak{}Coefficient 148, Recentering\allowbreak{}Step\allowbreak{}Construction 106, Adjoin\allowbreak{}Root\allowbreak{}Field\allowbreak{}Invariants 194, Fold\allowbreak{}Case\allowbreak{}Of\allowbreak{}Zeta\allowbreak{}Expansion 92, Folded\allowbreak{}Next\allowbreak{}Chart 454/574, Exchange\allowbreak{}Next\allowbreak{}Chart 406) & R \\
 \bottomrule
-\end{tabular}
+\end{longtable}
 \end{center}
 %OPEN:
 
@@ -3300,23 +3310,23 @@ Table 1 & 12 applications (InitialChart 805, KrasnerApproximationOfUnstableDiscs
 \SourcePage{114}
 \begin{center}
 \small
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.08\linewidth}>{\raggedright\arraybackslash}p{0.48\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}}
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.999\dimexpr 0.08\linewidth\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{0.999\dimexpr 0.48\linewidth\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{0.999\dimexpr 0.36\linewidth\relax}}
 \toprule
 Statement & Declarations and files & Relation of the printed proof to the formalization \\
-\midrule
-14.8 & termination \texttt{admissibleChainToZeroPotential\_of\_steps} (PSC/ThickUniformizationChain.lean l.114): R. (i) \texttt{existsRecentreOrAdjoinStepFullOverField}, Krasner files: S $\to$ REF 1b 4.5, 4.7--4.9. (ii) \texttt{existsPrepared\_of\_discsStable} (HassePartialSums l.427--470) R, \texttt{existsFrobeniusApproxOfStableDisc} S. (iii) \texttt{reexpansionPotentialMulLe\_of\_rootCountLePotential} (LinkedStepRecords l.89), \texttt{ReductionOrderRootCountBound} R (read in full); \texttt{NonarchimedeanRouche} S (printed argument: N); fold \texttt{FoldReexpansionIndex} (core unread) S $\to$ REF 1b 5.7(2)+5.21. (iv) \texttt{ReexpansionPotentialMulPowLe} (ExchangeFieldConditions l.990), \texttt{DominantIndexMulLeRootCount}, \texttt{ReexpansionIndexEqDominantIndex} S $\to$ REF 1b 5.12, 5.15, 5.16, 5.21. (v) \texttt{potentialAndDegree\_finite}, \texttt{WeierstrassPreparationDivision} S (cited)
-& termination R, rewritten with the dichotomy ``prepared pair or not'' (N); (i) printed hypothesis ``no pair prepared'' (formal: discs not stable), formal (i) S, printed proof REF 1b 2.1, 4.5, 4.8, 4.9 over cl $l_\sigma$ (N), preparedness at $\sigma'$ proved there; (ii) formal: preparation R, Frobenius approximation S; printed REF 1b 4.5 over cl $l_\sigma$ (N), not needed for termination; (iii) R (unfolded and folded counts read: FoldReexpansionIndex, exists\_reexpansion\_isStrassmannIndex; two inputs statement-only), printed proof REF 1b 5.7(2), 5.16, 5.21; (iv) R (DominantIndexMulLeRootCount, ReexpansionIndexEqDominantIndex read; ExistsTaylorMapOnCompletion, ExistsUnitFactorSeries, noRootInOpenDiscOfMinimalFrobenius statement-only), printed proof REF 1b 5.12, 5.15, 5.16, 5.21 with substitutions, 1b 5.12(4) used through 1b 4.7(i) over the henselian $\mathrm{E} = \operatorname{cl} l_\sigma$ instead of the formal stability clause (N; the clause is redundant downstream), log-dual vs dual derivations in the exchange count; Rouche N; (v) S/cited \\
-14.9 & \texttt{exists\_refinement\_monomial\_completion} (PSC/ClosedBallIdeal.lean l.243), \texttt{existsRefiningChartMonomial}
+\midrule\endfirsthead
+14.8 & termination \texttt{admissibleChainToZeroPotential\_of\_steps} (PSC/\allowbreak{}Thick\allowbreak{}Uniformization\allowbreak{}Chain.lean l.114): R. (i) \texttt{existsRecentreOrAdjoinStepFullOverField}, Krasner files: S $\to$ REF 1b 4.5, 4.7--4.9. (ii) \texttt{existsPrepared\_of\_discsStable} (Hasse\allowbreak{}Partial\allowbreak{}Sums l.427--470) R, \texttt{existsFrobeniusApproxOfStableDisc} S. (iii) \texttt{reexpansionPotentialMulLe\_of\_rootCountLePotential} (Linked\allowbreak{}Step\allowbreak{}Records l.89), \texttt{ReductionOrderRootCountBound} R (read in full); \texttt{NonarchimedeanRouche} S (printed argument: N); fold \texttt{FoldReexpansionIndex} (core unread) S $\to$ REF 1b 5.7(2)+5.21. (iv) \texttt{ReexpansionPotentialMulPowLe} (Exchange\allowbreak{}Field\allowbreak{}Conditions l.990), \texttt{DominantIndexMulLeRootCount}, \texttt{ReexpansionIndexEqDominantIndex} S $\to$ REF 1b 5.12, 5.15, 5.16, 5.21. (v) \texttt{potentialAndDegree\_finite}, \texttt{WeierstrassPreparationDivision} S (cited)
+& termination R, rewritten with the dichotomy ``prepared pair or not'' (N); (i) printed hypothesis ``no pair prepared'' (formal: discs not stable), formal (i) S, printed proof REF 1b 2.1, 4.5, 4.8, 4.9 over cl $l_\sigma$ (N), preparedness at $\sigma'$ proved there; (ii) formal: preparation R, Frobenius approximation S; printed REF 1b 4.5 over cl $l_\sigma$ (N), not needed for termination; (iii) R (unfolded and folded counts read: Fold\allowbreak{}Reexpansion\allowbreak{}Index, exists\_\allowbreak{}reexpansion\_\allowbreak{}is\allowbreak{}Strassmann\allowbreak{}Index; two inputs statement-only), printed proof REF 1b 5.7(2), 5.16, 5.21; (iv) R (Dominant\allowbreak{}Index\allowbreak{}Mul\allowbreak{}Le\allowbreak{}Root\allowbreak{}Count, Reexpansion\allowbreak{}Index\allowbreak{}Eq\allowbreak{}Dominant\allowbreak{}Index read; Exists\allowbreak{}Taylor\allowbreak{}Map\allowbreak{}On\allowbreak{}Completion, Exists\allowbreak{}Unit\allowbreak{}Factor\allowbreak{}Series, no\allowbreak{}Root\allowbreak{}In\allowbreak{}Open\allowbreak{}Disc\allowbreak{}Of\allowbreak{}Minimal\allowbreak{}Frobenius statement-only), printed proof REF 1b 5.12, 5.15, 5.16, 5.21 with substitutions, 1b 5.12(4) used through 1b 4.7(i) over the henselian $\mathrm{E} = \operatorname{cl} l_\sigma$ instead of the formal stability clause (N; the clause is redundant downstream), log-dual vs dual derivations in the exchange count; Rouche N; (v) S/\allowbreak{}cited \\
+14.9 & \texttt{exists\_refinement\_monomial\_completion} (PSC/\allowbreak{}Closed\allowbreak{}Ball\allowbreak{}Ideal.lean l.243), \texttt{existsRefiningChartMonomial}
 & R; the remark after it (refinements of refinements) N \\
-14.10 & \texttt{existsDominantCoeffInCompletion} (PSC/DominantCoefficientInCompletion.lean l.100), \texttt{isNoetherianRing\_completionSubring}
+14.10 & \texttt{existsDominantCoeffInCompletion} (PSC/\allowbreak{}Dominant\allowbreak{}Coefficient\allowbreak{}In\allowbreak{}Completion.lean l.100), \texttt{isNoetherianRing\_completionSubring}
 & R; printed without ``thick, F-finite'' \\
-14.11 & \texttt{exists\_zero\_of\_lt\_gaussNorm} (PSC/ZeroBelowGaussNorm.lean l.92)
+14.11 & \texttt{exists\_zero\_of\_lt\_gaussNorm} (PSC/\allowbreak{}Zero\allowbreak{}Below\allowbreak{}Gauss\allowbreak{}Norm.lean l.92)
 & C (BGR 5.2.2; formal S) \\
-14.12 & \texttt{exists\_center\_closest\_of\_not\_isRamifiedCase} (PSC/ClosestCenterWeierstrassFactorization.lean l.86); \texttt{toric\_case\_conclusion} (PSC/ToricCase.lean l.495--527)
+14.12 & \texttt{exists\_center\_closest\_of\_not\_isRamifiedCase} (PSC/\allowbreak{}Closest\allowbreak{}Center\allowbreak{}Weierstrass\allowbreak{}Factorization.lean l.86); \texttt{toric\_case\_conclusion} (PSC/\allowbreak{}ToricCase.lean l.495--527)
 & R \\
-14.13 & \texttt{ExistsBoundaryPSpanningChartAtZeroPotential} (ToricCase 945, ClosestCenterWeierstrassFactorization 462); \texttt{PolyChartInputUnitSeriesOrChartOfAdjoin} (PSC/MonomialFractions.lean l.642), \texttt{polyChartInputUnitSeriesOrChartOfAdjoin\_of\_conclusionOfToricCase} (ClosestCenterWeierstrassFactorization l.456), \texttt{hasChartOfAdjoin\_of\_polyChartInput} (l.442), \texttt{localizedPolynomialChart}
+14.13 & \texttt{ExistsBoundaryPSpanningChartAtZeroPotential} (ToricCase 945, Closest\allowbreak{}Center\allowbreak{}Weierstrass\allowbreak{}Factorization 462); \texttt{PolyChartInputUnitSeriesOrChartOfAdjoin} (PSC/\allowbreak{}Monomial\allowbreak{}Fractions.lean l.642), \texttt{polyChartInputUnitSeriesOrChartOfAdjoin\_of\_conclusionOfToricCase} (Closest\allowbreak{}Center\allowbreak{}Weierstrass\allowbreak{}Factorization l.456), \texttt{hasChartOfAdjoin\_of\_polyChartInput} (l.442), \texttt{localizedPolynomialChart}
 & input R* (both cases read in full); $|G| = 1$ via 14.11 instead of \texttt{tate\_weierstrass\_preparation} (N); ramified toric chart REF 1b 2.12(a),(c) (formal \texttt{existsToricExtensionChart} S); chart (2) N (end of the proof of 1b 2.12(c); formal skimmed); no $p$-spanning clause claimed, the formal hypothesis \texttt{IsBoundaryPSpanning} dropped \\
-\end{tabular}
+\end{longtable}
 \end{center}
 %OPEN:
 
@@ -3325,18 +3335,18 @@ Statement & Declarations and files & Relation of the printed proof to the formal
 \SourcePage{115}
 \begin{center}
 \footnotesize
-\begin{tabular}{p{0.11\linewidth}p{0.45\linewidth}p{0.36\linewidth}}
+\begin{longtable}{>{\hspace{0pt}}p{0.999\dimexpr 0.11\linewidth\relax}>{\hspace{0pt}}p{0.999\dimexpr 0.45\linewidth\relax}>{\hspace{0pt}}p{0.999\dimexpr 0.36\linewidth\relax}}
 \toprule
 Statement & Declarations and files & Relation of the printed proof to the formalization\\
-\midrule
-14.14 & \texttt{chainFinishOfEssFiniteType\_of\_monomialPairsClosure} (PSC/RegularChartInClosure.lean l.221--384) R (assembly); step lemmas \texttt{monomials\_transfer\_along\_step}, \texttt{chartedClosureStableUnderStepKind\_*}, \texttt{monomialPairsOrderedPreservingClosure}, \texttt{stepPairsFull} S & assembly, backward part, $\beta_i$, $U_{\sigma_i}/\beta_i \in \widehat{R}$ (\texttt{backwardMonomialOkOfNamedPairs}), quotient list and monomiality incl.\ the twisted $y$-coordinate (\texttt{namedStepPairs\_monomial}) R; toric refinement REF 1b 2.12(a),(b); forward part: initial state N (formal \texttt{ChartedInitialStateInClosure} S, not used), recentre steps N (Newton argument), statement (A) $=$ \texttt{ExistsAdjoinRootRecordMonomial} S, statement (B) $=$ \texttt{ChartedClosureStableUnderStepKind} (adjoin-root, ramified, exchange steps) S, about 5.3k lines; printed argument in three parts: quotient list (q1)--(q5) $=$ \texttt{stepPairsFull}, \texttt{adjoinRootRecordPairs}, \texttt{chartPairs} (ChainToZeroPotential.lean l.422--436, 586--603)\\
-14.15 & none (the formalization propagates \texttt{IsBoundaryPSpanning}, CF/BoundaryPSpanning.lean l.15, step by step; initial state PSC/InitialState.lean read) & N (applied in the proof of 14.2(a))\\
-14.16 & \texttt{existsChartDenMonomialOfMultiplier\_of\_isCompleteValuation} (PSC/ChartDenominatorMonomial.lean); IntersectCompletion.lean l.286--513 & R* (structure; statement exact) $+$ N: conductor J $=$ b\_0 m; H $=$ z\^{}K from the last assertion of Thm 14.2(a)\\
+\midrule\endfirsthead
+14.14 & \texttt{chainFinishOfEssFiniteType\_of\_monomialPairsClosure} (PSC/\allowbreak{}Regular\allowbreak{}Chart\allowbreak{}In\allowbreak{}Closure.lean l.221--384) R (assembly); step lemmas \texttt{monomials\_transfer\_along\_step}, \texttt{chartedClosureStableUnderStepKind\_*}, \texttt{monomialPairsOrderedPreservingClosure}, \texttt{stepPairsFull} S & assembly, backward part, $\beta_i$, $U_{\sigma_i}/\beta_i \in \widehat{R}$ (\texttt{backwardMonomialOkOfNamedPairs}), quotient list and monomiality incl.\ the twisted $y$-coordinate (\texttt{namedStepPairs\_monomial}) R; toric refinement REF 1b 2.12(a),(b); forward part: initial state N (formal \texttt{ChartedInitialStateInClosure} S, not used), recentre steps N (Newton argument), statement (A) $=$ \texttt{ExistsAdjoinRootRecordMonomial} S, statement (B) $=$ \texttt{ChartedClosureStableUnderStepKind} (adjoin-root, ramified, exchange steps) S, about 5.3k lines; printed argument in three parts: quotient list (q1)--(q5) $=$ \texttt{stepPairsFull}, \texttt{adjoinRootRecordPairs}, \texttt{chartPairs} (Chain\allowbreak{}To\allowbreak{}Zero\allowbreak{}Potential.lean l.422--436, 586--603)\\
+14.15 & none (the formalization propagates \texttt{IsBoundaryPSpanning}, CF/\allowbreak{}Boundary\allowbreak{}PSpanning.lean l.15, step by step; initial state PSC/\allowbreak{}Initial\allowbreak{}State.lean read) & N (applied in the proof of 14.2(a))\\
+14.16 & \texttt{existsChartDenMonomialOfMultiplier\_of\_isCompleteValuation} (PSC/\allowbreak{}Chart\allowbreak{}Denominator\allowbreak{}Monomial.lean); Intersect\allowbreak{}Completion.lean l.286--513 & R* (structure; statement exact) $+$ N: conductor J $=$ b\_\allowbreak{}0 m; H $=$ z\^{}K from the last assertion of Thm 14.2(a)\\
 14.17 & --- & N (examples)\\
-\S15 proof & \texttt{localUniformizationThickAllDegrees\_of\_reduceTrdegOfPosCorank} (TLU/LocalUniformizationThick.lean l.74--91); \texttt{localUniformizationThickAllDegrees\_of\_existsRegularChartInClosure} (FF/LocalUniformizationAllDegrees.lean l.36--48) & R; ambient embedding via \S11 conventions\\
+\S15 proof & \texttt{localUniformizationThickAllDegrees\_of\_reduceTrdegOfPosCorank} (TLU/\allowbreak{}Local\allowbreak{}Uniformization\allowbreak{}Thick.lean l.74--91); \texttt{localUniformizationThickAllDegrees\_of\_existsRegularChartInClosure} (FF/\allowbreak{}Local\allowbreak{}Uniformization\allowbreak{}All\allowbreak{}Degrees.lean l.36--48) & R; ambient embedding via \S11 conventions\\
 15.1 & --- & N\\
 \bottomrule
-\end{tabular}
+\end{longtable}
 \end{center}
 %OPEN:
 

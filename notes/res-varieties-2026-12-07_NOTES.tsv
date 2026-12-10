@@ -1,0 +1,317 @@
+page	kind	place	what	why
+1	layout	bottom of page, below the contents	unmarked first-page footnote block: "Date: 6 December 2026. Revised 7 December 2026." and "This is Part 1a of a series of papers. ..."	no footnote mark is printed; the date is given as \DocDate and the note as a plain paragraph, both kept in their printed position after the contents
+1	layout	heading "Contents"	unnumbered small-caps heading	written as \Section{}{Contents}; the contents list continues on the next page
+2	layout	top of page	the last two table of contents lines (Appendix B, References), continuing the contents from page 1	transcribed as \TocLine; References has no number, so its first argument is empty
+2	layout	theorem statements	italic statement text	the Printed environment sets its own style, so no italics were added
+3	layout	1.2 heading	1.2. The inputs. (bold, run-in, numbered)	numbered run-in heading written as \Subsection{1.2}{The inputs.} since it carries a section number; the text follows as a new paragraph
+3	layout	statements Theorem 1.4–1.6	statement bodies printed in italic	italic theorem font not reproduced; Printed environment body set upright
+4	layout	headings 1.3 and 1.4	run-in bold numbered headings "1.3. Relation to the literature." and "1.4. Strategy."	set as \Subsection with the printed number "1.3." / "1.4." and the title without its trailing period
+4	layout	§1.4, paragraph openings	italic run-in headings "Frames and the link.", "Control.", "Patching."	kept inline as \emph{...} at the start of each paragraph rather than \Paragraph
+4	doubt	§1.4, Gauss point	$\eta_c(w)$	the image does not settle whether the subscript c is upright or italic; set as italic $c$
+5	layout	1.5 and 1.6	bold run-in numbered headings "1.5. Structure of the paper." and "1.6. Conventions." followed by text on the same line	rendered with \Subsection{1.5}{...} and \Subsection{1.6}{...} (displayed, not run-in)
+5	layout	section 2 heading	"2. Normal varieties, normalized blowups, the link" in small capitals	rendered with \Section{2}{...} in ordinary case
+6	layout	heading 2.1	run-in bold heading "2.1. Models." followed by text on the same line	written as \Subsection{2.1.}{Models.} with the following text as a new paragraph
+6	layout	Lemma 2.1	statement body printed in italics	italics not reproduced; the Printed environment sets the body upright
+7	layout	Lemma 2.3 statement	statement set in italics	rendered with \emph inside the Printed environment to reproduce the italic statement
+7	layout	2.2 heading	run-in bold numbered heading "2.2. Graded pairs."	rendered as \Subsection{2.2.}{Graded pairs.}
+9	layout	items (a)–(f) of Proposition 2.6	a single list of items (a)–(f) interrupted after (a) by the unindented sentence "In (b)–(f), W is a normalized-blowup model of (X, π)."	transcribed as two enumerate lists with the sentence between them
+9	layout	statement of Proposition 2.6	the statement is printed in italics	not reproduced; the Printed environment sets its contents upright
+10	layout	Proposition 2.7 (iv)	"the normalized link" set upright inside the italic statement	rendered with \emph{...}
+10	layout	Proposition 2.7 and Theorem 2.8 statements	statements printed in italics	transcribed as plain text inside Printed, without font change
+11	layout	Theorem 2.8, items (a)–(c)	statement printed in italics	The Printed environment sets its body upright; the italic shape of the statement is not reproduced.
+11	layout	heading 3.1	run-in bold heading "3.1. Log regularity and log coordinates."	Transcribed as \Subsection{3.1.}{...}, which sets it on its own line; the text follows as a new paragraph.
+12	layout	Definition 3.3, the conditions (maxl), (res), (sep), (dim), (bdry)	an indented block of three lines with two conditions run in on the second and third lines	set as an itemize with empty labels, one item per printed line, with the condition names kept inline
+12	layout	Theorem 3.4	statement set in italics	\itshape at the start of the Printed body
+13	layout	statement text of Theorem 3.4 item (4) and Corollary 3.5	italic statement text	written upright inside Printed, as the environment sets the style
+13	layout	run-in labels of the proof parts "(1), “only if”, and independence.", "(1), “if”.", "(2).", "(3).", "(4)."	italic labels	written with \textit
+14	layout	3.2 heading	run-in bold numbered heading "3.2. Flows and log Taylor maps."	written as \Subsection{3.2}{Flows and log Taylor maps}, text following as a new paragraph
+14	layout	"The torus flow."	italic run-in label inside an indented paragraph	kept inline as \emph{The torus flow.} rather than \Paragraph
+15	doubt	Remark 3.8, formal group	$\mathbb{G}_{\mathrm{m}}^r \times \mathbb{G}_{\mathrm{a}}^{c+d}$	the image does not settle whether the G's carry hats (formal completion); transcribed without hats, as in the text layer of the previous page
+15	layout	heading 3.3	run-in bold heading "3.3. Toroidal calculus." followed by text on the same line	transcribed as \Subsection{3.3.}{Toroidal calculus.} with the number as printed
+16	layout	Propositions 3.11, 3.12 and Corollary 3.13	statement text set in italics	rendered with \itshape inside the Printed environment
+17	layout	section 3.4 heading	run-in bold heading "3.4. Log blowups and toric resolution." followed by text in the same paragraph	written as \Subsection{3.4.}{Log blowups and toric resolution.} with the text following it
+19	misprint	Lemma 4.2, proof of (c)	an $\mathbb{Z}[T]$-combination	article "an" before Z[T] kept as printed
+19	layout	Lemmas 4.2 and 4.3	statement text set in italics	reproduced the italic statement font with \textit inside Printed
+20	layout	Proposition 4.4	statement printed in italic with "log submersive" in upright type	rendered with \itshape inside Printed and \emph for the defined term
+21	layout	item (3), conditions ($\pi$st), (rad), (nor), (unit)	labelled sub-conditions printed as indented lines with run-in labels	transcribed as a nested itemize with the printed labels as item labels
+21	layout	Remark 4.9 heading	"Remark 4.9." printed in italic rather than bold	transcribed with the Printed environment as the conventions require
+22	layout	Lemma 4.11 and Proposition 4.12	statements printed in italics	typeset upright inside Printed; italic emphasis kept only for defined terms
+22	layout	Definition 4.10, last line	"For the trivial chain, stable means admissible. By (πst), π is stable." after item (4)	kept inside the Definition environment, as it is printed in the statement's block before the following paragraph
+23	layout	Section 4.4 heading	run-in bold heading "4.4. Gauss points." followed by text on the same line	set as \Subsection{4.4.}{Gauss points} with the following text as an ordinary paragraph
+24	layout	Theorems 4.15 and 4.17	statement bodies printed in italics	rendered with \itshape at the start of the Printed environment
+24	layout	Proof of Theorem 4.15	italic part labels (i), (iii), (iv), (ii) in the proof	rendered with \textit{...}
+26	layout	Theorem 4.21, end of page	the statement's list ends at (c); the next page begins with "More generally, (c) holds for ..." before "Proof."	the Theorem is left open on the assumption that this sentence continues the statement
+26	layout	Statements on the page	statements of Proposition 4.19, Lemma 4.20 and Theorem 4.21 are printed in italics	\itshape added inside each Printed environment
+27	layout	Theorem 4.21 statement, Propositions 4.22 and 4.23	italic statement text	The statements are printed in italics, so \itshape is used inside the Printed environment.
+29	misprint	proof of Lemma 5.3(h), first assertion	$S \subseteq B_q \subseteq S$	kept as printed; presumably $S \subseteq B_q \subseteq \mathcal{O}_S$ or similar is meant
+29	layout	statements of Lemmas 5.3 and 5.4	italic statement text	the Printed environment sets statement text upright; italics not reproduced
+30	layout	whole statement (b)–(e)	statement text printed in italics	Printed environment used without explicit italics, as for the other statements
+30	layout	start of page	page begins inside item (b) of Lemma 5.4	assumed the items (a), (b) are in an enumerate list opened on the previous page; continued in it
+31	layout	Proposition 5.6, Lemma 5.7, Proposition 5.8	statement bodies printed in italics	rendered with \itshape inside the Printed environment
+32	layout	Proposition 5.10, statement	the clause "if and only if the centre R of w on X_s is log regular and J is principal at the centre S of w on X_{s'}" is set upright inside the italic statement	reproduced with \emph inside \itshape
+32	layout	Proposition 5.13, statement	item (a) is run in on the heading line, item (b) on its own indented line	both items set as an enumerate list with labels (a), (b)
+32	layout	Proof of Proposition 5.13, first paragraph	the stated consequence is printed in italics inside the proof	set with \emph
+33	doubt	throughout the page	ideal letters a, b, s, a_l, s'_0, s'_l	the text layer does not distinguish fraktur from roman letters; I transcribed the ideals as \mathfrak{a}, \mathfrak{b}, \mathfrak{s}, which is the more likely reading of the image.
+33	doubt	Definition 5.15 and the paragraph before it	superscript gp on M_z	the image does not settle the font of "gp"; written as \mathrm{gp}.
+33	layout	Section 5.2 heading	run-in bold heading "5.2. Codimension."	written as \Subsection{5.2.}{Codimension} with the paragraph text following it.
+34	doubt	Proposition 5.18(d)	a horizontal stroke near "JO_z" (under "If some family of c" / over "JO_z")	The image does not settle whether this is an overline on $J\mathcal{O}_z$ or a rendering artifact; the text layer shows no overline, so it is transcribed as plain $J\mathcal{O}_z$.
+34	layout	Remark 5.16 end	Remark continues from the previous page and ends after "cod_c(z) = 0."	The page starts inside the Printed environment, which is closed there; the following paragraph "For w ∈ T centred at z" is taken as body text outside the remark.
+35	doubt	Proof of Proposition 5.20, Step 3	Tc_S(J) = Tc_R(J)O_S, tO_R = s^d Tc_R(J), mu^{-1} Tc_S(J)	The image does not settle whether these Tc ideals carry an overline (integral closure), as the ones in the statement of the proposition do; they are written without an overline.
+36	layout	headings 5.3 and 6.1	run-in bold subsection headings "5.3. The relative resolution property." and "6.1. Cubes."	written as \Subsection with the number and title as printed, including the trailing periods
+36	layout	section 6 heading	heading printed in small capitals	written as \Section{6.}{...} in ordinary case
+36	layout	after Definition 6.1	the paragraph "Where π = (g), ..." is indented	treated as ordinary text after the end of the definition; "A cube system ..." is unindented and kept inside the definition
+36	misprint	last paragraph	"the chart ... is the pullback of the toric morphism (µ,ν)↦µν along g^N: X_B → X is a toroidal polyannulus bundle"	sentence ungrammatical as printed (a word or clause seems missing); kept as printed
+38	layout	whole page	paragraphs (b), (c), (e), (g) of the continuing proof printed as indented paragraphs with labels	kept as plain paragraphs, not a list, since the list is not visibly opened on this page
+38	layout	Propositions 6.3, 6.4	statement text printed in italics	added \itshape inside Printed
+39	misprint	Definition 6.5, item (1)	is a ball presentation of radius $T$ at some $R_1\in V$	the point is elsewhere called $y$; kept as printed
+39	doubt	Proof of Proposition 6.6(a), lines 3–6	$\overline{J'\mathcal{O}_z}$; $\mathcal{O}_z$; $\sqrt{\pi\mathcal{O}_z}=\sqrt{(g)\mathcal{O}_z}$	the overline on $J'\mathcal{O}_z$ is clear in the image; the image does not settle whether $\mathcal{O}_z$ elsewhere in these lines, including under the square roots, also carries an overline; transcribed without one
+40	layout	Lemma 6.7 and Theorem 6.8	statement set in italics	rendered with \itshape inside the Printed environment
+41	layout	Steps 1–5 in the proof	run-in italic headings "Step 1 (the base)." etc. inside the proof	written as \emph{...} run-in text rather than Printed blocks, since they are italic run-ins within the proof
+41	layout	proof, first lines	"If T is a unit at z" and "Let T ∈ m_z" printed in italics	rendered with \emph
+42	layout	Conventions paragraph	italic run-in "Conventions."	rendered with \Paragraph{Conventions.}
+43	layout	end of item (8) / "The generic translate ..."	unindented paragraph after the list, followed by a gap	treated as the last part of the definition begun on the previous page; the list and the Printed block are closed after it
+44	layout	Proposition 7.3	statement body printed in italics	added \itshape inside the Printed environment to reproduce the italic statement
+45	layout	Steps 8–10 of the proof	run-in italic step headings inside the proof begun on the previous page	written as \textit{Step N (...).} inside the open proof environment
+45	layout	Proposition 7.4, Corollary 7.5	statement bodies printed in italic	\itshape added inside Printed
+45	misprint	Step 9, x''_i/x_i	"the x''_l are both bases ... x''_i/x_i" mixes index l and i	kept as printed
+46	layout	top of page, "7.3. Gauss extensions and cubes."	run-in bold numbered subsection heading	written as \Subsection{7.3.}{Gauss extensions and cubes.} followed by the paragraph text
+46	layout	Proposition 7.7 and Theorem 7.8	statement text in italics, with item (a) run in after the heading	used \itshape inside Printed; (a) kept run in and items (b)–(g) put in an enumerate
+47	layout	top of page, item (ii) of Theorem 7.8	"(ii) If the centre of ζ on X_t ..." as an indented item	Assumed the previous page left Theorem 7.8 open inside an enumerate list containing item (i); closed that list and the statement here.
+47	layout	statements of Theorem 7.8 and Lemma 7.9	italic statement text	Reproduced the italic type with \itshape inside the Printed environment and list items.
+49	layout	Lemma 7.10 and Proposition 7.11 statements	statement bodies printed in italic	added \itshape inside the Printed environment to match the italic statement text
+49	doubt	Proposition 7.11(b) and its proof	overline over $\Xi(\prod_a\mu_a)^n$ and $\Xi(\prod\mu)^n$	extent of the bar (with or without the exponent $n$) is unclear in the image; read as covering the whole power
+50	layout	Theorem 7.12 and Proposition 7.13 statements	statement bodies set in italics	reproduced with \itshape at the start of the Printed body
+51	layout	Proposition 7.15	statement body printed in italics	added \itshape at the start of the Printed body to reproduce the italic statement
+52	layout	items (g), (h)	statement text printed in italic	Printed environment typesets upright; italic of the statement body not reproduced
+52	layout	end of item (h)	statement (list of items) ends on this page before the proof	closed enumerate and Printed here, opened in earlier pages
+53	layout	Proposition 7.16	the statement is printed in italics, with item (a) run in on the heading line	kept the statement upright inside Printed and set items (a)–(c) as an enumerate with the printed labels
+54	layout	Subsection 8.1	run-in bold heading "8.1. Patching systems." followed by text	set as \Subsection{8.1.}{Patching systems} with the text following in a new paragraph
+54	layout	top of page, end of Proposition 7.16(c)	statement text in italics	kept upright inside the continued Printed environment, as for other statements
+55	layout	from "By ($\Sigma$4) with α = β = 0" to "constant on level classes."	commentary and "Derived notions" paragraphs in upright type after the list (Σ1)–(Σ5)	The page does not show where Definition 8.1 ends; the Printed environment opened on the previous page is closed just before Definition 8.2.
+56	layout	paragraph after (P8), "In (P7), the pair of conditions …"	indented roman paragraph following the list	placed after the end of Definition 8.3, since the page does not show whether it belongs to the definition
+56	doubt	paragraph after Theorem 8.4	"(Lemma 8.5(a))" as the reference for the depth bound by (P3)	kept as printed; the bound by (P3) is stated in Lemma 8.5(b), so the reference may be a misprint
+57	layout	Lemma 8.5, items (d)–(e)	statement text in italics with upright parenthetical "(Bump functions.)"	the page starts inside the Printed block and the enumerate list opened on p. 56; both are closed here after (e); the italic statement text is rendered with \emph
+58	layout	Section 8.3 heading	run-in bold heading "8.3. Extension, join, filling, global models." followed by text	set as \Subsection{8.3.}{...} with the following text as a new paragraph
+58	layout	statements of Lemma 8.9 and Proposition 8.11	italic statement text with upright parts	italic parts marked with \emph since the Printed environment is upright
+59	layout	Proposition 8.12 heading	bold "Proposition 8.12 (Fill ⇒ Ext)." followed by an italic statement	Printed environment with the parenthetical as the title argument; the statement italic via \textit, its roman parts kept in math roman
+59	layout	Steps in both proofs	italic run-in labels "Step 1: …" inside the proofs	written as \textit{...} inline rather than as separate Printed blocks, to keep the proofs continuous
+61	layout	top of page	Proof. For each w ∈ L∅ …	The proof is that of Proposition 8.14, whose statement ends the previous page; transcribed as an unheaded proof environment.
+61	layout	section heading	9. Frames as patching systems; the triple induction; gluing and slicing	Printed in small capitals; transcribed with \Section{9.}{...} in ordinary case.
+62	layout	9.1 and 9.2 headings	run-in bold headings "9.1. The triple induction." and "9.2. Frames as patching systems."	transcribed as \Subsection with the number as printed; the text following 9.2 is placed after the heading
+63	layout	heading 9.3	run-in bold numbered heading "9.3. Gluing across a ratio region." followed by text on the same line	set as \Subsection{9.3.}{Gluing across a ratio region.}; the following text starts as a new paragraph
+63	layout	last line	italic phrase "two stable ideals with" continues onto the next page	italics closed at the page end
+64	layout	Proof of Proposition 9.8, paragraph "Principalizing refinements."	italic run-in label inside the proof	written as \emph{...} within the proof rather than \Paragraph, to keep the proof environment intact
+65	layout	Section 9.4 heading	run-in bold heading "9.4. The wall and the cube torus."	rendered with \Subsection{9.4}{...}
+65	layout	Proposition 9.10	italic statement continuing onto next page	italics set with \itshape inside the Printed environment
+66	layout	Section 9.5 heading	run-in bold "9.5. Torification." followed by text on the same line	rendered as \Subsection{9.5.}{Torification} with the number as printed (including its period), text continuing after the heading
+66	layout	statement items (c), (d)	statement text printed in italics	written in upright text inside Printed, as for other statements
+66	layout	"Graded charts."	italic run-in heading	rendered as \Paragraph{Graded charts.}
+67	layout	Lemma 9.12 statement	italic statement text with upright item titles	set the statement text of each item in \textit{...} inside Printed, item titles upright as printed
+67	layout	proof of Lemma 9.12(a), "Monomials."	run-in italic label inside the proof	written as \emph{Monomials.} within the proof paragraph rather than \Paragraph, to keep the proof text continuous
+68	layout	Steps 1–5 of part (b)	italic run-in headings "Step 1: …" to "Step 5: …" inside the proof	set as \Paragraph{...} per the run-in heading convention
+69	doubt	Proposition 9.13, Step 2, the equation on the wall	$\Xi'\mathcal{O}_{R'}=(\Xi\mathcal{O}_{R'})^{d'+1}\operatorname{tor}_M(R')$	The image does not clearly show whether this equation carries overlines (integral closures) as in (ii). Since the step "gives (ii)", I wrote the overlines.
+69	layout	opening paragraph "(c) $P_0$ is saturated…"	(c)	This is a part label inside the proof continued from page 68. It is kept as plain text, as no list appears to be open.
+70	layout	start of page	page begins inside the proof whose text continues from the previous page, ending with the Lattice lemma and the end-of-proof box	opened nothing; closed the continuing proof with \end{proof} at the box
+70	layout	Proposition 9.14 proof	run-in italic headings "Step 1: the shadow of the wall." and "Step 2: the descended ideal." inside the proof	written as \Paragraph{...} inside the proof environment
+70	doubt	remark after Proposition 9.14	$\operatorname{Bl}^\nu_{r|(\mu+h)} X_B$ (subscript without the dot of $r|\cdot(\mu^M b+a)$ in the statement)	transcribed as printed
+70	doubt	remark after Proposition 9.14	$\Xi=\mathcal{O}$, $b=\mathcal{O}$	the O appears calligraphic (structure sheaf), unlike the italic $O$ for valuation rings in the proof
+71	doubt	Steps 3–5	$r_0$, $r$, $q$ (e.g. $\mathrm{Bl}^{\nu}_{r_0}$, $X_{A,q}$)	the image does not clearly settle whether these letters are italic or fraktur; transcribed as italic, while $\mathfrak{m}$ and $\mathfrak{q}$ in $\mathfrak{q} = \mathfrak{m}_{R'} \cap G$ are clearly fraktur
+71	layout	Lemma 9.15	statement body set in italics	the statement is printed in italic type; the body was wrapped in \itshape inside the Printed environment
+72	layout	Propositions 9.17 and 9.18	statements printed in italic with parenthetical item labels (a), (b)	typeset as Printed blocks with enumerate items labelled (a), (b); italic shape not reproduced
+73	layout	Definition 10.1(b)	the line is set with wide justified spacing ("The critical radius of order ν is Γν(w) = ...")	ordinary inline math; the stretched spacing is a justification artifact
+74	doubt	Proposition 10.2 (i) and (iii)	$Is^d$	The image at this resolution does not clearly show whether $I$ carries an overline in $Is^d$; transcribed without bar.
+75	layout	Propositions 10.3 and 10.5	statement bodies printed in italics	rendered with \itshape inside the Printed environment
+75	layout	Subsection 10.2	"10.2. Round frames." as a bold run-in heading	written as \Subsection{10.2.}{Round frames.}
+75	doubt	Definition 10.4, round ideal	$\rho=s|(abc)|(T^{M}b+a)|$	kept as printed, including the unpaired trailing bar
+76	doubt	throughout	ideals s, a, b, c and chains c0, c1	Read as plain italic letters from the image; they may be typeset in fraktur in the source.
+76	layout	statement items (1)–(3)	statement text set in italics	The Printed environment opened on the previous page; no italic font switch was added to its body.
+76	layout	start of proof	"Proof. (1)."	Written as \begin{proof}[Proof. (1)], which prints the heading as on the page.
+77	doubt	throughout	s, a, b, c, c_0, c_1 (ideals and chains)	letter style (fraktur vs italic) not settled by the image at this resolution; transcribed as \mathfrak
+79	layout	Steps 2–6 of the proof	run-in italic step headings ("Step 2: round frames.")	written as \textit{...} inside the proof rather than \Paragraph, since they are run-in within the proof body
+79	layout	Proposition 10.9	statement body typeset in italic with upright "patching family property", "(R)", "(P7)"	used \itshape for the body, \emph for the upright term and \textup for (R), (P7)
+80	layout	Proof, top of page	The proof of Proposition 10.9 begins here with "Proof." followed by the italic run-in phrases "POR_ν for all ν.", "From pointwise to near.", "(P7)."	The proof environment is opened on this page; the run-in phrases are set with \emph inside it.
+80	layout	Proposition 10.11	Statement in italics with (R) and (P5) upright	Italic text set with \emph segments so that (R) and (P5) stay upright.
+81	layout	item (3)	$c_1$ has codimension $\le m-1$	printed as $c_1$; the round frame is called $C$, so this may be a misprint for $C$; kept as printed
+81	misprint	Verification (ii)/(iii)	$\sigma'\sim_{u'}t||$, $\rho\sim_{u'}W||$	double bars kept as printed
+81	layout	Small radius lemma	italic run-in "Small radius lemma." and inline "Proof." ending with □	written as \emph{...} inline in the paragraph with \hfill$\square$, since the nested proof is run in and not a separate environment
+81	misprint	last paragraph	$\operatorname{TR}(t,W;\cdot)$	elsewhere written TRF; kept as printed
+83	doubt	Lemma 11.1, proof of (d)	Members map $\pi$ into $\overline{\pi}[[X]]$	the text layer has a plain π; the image appears to show a bar over the second π, and it is transcribed with the bar
+83	layout	Lemma 11.1, 11.2, 11.3 statements	statement text in italic, parenthetical item headings upright	the statement text is wrapped in \emph and the item headings are left upright, to match the page
+85	layout	item (4) and Theorem 11.6	the theorem statement is printed in italics	kept upright inside the Printed environment, as the conventions give no italic statement style
+85	layout	end of page	the italic phrase "Z is a" continues onto the next page	closed the \emph at the page end; the next page continues the sentence
+86	doubt	Theorem 11.9, statement	"cod_c for the chain c of A, and c is the integer of the closure datum"	the image does not show whether the chain and the integer are set in different fonts; both transcribed as italic $c$
+87	layout	heading 11.3	run-in bold numbered heading "11.3. Moving ideals between X and Z̃." followed by text on the same line	written as \Subsection{11.3}{...} with the following text as a new paragraph
+87	doubt	Proposition 11.11(b)	$J_0=\rho^{-1}(\overline{J'})$	the image appears to show a bar over $J'$ while the text layer gives no bar; kept the bar as seen in the image
+88	layout	Theorem 11.12	statement printed in italics	wrapped the statement text in \textit inside Printed
+89	layout	Lemma 11.14	the statement parts (i) and (ii) are printed run-in after the heading as a hanging list	transcribed as an enumerate with labels (i), (ii) inside Printed
+90	doubt	proof of Lemma 11.14, first lines	(S)T, g(S)^dT and the various (S)^d	The image does not clearly settle where the bar over (S)^d is printed. Overlines are written where they appear in the image: in g\overline{(S)^d}, \overline{(S)^d}/a^d, N[\overline{(S)^d}/a^d] and \overline{(S)^d}/h. The opening g(S)^dT and the two occurrences of (S)T are written without a bar.
+90	misprint	Lemma 11.17, last line of statement	(e; y; W)	The coordinates are written with e in place of the x-type coordinates (proof gives (x',\tilde v;...)); kept as printed.
+91	doubt	Step 3, second and fourth bullets	"y = f" and "I(B) = (f/j^{2e})"	the image does not settle whether f is bold (the tuple f_1,...,f_c); written as plain italic f
+92	layout	Step 1–Step 4 in the proof of Theorem 11.19	italic run-in step headings inside the proof	written as \textit{...} inside the proof rather than as separate Printed blocks, since they are part of the proof text
+93	layout	Section 11.6 heading	11.6. Independent values. (run-in bold numbered heading)	Transcribed as \Subsection{11.6}{Independent values} since it carries a subsection number; the following text starts a new paragraph.
+93	doubt	Step 3, $J_b$	J with subscript resembling b	Read as subscript b (text layer gives "Jb"); could be a flat sign $J_\flat$.
+93	layout	Proof steps	Italic run-in "Step 1 (...)", "Step 2 (...)", "Step 3 (...)" inside the proof	Kept as \emph{...} text inside the proof rather than Printed environments, since they are parts of the proof.
+94	doubt	Step 4, first line	$J^{\natural}_{b}$	The text layer gives "J", "♮", "b" on separate lines; the image suggests a subscript b, though it may be an accent such as \widehat{J}^{\natural} (the previous page writes "Jb"). The image reading is kept.
+94	layout	Step headings in the proofs	Italic run-in "Step 4.", "Step 1 (normalize Z)." etc.	These are italic run-ins inside a proof, not numbered blocks, so they are set as \textit{...} inside the proof.
+94	layout	Proposition 11.22 and Theorem 11.23 statements	Italic statement text	The italic is reproduced with \emph inside the Printed environment.
+95	layout	Section 12.1	run-in bold heading "12.1. Theorem LU." followed directly by text	written as \Subsection{12.1.}{Theorem LU.} since it carries a section number
+95	layout	Theorem LU	statement printed in italic with upright "Definition 2.6" inside the reference parenthesis	italic parts wrapped in \emph, the parenthetical reference left upright
+97	layout	run-in italic headings "Regular cones.", "Product charts.", "Dominant terms.", "Conclusion." inside the proof	italic run-in labels	transcribed as \Paragraph{...} per the run-in heading convention
+98	doubt	Definition 12.4 (1), last line	$R_{B[\theta]}$	The image appears to set $B[\theta]$ as the subscript of $R$, whereas the text layer reads "RB[θ]". The subscript reading is used.
+99	layout	top of page	page begins inside item (7) of a numbered list within a definition block from the previous page	assumed open environments Printed, enumerate and closed both after "$\alpha'(u_b) = u_b$", where the indented block ends
+100	layout	Theorem SC	italic statement body	\itshape added inside the Printed environment to reproduce the italic theorem text
+100	layout	12.4 heading	run-in bold heading "12.4. Ideas of the proof of Theorem SC." followed by text on the same line	rendered with \Subsection{12.4.}{...} as a heading; number written as printed with its trailing period
+101	layout	italic run-in headings "Corank 0.", "The push lowers the corank.", "Descent."	italic run-in labels inside the subsection's prose	written as \Paragraph{...} per the run-in heading convention
+102	layout	start of page	continuation of Example 12.7 from the previous page	The page begins inside Example 12.7, so the Printed environment is already open and is closed after "(a direct computation)."
+102	layout	"12.5. The dictionary."	run-in bold numbered heading	Transcribed as \Paragraph{12.5. The dictionary.}
+102	layout	Proposition 12.9	italic statement with upright item titles	Set with \itshape; the item titles and LM are wrapped in \textup.
+103	layout	statement items (g), (h)	statement text set in italics	Printed environment used without added italics, as for the rest of the statement on earlier pages
+103	layout	after item (h)	roman paragraph "The two clauses with content are (d) and (g)..."	treated as text after the statement; enumerate and Printed closed before it
+103	doubt	proof (a)	$(Q(L_0),|\cdot|)$	text layer shows a hat glyph near Q; it belongs to the preceding $\widehat{\Omega}$, so no hat written on $Q(L_0)$
+104	layout	whole page	run-in italic labels "Henselization.", "Group law.", "Tori.", "(e)"–"(h)" inside the proof	written as \textit{...} paragraphs inside the proof rather than a list, since the earlier parts' format is not visible on this page
+104	doubt	Group law paragraph	$\mathcal{B}_{2N}(\eta)$	calligraphic B read from the image
+104	doubt	Proposition 12.10	$\mathrm{cap}$	"cap" appears upright in the image; typeset as \mathrm{cap}
+105	layout	statement of Proposition 12.10 and of Proposition 12.11	statement text in italics	italics of theorem statements not reproduced; text placed inside Printed
+105	layout	proof of Proposition 12.10	step numbers 1.–6. printed in italics inline	written as \textit{1.} etc. inline
+106	layout	13.1 heading	run-in bold "13.1. Prepared charts." followed by text	transcribed as \Paragraph{13.1. Prepared charts.} to keep it run-in
+106	layout	proof steps	italic step numbers "1.", "2.", "3." run into the proof text	kept inline as \textit{...}
+107	layout	Proposition 13.2	statement printed in italics	set with \itshape inside the Printed environment
+108	layout	Proposition 13.3	statement printed in italics	wrapped the statement body in \itshape inside the Printed environment
+108	layout	part (b), strings $l'++l$	concatenation of strings printed as "++"	written as \mathbin{++}
+109	doubt	Proposition 13.6, statement	$H=h^{N_1}$	the image reads the exponent as $N_1$, while the proof on the next page has $H=h^{N_0+1}$; kept as printed
+109	layout	Section 13.2 heading	13.2. Pushes, Gauss variables and descent. (run-in bold heading followed by text)	written as \Subsection{13.2.}{...} with the following text after it
+109	layout	statements of Proposition 13.4, Theorem 13.5, Proposition 13.6	statement text set in italics	written in the Printed environment without italics
+110	misprint	Proposition 13.6 proof, Step 1	$H = h^{N_0+1}$	The statement on the previous page writes $H = h^{N_1}$; kept as printed.
+112	layout	Step 1 inside the proof of Lemma 13.12	italic run-in "Step 1 (slicing along graphs)." within a proof	kept as \textit{...} run-in text inside the proof rather than a Printed block, since it is a step of the proof that continues on the next page
+113	layout	Steps 2–4 of the proof	italic run-in headings "Step 2 (independent values)." etc. inside the proof	transcribed as Printed blocks per the conventions; the proof's □ follows Step 4
+113	layout	Cases in proof of Theorem 13.13	italic run-in "Case (i): ξ is not the generic point." etc.	kept as \emph run-in text, since the case title is a full italic sentence
+113	doubt	Case (i), "Extend J1 by closure"	J_1 with an apparent overbar	text layer has plain J1; the image seems to show \overline{J_1}, which was used
+114	layout	Theorem 14.2 and Corollary 14.3	statement bodies set in italics	reproduced with \itshape inside Printed
+115	layout	Lemma 14.5 and Proposition 14.6 statements	statements set in italics	rendered with \itshape inside the Printed environment
+116	doubt	first paragraph, "\log|\mu|_z \in Q"	a capital Q after \in	The image does not settle whether this is a blackboard-bold Q (the rationals) or a plain italic Q. Transcribed as the plain italic $Q$ seen in the image.
+116	layout	heading 14.3	run-in bold numbered heading "14.3. Two criteria for monomial radius." followed directly by text	Written as \Subsection{14.3.}{Two criteria for monomial radius.} with the printed number and punctuation; the text continues after it.
+116	layout	statements of Lemmas 14.7–14.9	statement text set in italics	Each statement is wrapped in \emph inside the Printed environment to keep the printed italic.
+117	layout	Lemmas 14.10 and 14.11	statement bodies printed in italics	transcribed in the Printed environment without font change
+118	layout	Proposition 14.12, Proposition 14.14	statement text set in italics	italic statement wrapped in \emph inside Printed
+120	doubt	proof (a)(iii) and (iv), exponent of $M_b$	the subscript of $n'$, read as $\mathrm{cp}_\gamma(b)$	The image does not settle whether "cp" is upright or italic. Typeset as \mathrm{cp}.
+120	layout	heading 14.6	"14.6. Direction charts." run in with the paragraph that follows	Written as \Subsection{14.6}{Direction charts}, with the text after it.
+121	layout	Proof of Proposition 14.18, Step 1	run-in italic heading "Step 1 (maximal fixing push)."	the step continues onto the next page inside the proof; written as an inline \emph heading rather than a Printed environment
+121	layout	statements of Propositions 14.17 and 14.18	italic statement text	rendered with \itshape inside the Printed environment
+125	layout	Theorem statement	statement printed in italics with (R) and (Definition 5.21) upright	Printed environment does not italicize; italics reproduced with \textit
+125	layout	end of page, "Well-foundedness."	italic run-in heading	written as \Paragraph{\textit{Well-foundedness.}}; the quotation opened at the last line closes on the next page
+126	layout	16.1 heading	"16.1. The trivial frame and the absolute case." as a bold run-in numbered heading	Transcribed as \Paragraph{16.1. The trivial frame and the absolute case.} because the heading runs into the paragraph text.
+126	layout	Proposition 16.1, Lemma 16.2	italic statement text	Reproduced with \itshape inside Printed, with (R) set upright via \textup.
+126	layout	page start	closing quotation mark after "model for B"	The opening quotation mark is on the previous page; only the closing '' is written here.
+127	layout	headings 16.2 and 16.3	run-in bold headings "16.2. Log resolution." and "16.3. One blowup." followed by text	transcribed with \Subsection{16.2.}{...} and \Subsection{16.3.}{...}, the number kept with its printed period; the text after "One blowup." starts a new line
+127	layout	statements of Lemma 16.2 (items) and Lemma 16.3	statement text in italics	italics not reproduced; the Printed environment sets the statement upright
+128	layout	Proposition 16.4	statement printed in italics	wrapped the statement text in \emph since the Printed environment sets upright text
+128	doubt	Example 16.6(1), line 2	$\pi=\mathfrak{m}\mathcal{O}_{X_1}$	the symbol $\pi$ is used for the ideal $\mathfrak{m}\mathcal{O}_{X_1}$; kept as printed
+129	layout	Example 16.6 (2)	run-in item label "(2)" inside the example	kept as plain paragraph text inside the open Printed environment, matching the run-in "(1)" of the previous page
+129	layout	heading 17.1	run-in bold numbered heading "17.1. Stages and centres."	written as \Subsection{17.1.}{Stages and centres.} with the number and title as printed
+129	layout	Lemmas 17.1, 17.2	statement text printed in italics	written upright inside Printed; italics of the statement font not reproduced
+130	layout	subsection 17.2	run-in bold heading "17.2. Transverse cuts along the centres." on its own line	transcribed as \Subsection{17.2.}{Transverse cuts along the centres.}; the number 17.2 also appears as Lemma 17.2 on the previous page, kept as printed
+130	layout	proof of Proposition 17.4	italic run-in labels "One centre." and "All centres"	transcribed with \emph inside the proof
+131	layout	heading 17.3	run-in bold numbered heading "17.3. Normal crossings preserving the cuts."	set as \Subsection{17.3}{...} since it carries a printed number; the following text starts as a new paragraph rather than run-in
+131	layout	Lemma 17.5 and Proposition 17.6	statement bodies in italics	rendered with \itshape inside the Printed environment
+132	layout	Proposition 17.8 and Theorem 17.9 statements	upright "(R)" inside italic statement text	kept (R) upright by closing \textit around it, as printed
+133	layout	Appendix A heading	APPENDIX A. CORRESPONDENCE WITH THE FORMALIZATION (small caps, centred)	Written as \Section{Appendix A.}{Correspondence with the formalization}, the label "Appendix A." taken as the heading number.
+133	layout	end of page	list of status codes R, R*, S	Set as an itemize list with the codes as item labels; the list continues on the next page (N, C, I), so it is left open.
+134	layout	top of page	list of status codes N, C, I continuing the code list (R, R*, S) begun on the previous page	assumed the previous page opened it as itemize with \item[code]; continued and closed here
+134	layout	throughout	declaration and file names in typewriter font	written with \texttt, underscores as \_, \allowbreak added after dots and slashes in long names to permit line breaks
+135	layout	The table	A three-column table continuing onto the next page, which repeats the header row	Closed the tabular at the bottom of this page with no bottom rule; the next page's part is its own tabular.
+135	layout	Table, section rows	Bold "Section n" rows spanning the table	Written as \multicolumn{3}{@{}l}{\ \textbf{Section n}}.
+136	layout	whole page	a multi-page table (Statement / Declaration / Status) with its header repeated on this page and no closing rule	the conventions provide no long-table package, so this page's part of the table is opened and closed here as its own tabular with the printed header and \toprule/\midrule and no bottom rule; the parts on the previous and next pages are separate tables
+136	layout	"Section 6" to "Section 10" rows	bold section rows inside the table	written as \multicolumn{3}{l}{\textbf{...}}
+136	layout	Lemma 7.9 row	the label wraps as "s07-" / "gausspointdata" in the Statement column	kept the printed break with \linebreak inside a p-column cell
+137	layout	whole page	a table with its own header row (Statement / Declaration / Status), continuing a table from the previous page and onto the next	transcribed as a self-contained tabular opened and closed on this page, with the header repeated as printed; \small added so the long declaration names fit the text width
+137	layout	section rows (Section 11–14)	bold section labels spanning the row	written as \multicolumn{3}{@{}l}{\textbf{Section N}}
+137	layout	row Lemma 11.15	label printed broken as "s11-" / "chartclosure" across two lines in the cell	kept the printed break with \newline inside a p-column cell
+137	misprint	rows Lemma 14.7 and Lemma 14.8	both rows print the declaration BoundednessLiftsToBlowup.up	kept as printed
+138	layout	table at top of page	a table with repeated header row "Statement / Declaration / Status", apparently the continuation of a table from the previous page	transcribed as a self-contained tabular opened and closed on this page, since a tabular cannot span the page join; the header row is kept as printed
+138	layout	rows "Section 16" and "Section 17"	bold section labels inside the table	written as \multicolumn rows in bold
+138	layout	Prop. 14.18 and Prop. 16.4 declarations	declaration names wrapped onto a second line in print	written as one name with \allowbreak at the printed break point
+139	layout	whole page	page is printed in landscape; the table continues on the next page with its header repeated	transcribed this page's part as a self-contained tabular (array p-columns, booktabs rules), closed on this page, so the next page can open its own; \allowbreak inserted at slashes and dots of long typewriter names, which are typeset as unbroken tokens in the source font
+139	layout	table, column 2	Lean identifiers and file names split across printed lines (e.g. "SchemeModels/Log / ResolutionProperties.lean", "local / RefinementUpToDim")	joined into single identifiers; the line breaks are typesetting, not part of the names
+139	layout	table, column 1	statement numbers 1.1–1.6 printed in magenta as hyperlinks	written as plain text, without colour
+139	layout	row 1.6	file names "PositiveCharacteristicResolution/ResolutionInPositiveCharacteristic.lean", "LocalDominatingModels/LocalRefinement.lean", "SR/PositiveCharacteristicResolution/LocalRefinementOfStableCharts.lean" printed in roman rather than typewriter	kept in roman as printed
+140	layout	whole page	a landscape (rotated) page carrying one three-column table with header rule and section rows	transcribed as a self-contained tabular with p-columns in \footnotesize; statement numbers printed in link colour given as plain text; file names broken across lines in the narrow column written as whole names
+140	misprint	3.4 (2), third column	P[t]_g/(h) -¿ B	the arrow "->" was typeset in text mode and came out as "-¿"; kept as printed (\textquestiondown)
+141	layout	whole page	a landscape (rotated) table continuing from the previous page, with its column header repeated	transcribed as a self-contained tabular opened and closed on this page, with the repeated header row; the rotated running head and page number are left out
+141	layout	3.5, 3.6, 3.7, 3.10, 3.11, 3.12, 3.13, 4.2, 4.3, 4.4, 4.5	Lean identifiers and file names broken across lines inside the column (e.g. "Good / OpenTorus.lean", "Taylor / MapExistsUnique.lean")	written as single unbroken identifiers
+141	misprint	3.10, third column	Lean modulo m̂{}n	kept as printed; this looks like a broken rendering of a hat-m to the power n
+141	misprint	3.7, third column	tau_C(T)=T	kept as plain text, as printed
+142	layout	whole page	a landscape (rotated) table with header row Statement / Declarations and files / Relation of the printed proof to the formalization, continuing the table of the previous page	transcribed as a self-contained tabular with p-columns and the printed header repeated; rotation not reproduced; statement numbers' link colouring omitted
+142	layout	several cells (e.g. 4.8, 4.12, 4.15, 4.17, 4.18, 4.19, 4.20, 4.23)	typewriter names broken across lines with a space, e.g. "CoeffSpanOver Fields.lean", "Generic TranslateDescent.lean", "UnitRadiusLocusOpen. lean"	joined into one name with \allowbreak at the printed break point
+142	layout	5.1–5.3 file paths	file paths printed in roman (not typewriter) in Section 5 rows	kept in roman as printed
+142	misprint	row 5.1, third column	"equal by lem:bs(a)"	an unresolved internal label printed as text; kept as printed
+143	layout	whole page	a landscape table (rotated page) that continues from the previous page and onto the next, with the header row repeated on this page	transcribed this page's part as its own tabular with p-columns, opened and closed here; header rule kept, no bottom rule since the table continues; \allowbreak added after underscores in long identifiers so they can wrap
+143	layout	Statement column	statement numbers printed as coloured hyperlinks	written as plain text without colour
+143	misprint	row 5.10, third column	(=¿)	kept as printed via \textquestiondown (evidently an encoding error for "=>")
+143	misprint	rows 5.14, 5.15 and previous-page style entries	Prop. monomials(b), Lemma s03-weights, lem:codwitness	unresolved cross-reference labels printed as raw label text; kept as printed
+144	layout	whole page	a landscape (rotated) table page with repeated header row, continuing the table of the previous page and continued on the next	transcribed as a self-contained tabular with its header row, opened and closed on this page; rotation not reproduced
+144	layout	Section 6 row	bold "Section 6" in the Statement column	written as \textbf{Section 6} in the first cell with the other cells empty
+144	layout	several cells	Lean identifiers wrapped across lines (e.g. "coeff SpanProperties", "localization Properties", "Appends BallFamily", "CubeTorusBall Properties", "preservesCoeffs_span In_taylorCoeffs")	joined into single identifiers in \texttt
+145	layout	whole page	the page is printed in landscape (rotated) with the running head and page number in the side margin	transcribed the table in portrait orientation; running head and page number left out
+145	layout	whole page	a three-column table that continues from the previous page and onto the next, with its header row repeated on each page	transcribed this page's part as a self-contained tabular with its own header row, opened and closed on this page
+145	layout	row "Section 7"	bold row label "Section 7" across the table	written as a \multicolumn row in bold
+145	layout	column "Declarations and files"	typewriter identifiers broken across lines without hyphens (e.g. ballFamilyCodim / LE\_of\_codimLEAtNonunitCenter)	joined into single identifiers with \allowbreak at the printed break points
+146	layout	whole page	a landscape (rotated) table continuing from the previous page and onto the next, with its header row repeated on this page	transcribed as a self-contained tabular with this page's header row, opened and closed on this page; the pink colouring of the statement numbers is left out
+146	layout	several cells	typewriter identifiers broken across lines (TorusCarriedAndCube / TorusOfVariables, finite_setOf_ / isModelCenter_radiusBox, ExtensionBy / Variable, Has / LocalCharts)	joined into single identifiers
+146	misprint	row 7.16 (b),(c), third column	exponent h\^{}{}{3n-2}; abs(u)¡abs(h), abs(u')¡abs(h)\^{}{}4	encoding artifacts (probably intended h^{3n-2}, <, ^4) kept as printed
+146	misprint	row 7.17, third column	N! ¡ mu ¡ (N+1)!	"¡" probably intended as "<"; kept as printed
+146	misprint	row 7.15 (a)-(e), third column	Prop. logsub(d)	unresolved reference label printed; kept
+147	layout	whole page	a table printed in landscape (rotated page) with its own header row and rules; it continues a table from the previous page and onto the next	transcribed as a self-contained tabular opened and closed on this page, with the repeated header row kept as printed
+147	layout	identifiers throughout the table	Lean names in typewriter font broken across lines without hyphens (e.g. "slice / Extension_of_sliceGluingProperty")	each name written in one piece, with \allowbreak at the printed break point
+147	layout	statement numbers in the first column	statement numbers printed in colour (hyperlinks)	colouring left out
+147	doubt	row 9.4	"Ω_n = germFamilyOfDimLE"	read as math $\Omega$ followed by typewriter \_n
+147	misprint	rows 8.4	the statement number 8.4 is printed on two consecutive rows	kept as printed
+148	layout	whole page	a landscape (rotated) page carrying one portion of a multi-page table with its own header row	transcribed as a self-contained tabular opened and closed on this page with the repeated header; rotation, running head and page number omitted
+148	layout	column "Statement"	statement numbers 9.7–9.13 printed in colour (hyperlinks)	written as plain text
+148	layout	Lean identifiers throughout	identifiers in typewriter font, broken across lines at underscores or inside names	written as \texttt{...} with the line breaks joined (e.g. BoundsSameQIdeals, LocalLogBlowupProperties, TorificChartMonoid.lean)
+148	misprint	9.7, third column	"Lemma lem:centres(h) and lem:bs(d)"	unresolved cross-reference labels printed verbatim; kept as printed
+148	misprint	9.8, third column	"Prop. refine"	unresolved cross-reference label printed verbatim; kept as printed
+148	layout	9.10 and 9.12, third column	"E_0", "K_A", "P_0" printed with literal underscores in roman text	kept as literal underscores (E\_0, K\_A, P\_0), not as math subscripts
+149	layout	whole page	a landscape (rotated) page carrying a three-column table whose header row is repeated from the previous page	transcribed as a self-contained tabular opened and closed on this page, with p-columns, in \footnotesize; the rotation is not reproduced
+149	layout	table cells	identifiers in typewriter type broken across lines inside the cells (e.g. "Wall Quotient.lean", "LocalizedFrame.Exists PatchOnSlice")	joined into the whole identifier in \texttt, with underscores written \_
+149	layout	Section 10 row	bold "Section 10" in the first column	written as \textbf{Section 10} with the other two cells empty
+149	layout	statement numbers	statement numbers printed in hyperlink colour	colour omitted
+149	doubt	9.14, third column	``R'' = R''' (rendered “R” = R”’)	quotation marks kept as printed
+150	layout	whole page	the table is printed rotated (landscape) with the running head and page number along the side	transcribed as an ordinary tabular with its header row; rotation, running head and page number left out
+150	layout	whole table	statement numbers printed in colour (hyperlinks); Lean names split across lines inside the name (e.g. "PatchingFamilyFromOrder / Reduction.lean")	colour dropped; split names joined into one word
+150	doubt	rows 10.8–10.11, column 2	file names in parentheses	the image does not settle whether these are set in typewriter or roman; set in typewriter (\texttt) as they more likely appear
+150	misprint	row 10.11, column 3	z_c, X_{s'}, pi{}{M_0+1}+(v) printed as literal markup in roman text	kept as printed (escaped underscores and braces), not converted to mathematics
+150	misprint	row 11.6, column 3	rho_*(B) printed as literal markup	kept as printed
+150	misprint	row 11.9, column 3	cod(z')¡=cod(z)-c	"¡" is a font artifact for "<" (intended <=); kept as printed
+150	misprint	row 10.8, column 3	threshold x" = (x'+x)/2 in plain text	kept as plain text with x''
+150	misprint	between rows 11.6 and 11.8	no row 11.7 is printed	kept as printed
+151	layout	whole page	the table is printed rotated (landscape page) and continues a table from the previous page and onto the next, with the header row repeated	transcribed this page's part as its own tabular, opened and closed here, keeping the printed header row; no bottom rule since none is printed; no rotation used
+151	layout	Declarations column	Lean identifiers and paths split across printed lines (e.g. "local / Generation_of_integralClosure", "Jacobian / CriterionIffCut", "SncBlowups/ / StableRestrictIdeal.lean")	joined into single identifiers with \allowbreak at the printed break point
+151	layout	Statement column	statement numbers printed in hyperlink colour	colour omitted
+152	layout	whole page	a table printed in landscape orientation (rotated page), whose header row is repeated on every page	transcribed upright as a self-contained tabular with its own header on this page; no environment carried over from or to neighbouring pages
+152	layout	declarations column	Lean identifiers broken across lines without hyphens (e.g. existsRefinementOfSmaller / Codim, local / UniformizationGaussExtension...)	joined into single \texttt identifiers
+152	misprint	row 11.23	-¿	kept as printed; evidently an arrow "->" mis-encoded
+152	layout	Statement column	statement numbers printed in colour (hyperlinks)	colour omitted
+153	layout	whole page	page printed rotated (landscape), containing one part of a multi-page table with its header row repeated	transcribed as a self-contained tabular (header, rules) opened and closed on this page; no bottom rule since the page prints none
+153	layout	typewriter names broken across table lines (e.g. FamilyRepresented / ByIsometricAut, preparationIn / Dim)	single declaration names split by the column width	joined into one name with \allowbreak at the printed break point
+153	doubt	13.6, third column	"psi = B'{}(u)" with a circumflex over/before the braces	garbled Lean notation; transcribed as B'\^{}\{\}(u)
+154	layout	whole page	a landscape (rotated) page carrying a table that continues from the previous page and onto the next, with the header row repeated	transcribed as a self-contained tabular on this page (no longtable in the preamble), so no environment is carried across pages; rotation and link colouring of the statement numbers omitted
+154	layout	13.9, 13.11, 13.12, 13.13, 14.9	identifiers broken across lines (e.g. "existsStable / ChartAtMultiGaussExtension", "codim_frame_of_codim_ / frame_empty")	joined into single identifiers in \texttt
+154	misprint	13.9, right column	membership "p_s^{}{N_1+1} p^{}N / v_a in C'.R"	raw LaTeX source leaked into the print; kept literally as text
+154	misprint	13.11, right column	"Lemma lem:s07-gausspointdata(iv)"	unresolved internal label printed instead of a lemma number; kept as printed
+154	misprint	14.5, right column	"m_1, m_2"	underscores printed literally as text; kept as printed
+155	layout	whole page	the page is printed in landscape (rotated) and holds a table that continues from the previous page and onto the next, with the column header repeated on each page	transcribed as a self-contained tabular with its own header row and no environment carried across pages; the rotation is not reproduced
+155	layout	statement column	statement numbers printed in colour (hyperlinks)	written as plain text
+155	layout	declaration names	typewriter identifiers broken across lines (e.g. "Rho / Criteria.ring", "isGauss / Extension", "Exists / CoordinateBallAtCubeCenter")	joined into single identifiers, with \allowbreak at the printed break points and after underscores
+155	misprint	row 14.17, third column	C\_1 -¿ C\_2 -¿ C'	"->" garbled to "-¿" by font encoding; kept as printed
+155	misprint	row 14.18, third column	M ¿= nN	">=" garbled to "¿=" by font encoding; kept as printed
+155	misprint	rows 14.15 and 14.16	two identical rows	the duplicated entry is kept as printed
+156	layout	whole page	the page is printed rotated (landscape), with the running head and page number in the margin	transcribed as an ordinary tabular in reading order; running head and page number left out; the table's repeated header row is kept, and the table is opened and closed on this page
+156	layout	section rows	"Section 16" and "Section 17" bold in the first column of an otherwise empty row	written as \multicolumn rows in bold
+156	layout	14.19, 16.1–16.4, 17.1, 17.4	identifiers and file names broken across lines without hyphens (e.g. "LogResolution Properties.lean", "One CenterCut")	joined into single words; file names set in typewriter where the image shows typewriter, in roman otherwise
+156	misprint	14.19, third column	``¡='' (an inverted exclamation mark followed by =)	presumably an encoding artifact for "<="; kept as printed with \textexclamdown
+156	doubt	16.x rows, file names	the font of some file paths (typewriter or roman) cannot be told apart reliably in the image	set in typewriter where it looked typewriter
+157	layout	whole page	the table is printed rotated (landscape page) with the running head in the margin	transcribed as an ordinary tabular in portrait orientation, \footnotesize, with the header row repeated as printed on this page
+157	layout	column 2, Lean identifiers	identifiers and file paths broken across lines (e.g. "dilatation / PreservesTransverseCut_of_charts", "Patching/LogBlowupPointLaws. / lean")	joined into single \texttt identifiers; underscores rendered as \_
+157	doubt	row 17.7, column 3	“pi principal at x and x”’	read as the TeX ligature output of ``pi principal at x and x''' (i.e. x and x' inside quotes); transcribed that way
+158	layout	top of page	heading "References"	Not written as a separate \Section, since the thebibliography environment of the article class prints the heading "References" itself; a separate heading would duplicate it.
+158	layout	entry [CP08]	"I" and "II" printed as coloured hyperlinks	Hyperlink colouring dropped; both are kept as italic text.

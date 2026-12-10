@@ -29,12 +29,23 @@
     \tl_replace_all:Nnn \l__drop_tt_tl {.} {.\allowbreak}
     \tl_replace_all:Nnn \l__drop_tt_tl {\_} {\_\allowbreak}
     \tl_replace_all:Nnn \l__drop_tt_tl {/} {/\allowbreak}
+    \regex_replace_all:nnN { ([a-z])([A-Z]) } { \1 \c{allowbreak} \2 } \l__drop_tt_tl
     \exp_args:NV \__drop_orig_texttt:n \l__drop_tt_tl
   }
 \ExplSyntaxOff
 \renewcommand{\SourcePage}[1]{\ifinner\else\ifvmode\else\leavevmode\fi\marginpar{\footnotesize\textsf{[p.\,#1]}}\fi\phantomsection\label{srcpage:#1}\ignorespaces}
 \setlength{\emergencystretch}{4em}
 \tolerance=2000
+\setlist[description]{style=unboxed}
+\usepackage{adjustbox}
+\usepackage{xltabular}
+\makeatletter
+\let\drop@tikzcd\tikzcd
+\let\drop@endtikzcd\endtikzcd
+\renewenvironment{tikzcd}{\begin{adjustbox}{max width=\linewidth}\drop@tikzcd}{\drop@endtikzcd\end{adjustbox}}
+\makeatother
+\renewcommand{\TocLine}[3]{\par\noindent\begin{minipage}[t]{\dimexpr\linewidth-3em\relax}\raggedright\ifx\relax#1\relax\else#1\quad\fi#2\end{minipage}\hfill\makebox[2.5em][r]{#3}\par}
+\tolerance=9999
 \begin{document}
 
 % ===== page 1 =====
@@ -1075,11 +1086,10 @@ A row with several codes has parts with different statuses. File names are relat
 
 \Paragraph{The table.}
 
-\noindent
-\begin{tabular}{@{}p{0.15\linewidth}p{0.62\linewidth}p{0.15\linewidth}@{}}
+\begin{longtable}{@{}>{\hspace{0pt}}p{0.15\linewidth}>{\hspace{0pt}}p{0.62\linewidth}>{\hspace{0pt}}p{0.15\linewidth}@{}}
 \toprule
 Statement & Declaration (file) & Status \\
-\midrule
+\midrule\endfirsthead
 Thm. A & \texttt{StrictLogResolutionTheorem}; \texttt{strictLogResolutionTheorem} (\texttt{Main.lean}) & R* \\
 Cor. B & \texttt{ResolutionTheorem}; \texttt{resolutionTheorem\_of} (\texttt{Theorems/SingularLocus.lean}) & R* \\
 Cor. C & \texttt{LogResolutionOfPairsTheorem}; \texttt{logResolutionOfPairsTheorem\_of} (\texttt{Theorems/LogResolutionOfPairs.lean}) & N \\
@@ -1097,7 +1107,7 @@ Lem. 2.9 & \texttt{PBasisLiftUniqueOfAdicComplete} (\texttt{FFiniteResolution/PB
 Prop. 2.10 & (a) \texttt{exists\_dual\_intDerivation\_of\_linearIndependent}; (b) \texttt{linearIndependent\_toCotangent\_of\_jacobianDet\_not\_mem}, \texttt{isRegularLocalRing\_quotient\_span\_of\_linearIndependent} (\texttt{CLR/JacobianCriterion/}) & (a) C, (b) N \\
 Rem. 2.11 & --- & N \\
 \bottomrule
-\end{tabular}
+\end{longtable}
 %OPEN:
 
 % ===== page 33 =====
@@ -1105,10 +1115,10 @@ Rem. 2.11 & --- & N \\
 \SourcePage{33}
 \begin{center}
 \small
-\begin{tabular}{@{}p{0.14\linewidth}p{0.68\linewidth}p{0.1\linewidth}@{}}
+\begin{longtable}{@{}>{\hspace{0pt}}p{0.14\linewidth}>{\hspace{0pt}}p{0.68\linewidth}>{\hspace{0pt}}p{0.1\linewidth}@{}}
 \toprule
 Statement & Declaration (file) & Status \\
-\midrule
+\midrule\endfirsthead
 Lem. 2.12 & \texttt{normalCrossingsAtOfFamilyAt},\newline \texttt{normalCrossingsFamilyAtOfNormalCrossingsAt},\newline \texttt{strictNormalCrossingsFamilyIffOfIrreducibleComponents} & N \\
 Lem. 2.13 & \texttt{StrictNormalCrossingsFamilyRegularBaseChange}\newline (\texttt{SNC/RegularBaseChangeDescent.lean}; ingredients skimmed) & N \\
 Prop. 2.15 & \texttt{IsOpenStrictNormalCrossingsLocusOfQuasiExcellent};\newline \texttt{isOpen\_setOf\_isStrictNormalCrossingsDivisorAt} & R$^*$/N \\
@@ -1136,17 +1146,16 @@ Prop. 6.11 & \texttt{ElkikIdealWithVarsNotLeOfRegular}\newline (\texttt{CLR/Newt
 Lem. 6.12 & \texttt{specHasLogResolutionIffQuotientTorsion}\newline (\texttt{SpecLogResolutionTorsionQuotient.lean}) & R$^*$ \\
 Prop. 6.13 & \texttt{HasLogResolutionNearOfBlowupProdElkik}; \texttt{existsJacobianDvdOfSpanEq},\newline \texttt{specHasLogResolutionAfterBlowup\_of\_jacobian\_dvd\_pow}; vertical marks:\newline \texttt{isSncIdealFamilyOfVerticalPrincipal} & R$^*$/N \\
 Prop. 6.14 & \texttt{ExistsNewtonLiftFixingVars}\newline (\texttt{CLR/NewtonAlgebraization/NewtonLiftFixingVars.lean}),\newline \texttt{newtonApproximation} & R \\
-\end{tabular}
+\end{longtable}
 \end{center}
 %OPEN:
 
 % ===== page 34 =====
 %CONT:
 \SourcePage{34}
-\noindent
-\begin{tabular}{@{}p{0.14\linewidth}p{0.68\linewidth}p{0.1\linewidth}@{}}
+\begin{longtable}{@{}>{\hspace{0pt}}p{0.14\linewidth}>{\hspace{0pt}}p{0.68\linewidth}>{\hspace{0pt}}p{0.1\linewidth}@{}}
 Statement & Declaration (file) & Status \\
-\midrule
+\midrule\endfirsthead
 Prop. 6.15 & \texttt{ExistsFiniteTypeModelOfAdicCompletion} & R$^*$/N \\
  & (\texttt{FiniteTypeModelOfAdicCompletion.lean}), & \\
  & \texttt{exists\_polynomial\_approx\_fixing\_vars}; completion isomorphism & \\
@@ -1162,7 +1171,7 @@ Cor. 6.22 & \texttt{specHasLogResolutionOfFiniteType\_of\_hasLogResolution} & R 
  & (\texttt{SpecLogResolutionOfFiniteType.lean}) & \\
 Ex. 6.23 & --- (by hand; toric facts for $p\geq 5$ quoted) & N \\
 \bottomrule
-\end{tabular}
+\end{longtable}
 
 \Paragraph{Remarks on the codes.} Thm. A: the gluing, the key lemma, the upgrade and the case distinction were read in full; the hypothesis ``F-finite at every point of $B$'' is stated as in the formalization, and the sharper form of Remark 7.1 is not formalized. Cor. D, F: quasi-excellence of finite type algebras is cited (C) in its general form; the formalization proves it only under F-finiteness at all points (proof not read). Rows coded N for Lem. 2.1(c), (f), Lem. 2.8, Prop. 2.10(b), Lem. 2.12, Lem. 6.2(b) and Cor. C: the formal proofs were not read, and the printed proofs are not the formalization's. Lem. 2.1(d): the proof printed uses the formalization's ideal $\mathfrak{a}_1\cdot\ker(\mathcal{O}_Y\to\pi_{1*}(\mathcal{O}_{Y_1}/\mathfrak{l}^d\mathfrak{a}_2))$, $\mathfrak{l}=\mathfrak{a}_1\mathcal{O}_{Y_1}$ (\texttt{kernelOfPowMul}), and its universal-property argument, which was read; the unread helper (\texttt{eventually\_comap\_kernelOfPowMul\_eq\_pow\_mul}) is replaced by two cited facts (Serre's theorem and $S_d\cong\Gamma(\mathcal{O}(d))$ for $d\gg 0$), hence R$^*$/C. Lem. 2.3 is the formalization's trace-ideal argument, written with the ideal $\rho$ of the proof. Rem. 2.4 is a cited statement, not proved here (the formal core \texttt{toNormalizationIsBlowupOfIntegralClosurePow} was read only as a statement). Prop. 2.15: the formalization's helper \texttt{exists\_nhd\_isRegularLocalRing\_linearIndependentCotangent} (unread) is replaced by the Koszul argument; the statement printed is more general than the formal one (a locally noetherian scheme covered by spectra of J-2 rings, instead of a noetherian locally quasi-excellent one), which is harmless since the proof uses only J-2. Prop. 4.6: the universal-property core is not the formalization's argument (the formal core was not read). Prop. 4.7: the formalization proves finiteness of normalization from F-finiteness; we cite Nagata. Prop. 5.1: cited; the match of the cited theorems with the form used is unconfirmed (Remark 5.2). Prop. 6.13: the complete-intersection presentation (adjoined variables for the generators of the chart, for $t_i\in(\varpi)$ and for one divisibility relation) and its kernel computation are not the formalization's; the formalization goes another way (intermediate localizations, \texttt{specHasLogResolutionAfterBlowup\_of\_adjoin\_quotients}, \texttt{SpecHasLogResolutionOfLocalizationSub}); the choice of one minor and the vertical marks follow the formal argument. Prop. 6.9, 6.15, 6.17, Lem. 3.5: the formal arguments, written out in detail. In Prop. 6.15 the surjectivity of $\sigma$ and $\tau$ is proved by a graded argument; the corresponding formal helper \texttt{surjective\_of\_forall\_dvd\_sub} was read only as a statement. Prop. 6.9 is stated for any flat $R\to C$ that is bijective modulo every $\varpi^N$, the formal statement for the completion only; the proof uses only these properties. Thm. 6.20: the separating property of step (1) is not proved here (it is not used, Remark 6.21); Lem. 6.2(c) is proved without the local irreducibility hypothesis of the formal version. Theorem L$_F$: its last sentence is part of [2b, Theorem 1.1]; it is not used here.
 

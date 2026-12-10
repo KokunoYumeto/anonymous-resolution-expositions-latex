@@ -37,6 +37,15 @@
 \setlength{\emergencystretch}{4em}
 \tolerance=2000
 \setlist[description]{style=unboxed}
+\usepackage{adjustbox}
+\usepackage{xltabular}
+\makeatletter
+\let\drop@tikzcd\tikzcd
+\let\drop@endtikzcd\endtikzcd
+\renewenvironment{tikzcd}{\begin{adjustbox}{max width=\linewidth}\drop@tikzcd}{\drop@endtikzcd\end{adjustbox}}
+\makeatother
+\renewcommand{\TocLine}[3]{\par\noindent\begin{minipage}[t]{\dimexpr\linewidth-3em\relax}\raggedright\ifx\relax#1\relax\else#1\quad\fi#2\end{minipage}\hfill\makebox[2.5em][r]{#3}\par}
+\tolerance=9999
 \begin{document}
 
 % ===== page 1 =====
@@ -474,12 +483,12 @@ Here $\gamma$ in $A_K$ denotes the image of the integral lift. The second input 
 \SourcePage{16}
 respectively. The values of $L, s_K, s_o$ supplied by the Taylor estimates are
 \begin{center}
-\begin{tabular}{r|ccc}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{r|ccc}
  & $L$ & $s_K$ & $s_o$ \\
 \hline
 parameter $U'_i$ & $\beta_i + 2\Delta'$ & $b_i + \zeta$ & $1$ \\
 coefficient of $k$ & $2\Delta'$ & $\zeta - 3x$ & $3x/Z$
-\end{tabular}
+\end{tabular}\end{adjustbox}
 \end{center}
 with $s_K - L \geq 3x + \Delta'$ and $s_K + Z s_o = h + \zeta$. On the ordinary side the coefficient operation in degree $\ell$ loses at most $\ell s_o$, since a variable shift loses at most $\ell$ and a coefficient Taylor map preserves the lower bound on ordinary order.
 

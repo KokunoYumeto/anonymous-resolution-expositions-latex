@@ -29,12 +29,23 @@
     \tl_replace_all:Nnn \l__drop_tt_tl {.} {.\allowbreak}
     \tl_replace_all:Nnn \l__drop_tt_tl {\_} {\_\allowbreak}
     \tl_replace_all:Nnn \l__drop_tt_tl {/} {/\allowbreak}
+    \regex_replace_all:nnN { ([a-z])([A-Z]) } { \1 \c{allowbreak} \2 } \l__drop_tt_tl
     \exp_args:NV \__drop_orig_texttt:n \l__drop_tt_tl
   }
 \ExplSyntaxOff
 \renewcommand{\SourcePage}[1]{\ifinner\else\ifvmode\else\leavevmode\fi\marginpar{\footnotesize\textsf{[p.\,#1]}}\fi\phantomsection\label{srcpage:#1}\ignorespaces}
 \setlength{\emergencystretch}{4em}
 \tolerance=2000
+\setlist[description]{style=unboxed}
+\usepackage{adjustbox}
+\usepackage{xltabular}
+\makeatletter
+\let\drop@tikzcd\tikzcd
+\let\drop@endtikzcd\endtikzcd
+\renewenvironment{tikzcd}{\begin{adjustbox}{max width=\linewidth}\drop@tikzcd}{\drop@endtikzcd\end{adjustbox}}
+\makeatother
+\renewcommand{\TocLine}[3]{\par\noindent\begin{minipage}[t]{\dimexpr\linewidth-3em\relax}\raggedright\ifx\relax#1\relax\else#1\quad\fi#2\end{minipage}\hfill\makebox[2.5em][r]{#3}\par}
+\tolerance=9999
 \begin{document}
 
 % ===== page 1 =====
@@ -841,10 +852,10 @@ On the $T$-line, $G\colon D(T,t)\to D(0,\sigma)$ is finite of degree $q$ (purely
 %CONT:
 \SourcePage{25}
 \begin{center}
-\begin{tabular}{@{}p{0.24\linewidth}p{0.43\linewidth}p{0.25\linewidth}@{}}
+\begin{longtable}{@{}>{\hspace{0pt}}p{0.24\linewidth}>{\hspace{0pt}}p{0.43\linewidth}>{\hspace{0pt}}p{0.25\linewidth}@{}}
 \toprule
 object & meaning & where, size\\
-\midrule
+\midrule\endfirsthead
 $S$, $(z,\theta,G_S)$, $d_j$, $\nu_j$ & chart of $l$, standard \'etale presentation, log-dual derivations & in $l$; $|z_j|\le 1$\\
 $i$, $\rho_i$ & index with $|d_i(a)|\ge\omega$; $\rho_i=|\nu_i|\,|d_i(a)|$ & $\sigma<|d_i(a)|^2$, $\rho_i\le 1$\\
 $z^{(T)}$, $F$ & $z$ with $z_i$ replaced by $T$; $F=k(z^{(T)})$ & $F\subseteq l(T)$\\
@@ -856,7 +867,7 @@ $\Theta$, $H_\Theta$ & Taylor map along the $z_i$-line (Lemma~5.20) and its exte
 $a_1$, $\psi'$, $m$ & linear coefficient of $\Theta(a)$; truncation of $H_\Theta(\psi)$; the integer of Prop.~5.15 & $|a_1U'|=\sigma$; $\psi'$ over $l'$\\
 $C''$, $\beta''$, $C_3$, $C_4$ & charts of $l'(U')$ and of $l'(U')(\theta)$ in Lemma~5.23 & \\
 \bottomrule
-\end{tabular}
+\end{longtable}
 \end{center}
 
 \noindent Choose a chart $S$ of $l$ with monomial denominators over $A$ in which $\Psi$, $a$, the coefficients of $\psi$ and the nonzero $n_{k,i}$ are adapted monomials; let $(z,\theta,G_S)$ be a standard \'etale presentation and $d_j$ the log-dual derivations. By Proposition 5.2 and $|a-g^p|\ge\omega$, some index $i$ has $|d_i(a)|\ge\omega$, hence
@@ -1521,20 +1532,20 @@ In this example the deck groups and quotient coordinates play no role; they appe
 
 \begin{center}
 \footnotesize
-\begin{tabular}{@{}p{0.3\linewidth}p{0.42\linewidth}ll@{}}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}>{\hspace{0pt}}p{0.3\linewidth}>{\hspace{0pt}}p{0.42\linewidth}ll@{}}
 \toprule
 step & content & read & pages \\
 \midrule
 definitions and the descent (§8.6) & levels, models, deck transformations, frames, woundness; the induction on levels & R & 10--15 \\
-pipeline (§8.8) & $\mathbb{G}_a$-action on the reduction, Teichmüller lift to an arc, Ax--Sen--Tate, arc to flow & R/S & 25--35 \\
-infinite deck group (Input 8.4) & deck group actions and exhaustions, unwinding (Input 8.8), invariant affinoid & R/S & 20--30 \\
-last level (Input 8.7) & wound transporters bounded (Input 8.9), finite orbits via generic points, homogeneity of hulls & R/S & 25--35 \\
-dichotomy (Input 8.6) & existence of line flows, visible and invisible case & R/S & 25--40 \\
+pipeline (§8.8) & $\mathbb{G}_a$-action on the reduction, Teichmüller lift to an arc, Ax--Sen--Tate, arc to flow & R/\allowbreak{}S & 25--35 \\
+infinite deck group (Input 8.4) & deck group actions and exhaustions, unwinding (Input 8.8), invariant affinoid & R/\allowbreak{}S & 20--30 \\
+last level (Input 8.7) & wound transporters bounded (Input 8.9), finite orbits via generic points, homogeneity of hulls & R/\allowbreak{}S & 25--35 \\
+dichotomy (Input 8.6) & existence of line flows, visible and invisible case & R/\allowbreak{}S & 25--40 \\
 level constructions & initial model, hulls, orthonormal frames, inv and flat quotient coordinates, deck properties & S & 50--90 \\
 \midrule
 total & & & 175--275 \\
 \bottomrule
-\end{tabular}
+\end{tabular}\end{adjustbox}
 \end{center}
 
 \Paragraph{8.11. Status.}
@@ -1573,68 +1584,66 @@ The proofs of this paper were extracted from a Lean 4/Mathlib formalization whic
 
 \medskip
 \noindent
-\begin{tabular}{@{}p{0.12\linewidth}p{0.62\linewidth}p{0.18\linewidth}@{}}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}>{\hspace{0pt}}p{0.12\linewidth}>{\hspace{0pt}}p{0.62\linewidth}>{\hspace{0pt}}p{0.18\linewidth}@{}}
 \toprule
 Item & Declarations (files) & Status \\
 \midrule
 Thm A & not stated; internal form \texttt{localMonomializationOfTerminalPoints\_of\_abhyankar} (\texttt{LocalMonomialization/LocalMonomializationInduction.lean}) for subfields of each $\Omega$, plus Lemmas 2.9, 2.8; conditional on Thm PF & N (assembly) \\
-Cor B & \texttt{MonomialChartUniformization} (LU/RU l.56, with \texttt{IsValuationChart}, l.44: the $W$ of the statement),\texttt{SR.strong\_embedded\_local\_uniformization} (\texttt{ImmediateRadicialExtensions/EmbeddedLocalUniformization.lean} l.10); dictionary \texttt{localUniformizationToRestrict\_of\_chartIsRegularLocalRing} (\texttt{ChartsOfValuations/LocalUniformizationToRestriction.lean}) & R \\
+Cor B & \texttt{MonomialChartUniformization} (LU/\allowbreak{}RU l.56, with \texttt{IsValuationChart}, l.44: the $W$ of the statement),\texttt{SR.strong\_embedded\_local\_uniformization} (\texttt{ImmediateRadicialExtensions/EmbeddedLocalUniformization.lean} l.10); dictionary \texttt{localUniformizationToRestrict\_of\_chartIsRegularLocalRing} (\texttt{ChartsOfValuations/LocalUniformizationToRestriction.lean}) & R \\
 2.1 & \texttt{RatRankResTrdegImmediateAndMonotone} (\texttt{AbhyankarInequality/ValuationExtensionProperties.lean}) & N; C \\
 \bottomrule
-\end{tabular}
+\end{tabular}\end{adjustbox}
 %OPEN:
 
 % ===== page 47 =====
 %CONT:
 \SourcePage{47}
-\noindent
-\begin{tabular}{@{}p{0.9in}p{3.75in}p{0.95in}@{}}
+\begin{longtable}{@{}>{\hspace{0pt}}p{0.9in}>{\hspace{0pt}}p{3.75in}>{\hspace{0pt}}p{0.95in}@{}}
 \toprule
 Item & Declarations (files) & Status \\
-\midrule
-2.2, 2.3 & \texttt{Desingularization.henselization} (LU/RU l.68); \texttt{IsHenselianRoot} (\texttt{LocalMonomialization/MonomialCharts.lean} l.80); \texttt{HenselizationIsImmediateIdempotent}, \texttt{HenselizationIsConjugateIsometric}, \texttt{KrasnerLemma}, \texttt{NewtonHenselPolynomial}, \texttt{NewtonHenselSquareSystem}, \texttt{MemHenselizationOfFinitelyGenerated}, \texttt{MemClosureOfIntegralOverClosure} (\texttt{AbhyankarInequality/*}); (vi): \texttt{HenselizationProperties}, fourth clause (\texttt{LocalMonomialization/LocalMonomializationProperties.lean} l.67) & C; minimality in (i), algebraicity step in (iv): N \\
+\midrule\endfirsthead
+2.2, 2.3 & \texttt{Desingularization.henselization} (LU/\allowbreak{}RU l.68); \texttt{IsHenselianRoot} (\texttt{LocalMonomialization/MonomialCharts.lean} l.80); \texttt{HenselizationIsImmediateIdempotent}, \texttt{HenselizationIsConjugateIsometric}, \texttt{KrasnerLemma}, \texttt{NewtonHenselPolynomial}, \texttt{NewtonHenselSquareSystem}, \texttt{MemHenselizationOfFinitelyGenerated}, \texttt{MemClosureOfIntegralOverClosure} (\texttt{AbhyankarInequality/*}); (vi): \texttt{HenselizationProperties}, fourth clause (\texttt{LocalMonomialization/LocalMonomializationProperties.lean} l.67) & C; minimality in (i), algebraicity step in (iv): N \\
 2.4 & \texttt{TopDominantIndexCalculus}, \texttt{NewtonPolygonRootCount} (\texttt{SameTranscendenceDegree/RootCountAndDescentPrinciples.lean}, \texttt{AbhyankarInequality/ValuationExtensionProperties.lean} l.29), \texttt{gaussNorm\_mul\_of\_convergesOnClosedBall} & C; proof N \\
 2.5 & \texttt{rootCount\_map\_eq\_rootMultiplicity\_one} (\texttt{SameTranscendenceDegree/RootCountResidueClass.lean}) & R$^*$ \\
 2.6 & \texttt{MonomialChart}, \texttt{IsMonomial}, \texttt{IsAdaptedMonomial}, \texttt{HasMonomialDenominatorsOver}, \texttt{HasLocalMonomialization} (\texttt{LocalMonomialization/MonomialCharts.lean}) & R \\
 2.7 & \texttt{ChartIsRegularLocalRing} (\texttt{ChartsOfValuations/LocalUniformizationReductions.lean} l.71; proved via coordinate ideals, \texttt{ChartRegularity.lean}); \texttt{ChartMonomialProperties} & N (dimension formula) \\
 2.8 & (a)--(d): \texttt{ChartGivesImageChart}, \texttt{imageChart} (\texttt{PolydiscInvariance/ImageChart.lean}); \texttt{ChartOfImageComesFromChart}, \texttt{pullbackChart} (\texttt{PolydiscInvariance/PullbackChart.lean}, \texttt{PullbackSubalgebraIsPoint.lean}); \texttt{ImageChartCorrespondence} (\texttt{ImageChartCorrespondence.lean}); intrinsic charts \texttt{LogCoordinateSystem}, \texttt{IsChart} (\texttt{PolydiscInvariance/BallsAndCoordinates.lean} l.55--92), all read in full; (e): Chevalley & (a)--(d) R$^*$; (e) C \\
 2.9 & \texttt{LocalUniformizationOfTrivial}, \texttt{localUniformizationOfTrivial\_of\_chartExists} (\texttt{ChartsOfValuations/TrivialValuationUniformization.lean} l.58; \texttt{TrivialOnBaseCharts.lean} l.99) & R$^*$ \\
-2.10 & \texttt{IsValuationChart}, \texttt{IsLocalizationOfMonomialQuotientAlgebra} (LU/RU l.44--60); no separability claim & R \\
+2.10 & \texttt{IsValuationChart}, \texttt{IsLocalizationOfMonomialQuotientAlgebra} (LU/\allowbreak{}RU l.44--60); no separability claim & R \\
 2.11 & implicit in the chart library (\texttt{HasMonomialDenominatorsOver.of\_hasMonomialDenominator}, \texttt{IsDominatedBy}) & N \\
 2.12 & (a) \texttt{PerronPositiveBasis}, \texttt{PerronMultiplicative} (\texttt{ChartsOfValuations/PerronAlgorithm.lean}, \texttt{PerronLattice.lean}), statements; (b) \texttt{ExistsToricRefinement}, \texttt{ToricRefinement} (\texttt{ToricChartRefinement.lean}, read); (c) \texttt{ToricChartAdjoin} (\texttt{ToricAdjoinChart.lean}, skimmed) & (a) C, proof N (regular subdivision; the formalization runs Perron's algorithm); (b) R$^*$; (c) N \\
 \bottomrule
-\end{tabular}
+\end{longtable}
 %OPEN:
 
 % ===== page 48 =====
 %CONT:
 \SourcePage{48}
-\noindent
-\begin{tabular}{@{}p{0.12\linewidth}p{0.62\linewidth}p{0.14\linewidth}@{}}
+\begin{longtable}{@{}>{\hspace{0pt}}p{0.12\linewidth}>{\hspace{0pt}}p{0.62\linewidth}>{\hspace{0pt}}p{0.14\linewidth}@{}}
 \toprule
 Item & Declarations (files) & Status \\
-\midrule
+\midrule\endfirsthead
 2.13 & (a) \texttt{ChartHasMonicStandardPresentation}, \texttt{ExistsMonogenicPresentation} (\texttt{MonogenicPresentation.lean}, top level read); (b) \texttt{ExistsChartOfAdjoinHenselRoot} (\texttt{HenselRootAscent.lean}, read); (c) \texttt{DescendChartOfMinDegree} (\texttt{ChartsOfValuations/LocalUniformizationReductions.lean} l.37, read in full; proof \texttt{MinDegreeDescent.lean}, top level read), predicate \texttt{IsDescentOfAdjoin} (\texttt{ChartPredicates.lean} l.55, read in full); (d) \texttt{GoodCharts.DescendChart} (\texttt{SameTranscendenceDegree/RootCountAndDescentPrinciples.lean} l.12) via \texttt{descendChart\_of\_descendChartScaledRoot} (\texttt{SameTranscendenceDegree/DescendChart.lean}), \texttt{descendChartScaledRoot\_of\_descendChart} (\texttt{ScaledRootDescent.lean}), \texttt{exists\_isDescentOfAdjoin\_of\_root\_near} (\texttt{ScaledRootDescentNearRoot.lean} l.200--243), \texttt{descendChart\_of\_descendChartOfMinDegree} (\texttt{ChartDescent.lean}), all read in full & (a) C, proof N (same mechanism); (b) R*; (c) N, same construction as the formalization; (d) R* (reduction to (c) as in the formalization: the rescaled root $Z$, its monic equation, normality of $R_S[T]$) \\
 2.14 & (a) \texttt{DualDerivationsExistUnique} (statement); (b) \texttt{LocalMonomializationSingleModelAndDirected} (\texttt{SingleModelMonomialization.lean}, read); (c) \texttt{LocalMonomializationGaussExtension} (\texttt{TrivialOnBaseProductCharts.lean} assembly read, \texttt{ProductChart*.lean} statements) & (a) C; (b) R*; (c) N (product charts; the formalization read at statement level) \\
 2.15 & (a) \texttt{LocalUniformizationOfAdjoinHenselRoot}, proof \texttt{localUniformizationOfAdjoinHenselRoot\_of\_existsChart}; (b) \texttt{DescendLocalUniformization}, proof \texttt{descendLocalUniformization\_of\_descendChart}; (c) \texttt{LocalUniformizationOfHenselizationEq}, proof \texttt{localUniformizationOfHenselizationEq\_of\_ascend\_descend} (\texttt{ChartsOfValuations/HenselizationInvariance.lean} l.10--180, read in full); the paper assumes $A$ finitely generated, the Lean \texttt{DescendLocalUniformization} does not (harmless: Fact 2.3(vi) supplies finitely generated $A$) & R \\
-3.1 & \texttt{IsTerminalPresentation} (LU/RU l.71) & R \\
+3.1 & \texttt{IsTerminalPresentation} (LU/\allowbreak{}RU l.71) & R \\
 3.2 & \texttt{MonomializationOfTerminal} (\texttt{LocalMonomialization/MonomializationReductions.lean} l.15); \texttt{monomializationOfTerminal\_of\_existsGoodChartSmallForAllStates} (\texttt{MonomializationOfTerminal.lean}) & R \\
 3.3 & \texttt{TerminalPointsExist} (\texttt{MonomializationReductions.lean} l.19); \texttt{terminalPointsExist\_of\_hasPolynomialFamilyOfNotAbhyankar} (\texttt{ImmediateRadicialExtensions/LocalUniformizationOfFamilies.lean}) & R \\
 3.4 & \texttt{AbhyankarLocalMonomialization}; \texttt{abhyankarLocalMonomialization\_of\_isTrivialOnBase} (\texttt{AbhyankarInequality/ValuationsTrivialOnBase.lean} l.38, \texttt{AbhyankarLocalMonomialization.lean}); \texttt{CorankZeroCoeffFieldValueBasis} & R* (inputs C) \\
 3.5 & \texttt{localMonomializationOfTerminalPoints\_of\_abhyankar} (\texttt{LocalMonomializationInduction.lean}) & R \\
 3.7 & cited [Kuh10]; not in the formalization & C \\
 3.8 & \texttt{NoImmediateSeparableExt}, \texttt{NoImmediatePurelyInseparableExt} (\texttt{AbhyankarInequality/LocalMonomializationProperties.lean} l.81--89; proved via \texttt{NoImmediateSeparableExtension.lean}, \texttt{ArtinSchreierSubextensionExists}) & C; deduction N \\
-\end{tabular}
+\end{longtable}
 %OPEN:
 
 % ===== page 49 =====
 %CONT:
 \SourcePage{49}
 \begin{center}
-\begin{tabular}{>{\raggedright\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}p{10.6cm}>{\raggedright\arraybackslash}p{2.3cm}}
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{1.3cm}>{\raggedright\arraybackslash\hspace{0pt}}p{10.6cm}>{\raggedright\arraybackslash\hspace{0pt}}p{2.3cm}}
 \toprule
 Item & Declarations (files) & Status \\
-\midrule
+\midrule\endfirsthead
 4.1, 4.3 & \texttt{IsAdmissibleState}, \texttt{IsGoodChart}, \texttt{ExistsGoodChartSmall}, \texttt{IsSmallIntegralAt}, \texttt{rootDegreeSum} (\texttt{SameTranscendenceDegree/GoodCharts.lean}); \texttt{potential} (\texttt{MonomialCharts.lean} l.96) & R \\
 4.2 & --- & N \\
 4.4 & \texttt{ExistsGoodChartSmallForAllStates}, \texttt{existsGoodChartSmall\_of\_isAdmissibleState} (\texttt{GoodChartInduction.lean}) & R* \\
@@ -1657,17 +1666,17 @@ Item & Declarations (files) & Status \\
 5.8, 5.9 & \texttt{ExchangedFieldIsState} (\texttt{ExchangedFieldState.lean}); henselization clause & R; N \\
 5.10 & \texttt{ExistsGoodChartSmallOfValuationEqOne} (\texttt{RecenterUnitFiber.lean}) & R \\
 \bottomrule
-\end{tabular}
+\end{longtable}
 \end{center}
 %OPEN:
 
 % ===== page 50 =====
 %CONT:
 \SourcePage{50}
-\noindent\begin{tabular}{@{}p{0.13\linewidth}p{0.6\linewidth}p{0.17\linewidth}@{}}
+\begin{longtable}{@{}>{\hspace{0pt}}p{0.13\linewidth}>{\hspace{0pt}}p{0.6\linewidth}>{\hspace{0pt}}p{0.17\linewidth}@{}}
 \toprule
 Item & Declarations (files) & Status \\
-\midrule
+\midrule\endfirsthead
 5.11 & \texttt{ChartUpDownValueOutsideGroup} (\texttt{ValueOutsideGroupPrinciples.lean} l.51; \texttt{ChartUpDownValueOutsideGroup.lean}) & R$^*$ (library S) \\
 5.12 & \texttt{multipleChartOfSameValueGroup\_of\_normalized}, \texttt{LinearRecentering.lean} & R \\
 5.13 & \texttt{MultipleChartOfSameValueGroupNormalized} (\texttt{ExchangeAndTaylorPrinciples.lean} l.89; \texttt{NormalizedMultipleChart.lean}) & R \\
@@ -1687,7 +1696,7 @@ Item & Declarations (files) & Status \\
 6.8, 6.9 & \texttt{IsAlmostOrthogonalPBasis}, \texttt{ExistsAlmostOrthogonalPBasis} (\texttt{PolynomialFamilyDefs.lean} l.17, 53); \texttt{AlmostOrthogonalPBasisExistence.lean}, \texttt{SubfieldInfDist.lean}, \texttt{InfDistDerivation.lean} & R (bookkeeping S) \\
 6.10 & \texttt{ExistsTaylorMapWithHasseBound} (l.57); \texttt{valuation\_coeff\_taylor\_mul\_prod\_le} (\texttt{TaylorCoeffBound.lean}); Taylor maps \texttt{exists\_taylor\_algHom} (S) & R \\
 \bottomrule
-\end{tabular}
+\end{longtable}
 %OPEN:
 
 % ===== page 51 =====
@@ -1695,10 +1704,10 @@ Item & Declarations (files) & Status \\
 \SourcePage{51}
 \begin{center}
 \small
-\begin{tabular}{@{}p{0.12\linewidth}p{0.62\linewidth}p{0.16\linewidth}@{}}
+\begin{longtable}{@{}>{\hspace{0pt}}p{0.12\linewidth}>{\hspace{0pt}}p{0.62\linewidth}>{\hspace{0pt}}p{0.16\linewidth}@{}}
 \toprule
 Item & Declarations (files) & Status \\
-\midrule
+\midrule\endfirsthead
 7.1, 7.2 & \texttt{IsFamilyWithRadius}, \texttt{HasPolynomialFamily}, \texttt{HasOverconvergentFamily} (\texttt{PolynomialFamilyDefs.lean} l.29--44); \texttt{gaussNorm}, \texttt{IsIndexZero}, \texttt{IsConvergentStableFamily}, \texttt{HasBoundedDualDerivations} (\texttt{WeierstrassDivisorDefs.lean} l.13--29) & R \\
 7.3 & \texttt{HasOverconvergentFamilyOfHasPolynomialFamily}; \texttt{OverconvergentFamily.lean}, \texttt{FiniteAdjoinFamilyCoeff.lean}, \texttt{OverconvergentSimpleRoot.lean}, \texttt{SelfComposition.lean} & R*; Newton step N \\
 7.4 & \texttt{ExistsConvergentStableFamily} (\texttt{WeierstrassDivisorDefs.lean} l.44); \texttt{existsConvergentStableFamily\_of\_pBasis\_of\_taylor} (\texttt{ConvergentStableFamily.lean}), \texttt{NormalizedJacobian.lean}, \texttt{NewtonMap.lean}, \texttt{SubstSumAndPerturbation.lean} & R* (Step 2 reordered; continuity, countability, estimates of Step 4 S) \\
@@ -1714,7 +1723,7 @@ Thm PF & \texttt{AlgClosedValuedFields.HasPolynomialFamilyOfNotAbhyankar} (\text
 \S8.9 & --- & N \\
 9.1 & \texttt{hasMonomialChartUniformizationOfTrdegLE\_of\_terminalPointsExist} (\texttt{TerminalPoints/MonomialChartUniformization.lean} l.22) for the valuation-chart form & N (LM form) \\
 \bottomrule
-\end{tabular}
+\end{longtable}
 \end{center}
 
 \begin{thebibliography}{99}

@@ -29,12 +29,23 @@
     \tl_replace_all:Nnn \l__drop_tt_tl {.} {.\allowbreak}
     \tl_replace_all:Nnn \l__drop_tt_tl {\_} {\_\allowbreak}
     \tl_replace_all:Nnn \l__drop_tt_tl {/} {/\allowbreak}
+    \regex_replace_all:nnN { ([a-z])([A-Z]) } { \1 \c{allowbreak} \2 } \l__drop_tt_tl
     \exp_args:NV \__drop_orig_texttt:n \l__drop_tt_tl
   }
 \ExplSyntaxOff
 \renewcommand{\SourcePage}[1]{\ifinner\else\ifvmode\else\leavevmode\fi\marginpar{\footnotesize\textsf{[p.\,#1]}}\fi\phantomsection\label{srcpage:#1}\ignorespaces}
 \setlength{\emergencystretch}{4em}
 \tolerance=2000
+\setlist[description]{style=unboxed}
+\usepackage{adjustbox}
+\usepackage{xltabular}
+\makeatletter
+\let\drop@tikzcd\tikzcd
+\let\drop@endtikzcd\endtikzcd
+\renewenvironment{tikzcd}{\begin{adjustbox}{max width=\linewidth}\drop@tikzcd}{\drop@endtikzcd\end{adjustbox}}
+\makeatother
+\renewcommand{\TocLine}[3]{\par\noindent\begin{minipage}[t]{\dimexpr\linewidth-3em\relax}\raggedright\ifx\relax#1\relax\else#1\quad\fi#2\end{minipage}\hfill\makebox[2.5em][r]{#3}\par}
+\tolerance=9999
 \begin{document}
 
 % ===== page 1 =====
@@ -180,11 +191,10 @@ perfect field for a frame of torus rank one whose only formal action is the toru
 The closed theorems proving the main statements, by library (letters are those of Section 2), and the deep internal theorems named above:
 
 \medskip
-{\small\noindent
-\begin{tabular}{@{}p{0.30\linewidth}p{0.66\linewidth}@{}}
+{\small\begin{longtable}{@{}>{\hspace{0pt}}p{0.30\linewidth}>{\hspace{0pt}}p{0.66\linewidth}@{}}
 \toprule
 theorem & Lean name \\
-\midrule
+\midrule\endfirsthead
 \multicolumn{2}{@{}p{0.98\linewidth}@{}}{\emph{library} \texttt{Desingularization} (top layer mostly in \texttt{Main.lean} and \texttt{SemistableReductionEveryDiscreteValuationRing.lean})} \\
 strict log resolution (A) & \texttt{strictLogResolutionTheorem} \\
 consequences, base rings (B, C) & \texttt{resolutionTheorem}, \texttt{principalizationTheorem}, \texttt{logResolutionOverQuasiExcellent}, \ldots \\
@@ -206,7 +216,7 @@ characteristic 0 (Section 12) & \texttt{strongResolutionOfSingularitiesCharZeroR
 foliations (Section 13) & \texttt{foliationReductionAnyRank}, \texttt{foliationByCurvesReduction} (\texttt{Foliation}) \\
 weak factorization, restated (Section 11) & \texttt{weakFactorisationPerfect\_holds} (\texttt{WeakFactorisation}) \\
 \bottomrule
-\end{tabular}\par}
+\end{longtable}\par}
 \medskip
 %OPEN:
 
@@ -214,7 +224,7 @@ weak factorization, restated (Section 11) & \texttt{weakFactorisationPerfect\_ho
 %CONT:
 \SourcePage{9}
 \begin{center}
-\begin{tabular}{ll}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{ll}
 \toprule
 deep internal theorem & Lean name (\texttt{Desingularization}; Section 9 unless another section is named)\\
 \midrule
@@ -227,7 +237,7 @@ property (R), F-finite fields & \texttt{hasRelativeResolutionOfEffectiveDimLE},\
 F-finite (ii), (iii) (Section 5) & \texttt{PolynomialFamilyExists}, \texttt{existsStableTranslationChartOverAllGrounds}\\
 mixed characteristic (Section 6) & \texttt{componentLogResolutionMixedChar}\\
 \bottomrule
-\end{tabular}
+\end{tabular}\end{adjustbox}
 \end{center}
 
 \Section{}{How to read this document}
@@ -475,10 +485,10 @@ Log resolution and resolution hold over each ring in Table 1. Moreover (\texttt{
 \end{Printed}
 
 \begin{center}
-\begin{tabular}{lll}
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash\hspace{0pt}}X>{\raggedright\arraybackslash\hspace{0pt}}X>{\raggedright\arraybackslash\hspace{0pt}}X}
 \toprule
 Base $R$ & extra hypothesis & quasi-excellence input used\\
-\midrule
+\midrule\endfirsthead
 any quasi-excellent ring & all residue fields F-finite & finite type over QE is QE\\
 perfect field of char.\ $p$ & --- & perfect fields are QE\\
 field of char.\ $p$ & $[k:k^p]<\infty$ & F-finite fields are QE\\
@@ -489,7 +499,7 @@ complete DVR of char.\ $0$ & residue field F-finite & complete DVRs\\
 $\mathbb{Z}_p$ & --- & complete DVRs\\
 Noetherian F-finite ring of char.\ $p$ (\texttt{Together}) & --- & Kunz-type: F-finite $\Rightarrow$ QE\\
 \bottomrule
-\end{tabular}
+\end{xltabular}
 
 \medskip
 \begin{minipage}{0.85\linewidth}
@@ -618,10 +628,10 @@ The companion statement resolves every \emph{reduced} $X$, separated and of fini
 
 \Paragraph{2.3.1.\ The deep roots.} The top layer rests on the following closed theorems of the project, numbered R1--R17 as in the rest of this document. Each row says in words what the theorem proves and what it rests on; the last column gives the Lean root and the size of its import closure in modules (an upper bound on logical dependence). Three deep theorems recur (Introduction and Section 9): the \emph{relative resolution theorem for frames}, a relative log resolution property, property (R), for normal varieties with a split torus action, an invertible boundary ideal and finitely many formal group actions on the function field (\emph{frames}), proved separately over perfect fields (Section 9, Theorem LR) and over F-finite fields (Section 5); \emph{local monomialization}, Zariski's local uniformization of real valuations in monomial form over a perfect field (Theorem LU, whose proof uses approximate additive group actions, Theorem PF); and the \emph{Hahn-field chart theorem}, local monomialization compatible with finitely many formal group actions over $\kappa((t^{\mathbb{R}}))$ (Theorem SC).
 
-\noindent\begin{tabular}{@{}p{0.08\linewidth}p{0.46\linewidth}p{0.40\linewidth}@{}}
+\begin{longtable}{@{}>{\hspace{0pt}}p{0.08\linewidth}>{\hspace{0pt}}p{0.46\linewidth}>{\hspace{0pt}}p{0.40\linewidth}@{}}
 \toprule
  & what it proves; what it rests on & Lean root (modules)\\
-\midrule
+\midrule\endfirsthead
 R1 & Theorem A without properness. Rests on the local statements of Sections 4--6: Theorem M (Section 5), the mixed-characteristic local theorem (Section 6) and, in residue characteristic $0$, the characteristic-zero algorithm (R6, R7). & \texttt{strictLogResolutionOfFFiniteBoundary} (13,247)\\
 R2 & Theorem D in residue characteristic $p$. Rests on semistable local uniformization (R10), the Knudsen--Mumford--Waterman theorem (R13) and, over the residue field, the relative resolution theorem for frames over a perfect field (Section 8). & \texttt{semistableReduction\allowbreak EtaleLocallyStandardOfResidueCharP} (13,588)\\
 R3 & Theorem D in residue characteristic $0$. Rests on Theorem A, quasi-excellence of schemes of finite type over DVRs of residue characteristic $0$, and R13 (Section 8). & \texttt{semistableReductionResidueCharZero\_of\_\allowbreak strictLogResolution}\\
@@ -640,7 +650,7 @@ R14, R15 & Theorem J(i)--(iii). Rest on all three deep theorems above, over a pe
 R16 & The quasi-excellence package (Section 3): finite type over QE with F-finite residue fields is QE; residue field extensions of finite-type morphisms are finitely generated; F-finiteness passes to finitely generated extensions; $\operatorname{Sing}$ is closed; perfect and F-finite fields, $\mathbb{Z}$, finite-type algebras over complete DVRs of characteristic $0$ with F-finite residue field, DVRs of residue characteristic $0$, and F-finite Noetherian rings are QE. & several theorems \\
 R17 & Theorems K and L. Rest on R1, R16 and the blowup foundations (Section 11). & the \texttt{Together} roots \\
 \bottomrule
-\end{tabular}
+\end{longtable}
 
 \Paragraph{2.3.2.\ The deductions.} \emph{Theorem A.} R1 gives everything except properness, which is added from properness of blowups of Noetherian schemes. R1 reduces, by a Noetherian induction on the image of the non-snc locus, to a relative local statement at points $x\in B$: if $\operatorname{char}\kappa(x)=0$, to log resolution of local rings containing $\mathbb{Q}$, which uses the characteristic-zero algorithm R6, R7; if $\operatorname{char}\kappa(x)=p$, by descent along the completion and F-finiteness, to log resolution of complete local rings in equal and in mixed characteristic ({\scriptsize\texttt{componentLogResolutionEqualChar}}, {\scriptsize\texttt{componentLogResolutionMixedChar}}), ``mixed'' meaning that the function field has characteristic $0$. The gluing and the residue-characteristic-zero case are described in Section 4, the two local mechanisms in Sections 5 and 6; the equal-characteristic one rests on Theorem M.
 
@@ -826,10 +836,10 @@ A ring $R$ of characteristic $p$ is \emph{F-finite} if Frobenius $R \to R$ is a 
 
 \begin{center}
 \small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash\hspace{0pt}}p{0.17\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.27\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.24\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.21\linewidth}@{}}
 \toprule
 Standard theorem & Lean name & Generality proved & Used in \\
-\midrule
+\midrule\endfirsthead
 Blowup exists & \texttt{exists\_isBlowup}\newline\texttt{AlongIdealSheaf} & any scheme, any q.c.\ ideal & everywhere \\
 Blowup is proper & \texttt{blowupProperTheorem} & $X$ locally Noetherian & Section 2, Thm A (added at top), principalization \\
 Charts $A[g/g_i]$ & \texttt{blowupChartsTheorem} & $X$ loc.\ Noetherian; ring iso for any ring & principalization, Sec.~4 \\
@@ -850,7 +860,7 @@ Finite type over complete DVR is QE & \texttt{completeDVR}\newline\texttt{QuasiE
 Cohen structure theorem & \texttt{cohenStructureTheorem},\newline\texttt{...CharZero} & residue field F-finite, or char.\ 0 & Thm B; Secs.~5--6 \\
 F-finite stability & \texttt{Together.FFinite.*} & f.t., quotient, localization, residue field, f.g.\ field ext., completion & throughout \\
 \bottomrule
-\end{tabular}
+\end{longtable}
 \end{center}
 
 \Subsection{3.5.}{Not described here}
@@ -953,7 +963,7 @@ At $x \in B$ the root splits on $\operatorname{char}\kappa(x)$.
 %CONT:
 \SourcePage{35}
 \begin{center}
-\begin{tabular}{p{0.46\linewidth} p{0.46\linewidth}}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{>{\hspace{0pt}}p{0.46\linewidth}>{\hspace{0pt}}p{0.46\linewidth}}
 \toprule
 statement & lemma \\
 \midrule
@@ -961,7 +971,7 @@ $A$ Noetherian local, $A\to\hat{A}$ regular, $\hat{A}$ has LLR with divisors $\R
 $\hat{A}$ complete, F-finite residue field, CLR $\Rightarrow$ LLR with divisors & {\footnotesize\texttt{localLogResolutionOf\allowbreak ComponentLogResolution}} \\
 CLR when $p=0$ in $A$, and CLR for $X$ with $p\neq 0$ on $X$ $\Rightarrow$ CLR for complete $A$ & {\footnotesize\texttt{componentLogResolutionOf\allowbreak EqualAndMixedChar}} \\
 \bottomrule
-\end{tabular}
+\end{tabular}\end{adjustbox}
 \end{center}
 (LLR $=$ local log resolution; ``with divisors'' is the variant of Definition 4.1.2 with a divisor family $D_j$, possibly reducible, kept separate from the closed fibre, and with no Cartier clause, \texttt{LocalLogResolutionWithDivisors}.)
 
@@ -1043,7 +1053,7 @@ The method for Theorem A is the frame method of the perfect-field development (S
 The root is a two-line term; the levels below it are reductions between named statements, each discharged by a closed term (Table 2). In this section $k$ or $\kappa$ denotes an F-finite field of characteristic $p$, i.e.\ $[k:k^p]<\infty$; we write $\operatorname{pdeg} L=\log_p[L:L^p]$ and $\delta=\operatorname{pdeg} k$.
 
 \begin{center}
-\begin{tabular}{l p{6.2cm} l}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l>{\hspace{0pt}}p{6.2cm}l}
 \toprule
  & statement & Lean \\
 \midrule
@@ -1054,7 +1064,7 @@ The root is a two-line term; the levels below it are reductions between named st
 4 & finite-type $Y$ over $k$, Cartier $E$, principal ideals $(d_j)$ snc off $E$ & \begin{tabular}[t]{@{}l@{}}\texttt{has\_log\_resolution\_-}\\ \texttt{over\_f\_finite\_field}\end{tabular} \\
 5 & log resolution by one blowup of integral varieties over $k$ (Thm.~A), and of reduced schemes & \begin{tabular}[t]{@{}l@{}}\texttt{logResolutionOfFiniteFrobenius,}\\ \texttt{reducedResolution-}\\ \texttt{ByOneBlowupOverFFiniteField}\end{tabular} \\
 \bottomrule
-\end{tabular}
+\end{tabular}\end{adjustbox}
 
 \smallskip
 \textsc{Table 2.} The reduction chain. Levels 0--4 are in \texttt{CompleteLocalLogResolution/}; level 5 is in \texttt{LogResolution/FFiniteResolution/}.
@@ -1210,7 +1220,7 @@ The proof of the existence of approximate additive flows is the deepest part of 
 The argument is a descent on the level $j$, from $n$ down to the length of the ground part of the frame. If the datum is not wound, a non-wound unipotent symmetry integrates to an approximate $\mathbb{G}_a$-flow (\texttt{PolyActOfCountable}); if it is wound, either a flow exists or one passes to level $j-1$ (\texttt{PolyActOrNextState}); at the bottom the frame is not wound (\texttt{NotWoundAtEnd}). No hypersurface of maximal contact is needed, only a flow along which to slice. Table 3 summarizes where the classical obstructions are met.
 
 \begin{center}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.6\linewidth}}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.3\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.6\linewidth}}
 \toprule
 classical obstruction & where it is met \\
 \midrule
@@ -1219,7 +1229,7 @@ regular $\neq$ smooth, $p$-bases & log coordinates, log chart rings, absolute Ja
 Artin--Schreier, defect & deck groups as Artin--Schreier towers (\S5.4); potential and root counts in the one-variable step (\S5.3.3); thickness \\
 wild invariant under blowup & no invariant; induction on (dim, codim, rank) \\
 \bottomrule
-\end{tabular}
+\end{tabular}\end{adjustbox}
 
 \textsc{Table 3}. Classical obstructions and the corresponding parts of the proof.
 \end{center}
@@ -1272,7 +1282,7 @@ No regularity of $A$ and no flatness of $X$ over $A$ is assumed; $A$ may have ch
 %CONT:
 \SourcePage{49}
 \begin{center}
-\begin{tabular}{@{}p{0.04\linewidth}p{0.5\linewidth}p{0.38\linewidth}@{}}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}>{\hspace{0pt}}p{0.04\linewidth}>{\hspace{0pt}}p{0.5\linewidth}>{\hspace{0pt}}p{0.38\linewidth}@{}}
 \toprule
  & statement & Lean \\
 \midrule
@@ -1284,7 +1294,7 @@ No regularity of $A$ and no flatness of $X$ over $A$ is assumed; $A$ may have ch
 5 & relative statement $\mathrm{P}_m$ for $m$ divisors, by induction on $m$ (\S6.2) & \texttt{existsPrincipalLogResolutionExtendingFaithful\_of\_realizable} \\
 6 & base case $\mathrm{P}_0$: patching on the norm sphere over a Frobenius-lift base (\S6.3) & \texttt{fiberSaturatedFrameResolution\_of\_toricAdicCharts} \\
 \bottomrule
-\end{tabular}
+\end{tabular}\end{adjustbox}
 
 \smallskip
 \textsc{Table} 4. The reduction chain (all in \texttt{.../MixedCharLogResolution/}; level 6 is assembled there from \texttt{ResolutionOverIntegers/CohenRings/}).
@@ -1400,7 +1410,7 @@ the Taylor translations of Section 5 rescaled by $T$ in the $\theta$-directions;
 %CONT: 
 \SourcePage{54}
 \begin{center}
-\begin{tabular}{p{0.34\linewidth}p{0.56\linewidth}}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{>{\hspace{0pt}}p{0.34\linewidth}>{\hspace{0pt}}p{0.56\linewidth}}
 \toprule
 Section 5 (char.\ $p$, over F-finite $k$) & Section 6 (over $\Lambda = O[[t]]$) \\
 \midrule
@@ -1413,7 +1423,7 @@ induction on (dimension, codimension, rank) & none over $\Lambda$; (R) over $\ka
 local uniformization & local charts by zooming order reduction on radius-torsor towers \\
 Jacobian ideal via dual derivations & Jacobian with a $p$-derivation row ($\delta F = (F^{\varphi}(x^p) - F^p)/p$) \\
 \bottomrule
-\end{tabular}
+\end{tabular}\end{adjustbox}
 
 \smallskip
 \textsc{Table} 5. Transport of the Section 5 objects.
@@ -1501,7 +1511,7 @@ Thus, up to henselization, $K$ is a one-variable extension $l(T)$ that adds neit
 
 \begin{center}
 {\footnotesize
-\begin{tabular}{@{}l p{0.62\linewidth}@{}}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}l>{\hspace{0pt}}p{0.62\linewidth}@{}}
 \toprule
 Lean Prop & content\\
 \midrule
@@ -1510,7 +1520,7 @@ Lean Prop & content\\
 \texttt{TowerLocalUniformization n} & every $K$ of positive corank with $\operatorname{trdeg} K\le n$ has a terminal pair\\
 \texttt{SemistableModelExists} & \emph{one-variable step:} if $(l,T)$ is terminal for $K$ and local uniformization holds above every $l'$ with $\operatorname{trdeg} l'=\operatorname{trdeg} l$, then it holds above $K$\\
 \bottomrule
-\end{tabular}
+\end{tabular}\end{adjustbox}
 }
 
 \smallskip
@@ -1752,7 +1762,7 @@ an implication ``local uniformization $\to$ KMW $\to$ semistable reduction'' app
 
 \begin{center}
 \small
-\begin{tabular}{@{}l p{4.6cm} p{5.2cm} p{2.9cm}@{}}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}l>{\hspace{0pt}}p{4.6cm}>{\hspace{0pt}}p{5.2cm}>{\hspace{0pt}}p{2.9cm}@{}}
 \toprule
  & Lean Prop & content & uses \\
 \midrule
@@ -1765,7 +1775,7 @@ S5 & \texttt{ExistsSemistableBlowupForm} & S4 then S2, defined over a form & S2,
 S6 & \texttt{SemistableBlowupWithLogCharts}\newline\texttt{Descends} & descent from level $E_0$ to a level finite over $F$; semistable log charts & S5 \\
 S7 & \texttt{SemistableReductionOf}\newline\texttt{SemistableBlowupWithLogCharts} & back to schemes over $O'$: components, finite normalization, blowup, \'etale-local standard form & S1, S6 \\
 \bottomrule
-\end{tabular}
+\end{tabular}\end{adjustbox}
 
 \medskip
 \begin{minipage}{0.85\linewidth}
@@ -1986,10 +1996,10 @@ Table 8 gives the decomposition. Every hypothesis on it is discharged by a close
 
 \begin{center}
 \small
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.6cm} >{\raggedright\arraybackslash}p{6.6cm} >{\raggedright\arraybackslash}p{7.2cm}}
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.6cm}>{\raggedright\arraybackslash\hspace{0pt}}p{6.6cm}>{\raggedright\arraybackslash\hspace{0pt}}p{7.2cm}}
 \toprule
  & statement & Lean (namespace prefixes dropped) \\
-\midrule
+\midrule\endfirsthead
 P & Theorem A $\Leftarrow$ (R) for all $n$ $+$ toric resolution & \texttt{existsPrincipalization\_of\_\allowbreak hasRatioRegionExtension} \\
 P1 & one normalized blowup of the normalization: regular, $\mathcal{I}$ principal and snc; then one honest blowup & \texttt{existsNormalizedBlowupRegularSnc\_\allowbreak of\_localRefinement}, \texttt{exists\_blowup\_le\_of\_\allowbreak normalizedBlowup\_isRegular} \\
 L & Theorem D $\Leftarrow$ Thm.\ E $+$ Thm.\ B & \texttt{localRefinementUpToDim\_of\_\allowbreak existsStableChart} \\
@@ -2003,7 +2013,7 @@ U2 & Thm.\ C: descent on levels, 13 inputs & \texttt{hasPolynomialFamilyOfNotAbh
 S & Thm.\ E $\Leftarrow$ towers with radius bound $+$ corank induction & \texttt{existsStableChart\_of\_\allowbreak existsTowerWithRadiusBound} \\
 S1 & towers with radius bound $\Leftarrow$ equivariant flow letters & \texttt{existsTowerWithRadiusBound\_of\_\allowbreak existsEquivariantFlowLetter} \\
 \bottomrule
-\end{tabular}
+\end{longtable}
 
 \smallskip
 \textsc{Table} 8. Decomposition below the roots. The embedded-resolution root reuses U and L (\S9.3.5).
@@ -2066,7 +2076,7 @@ The two developments implement the \emph{same method}: frames and their chains o
 %CONT:
 \SourcePage{79}
 \begin{center}
-\begin{tabular}{p{1.6in}p{2.2in}p{2.3in}}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{>{\hspace{0pt}}p{1.6in}>{\hspace{0pt}}p{2.2in}>{\hspace{0pt}}p{2.3in}}
 \toprule
  & Section 5 & this section\\
 \midrule
@@ -2077,7 +2087,7 @@ ground field in LU & moves (thick ground changes) & fixed (separating transcende
 deep theorems & thick LU, flows over F-finite grounds, a sharp-henselization variant of SC & Thms.\ B, C, E\\
 boundary & $D$ given, iso over snc points & ideal $\mathcal{I}$ (principalization) or $\operatorname{Sing} Z$\\
 \bottomrule
-\end{tabular}
+\end{tabular}\end{adjustbox}
 \end{center}
 
 \noindent\textit{Shared modules.} The union of the three roots here reaches 5,994 modules, and the Section 5 root \texttt{logResolutionOfFiniteFrobenius} reaches 5,900. They share 445: generic libraries (\texttt{CompleteValuedFields} 108, \texttt{HahnEmbedding} 83, \texttt{BoundedPowerSeries} 35, \ldots), the definitional layer (\texttt{NormalizedBlowupModels/ToricLogRegularity.lean}, 39 \texttt{LogResolution} basics including the definition of (R)), and the patching machine \texttt{CubePatching}. Nothing of the induction, of local monomialization or of the stable charts is shared: Section 5 has its own \texttt{FFiniteResolution}, \texttt{StableChartRefinement}, \texttt{ThickLocalUniformization}, \ldots. \texttt{SemistableReduction/LevelModels} contains a further partial copy of the stable-chart notions (\texttt{ParameterFamily}, \texttt{ChartTower}) and a separate implementation of the patching theorem and the triple induction, for frames over a valued field (Section 8).
@@ -2151,7 +2161,7 @@ So invariance means: $J$ is fixed by every self-correspondence of the singular g
 
 \begin{center}
 \small
-\begin{tabular}{@{}p{0.36\linewidth}p{0.58\linewidth}@{}}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}>{\hspace{0pt}}p{0.36\linewidth}>{\hspace{0pt}}p{0.58\linewidth}@{}}
 \toprule
 step & content (each arrow is a proved implication, applied)\\
 \midrule
@@ -2160,7 +2170,7 @@ step & content (each arrow is a proved implication, applied)\\
 \texttt{ingredients\_proved} & the 38 named ingredients (formal tubes, groupoid smoothness, Rees algebras, groupoid quotient, equivariant resolution, flat descent)\\
 \texttt{JetTubes.chart\_property\_for\_all} & the chart property for every jet setup\\
 \bottomrule
-\end{tabular}
+\end{tabular}\end{adjustbox}
 
 \textsc{Table} 9. The chain for Theorem A.
 \end{center}
@@ -2201,7 +2211,7 @@ Theorem B is \texttt{functorialResolutionOverInt\_of\_sncPrincipalization} (\tex
 
 \begin{center}
 \small
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.15\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.42\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.33\linewidth}}
 \toprule
 case & mechanism & Lean\\
 \midrule
@@ -2211,7 +2221,7 @@ vertical part & Theorem A over $k=\mathbb{F}_p$ applied to the vertical part, it
 flat part & \'etale \emph{node charts} of $X$ by \emph{embedded setups} over $\mathbb{Z}_{(p)}$; on each, a functorial \emph{regularizing blowup}; pairwise invariance on overlaps, descent & \texttt{flatPart\_of\_chartPairs}, \texttt{NodeChartCover}\\
 gluing & centre $J_f\cdot J_v$; \'etale-invariance $\Rightarrow$ smooth-invariance via common \'etale coordinates and slices & \texttt{canonicalCenters\_of\_flatPart}, \texttt{local\_invariant\_of\_etale\_invariant}\\
 \bottomrule
-\end{tabular}
+\end{tabular}\end{adjustbox}
 
 \normalsize
 \textsc{Table} 10. Local canonicity over $\mathbb{Z}$.
@@ -2278,10 +2288,10 @@ The two roots have \emph{separate} assemblies, which share the cobordism and cha
 
 \begin{center}
 \small
-\begin{tabular}{l p{0.42\linewidth} p{0.36\linewidth}}
+\begin{longtable}{l>{\hspace{0pt}}p{0.42\linewidth}>{\hspace{0pt}}p{0.36\linewidth}}
 \toprule
  & statement & Lean (prefixes dropped) \\
-\midrule
+\midrule\endfirsthead
 W & Thm.\ A $\Leftarrow$ toric WF (T) $+$ 14 inputs & \texttt{weak\_factorization\_of\_toric\_of} (\texttt{Assembly/FromToricCase}) \\
 W$_\partial$ & with boundary $\Leftarrow$ boundary chambers $+$ chamber resolutions $+$ wall join & \texttt{chains\_exist\_of\_chambers\_walls}, \texttt{spaces\_to\_schemes} \\
 C & chamber chain from $\mathrm{Bl}_{\mathcal{I}}Y$ to $Y$ $\Leftarrow$ cobordism field, cobordism, links & \texttt{chamberFactorization\_of\_cobordism}, \texttt{exists\_chamber\_chain} \\
@@ -2292,7 +2302,7 @@ X & each wall is crossed by a zigzag of regular models & \texttt{zigzag\_across\
 T & toric weak factorization for regular fans & \texttt{Fans.toric\_weak\_factorization} \\
 S & models $\to$ schemes & \texttt{SchemeModels.spaces\_to\_schemes}, \texttt{scheme\_realization\_of\_spaces} \\
 \bottomrule
-\end{tabular}
+\end{longtable}
 
 \medskip
 \textsc{Table 11.} Decomposition of the two weak-factorization roots. Every hypothesis on these arrows is discharged by a closed theorem of the project.
@@ -2455,10 +2465,10 @@ The working object is a \textit{marked triple} $T = (k, X, \mathcal{I}, m, E)$; 
 
 \Subsubsection{12.2.2}{Three rules and the dimension recursion}
 The algorithm is a total function on all marked triples (empty sequence on invalid input) assembled from three rules (\texttt{kollarRules}); \texttt{DimRecursion.lean} ties them together level by level, so that termination is structural: at level $n$,
-\begin{gather*}
+\begingroup\fontsize{10.5}{13.6}\selectfont\begin{gather*}
 \text{general reduction} \longrightarrow \text{max-order reduction} \longrightarrow \text{boundary-divisor reduction} \longrightarrow \text{general reduction}\\
 \text{at level } n - 1.
-\end{gather*}
+\end{gather*}\endgroup
 (The Lean field names are swapped relative to this description: \texttt{orderRed} is the max-order rule \texttt{MaxContactBody.body} and \texttt{maxOrderRed} is the general rule \texttt{orderRedAlg}.) Principalization of $(X, \mathcal{I}, E)$ is the general rule at $(\mathcal{I}, 1, E)$ at level $\dim X$.
 
 \textit{Max-order case} ($\operatorname{ord} \mathcal{I} \leq m$ everywhere; \texttt{MaxContactBody.bodyMain}). (1) Drop empty boundary entries, replace $(\mathcal{I}, m)$ by $(\mathcal{W}, \mu)$. (2) Choose (by the choice operator) a finite affine cover such that on each piece either $\operatorname{cosupp}(\mathcal{W}, \mu)$ is absent, or there is an \'etale chart $U \to \mathbb{A}^n_k$ whose $j$-th coordinate lies in $\mathcal{D}^{\mu-1}\mathcal{W}$; its zero set is the local hypersurface of maximal contact. Pass to the disjoint union $S$ of the pieces with the glued hypersurface $H$. (3) On $S$, for $j = 1, \dots, |E|$ call the boundary-divisor rule for the $j$-th old divisor (re-tuning the current controlled transform before each call); this separates cosupp from the old boundary. (4) Call the boundary-divisor rule once
@@ -2512,7 +2522,7 @@ For this to be a blowup sequence, $F_i$ must be clopen in $Y_i$: that is the \te
 
 \begin{center}
 \small
-\begin{tabular}{ll}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{ll}
 \toprule
 \texttt{ResolutionCharZero} (namespace \texttt{Hironaka}) & \texttt{HironakaResolution} (namespace \texttt{Desingularization....}) \\
 \midrule
@@ -2520,11 +2530,11 @@ For this to be a blowup sequence, $F_i$ must be clopen in $Y_i$: that is the \te
 \texttt{kollarPrincipalization} & \texttt{principalizationWithRadicalCenters} \\
 \texttt{AlgorithmRules}, \texttt{IsDBalanced} & \texttt{PrincipalizationRules}, \texttt{IsDerivBalanced} \\
 \texttt{BlowupSeq}, \texttt{IsPullbackSeq} & \texttt{SequenceOfBlowups}, \texttt{IsPullbackBlowupSequence} \\
-frozen components, \texttt{ExtractionIsolates} & discarded/detached components, \texttt{\ldots DiscardedLocusIsOpen} \\
+frozen components, \texttt{ExtractionIsolates} & discarded/\allowbreak{}detached components, \texttt{\ldots DiscardedLocusIsOpen} \\
 \texttt{twoEmbeddingsComparable} & \texttt{closedEmbeddingsRelatedByAutomorphism} \\
 \texttt{Resolution/GlobalFromAffineRelDim} & \texttt{StrongResolution/GlobalResolutionFromAffine} \\
 \bottomrule
-\end{tabular}
+\end{tabular}\end{adjustbox}
 
 \normalsize
 \textsc{Table 12.} Corresponding names.
@@ -2615,7 +2625,7 @@ Let $X$ be proper over $k$ and $Z\subsetneq X$ closed, $U=X\smallsetminus Z$. A 
 All of the following are proved in \texttt{Theorems/AllRanksStrong.lean} and \texttt{AllRanksSnc.lean}; each comes in the three forms ($Z$ given, $Z = \operatorname{Sing} F$, $Z = \operatorname{Bad} F$).
 
 \noindent
-\begin{tabular}{@{}p{0.27\linewidth}p{0.66\linewidth}@{}}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}>{\hspace{0pt}}p{0.27\linewidth}>{\hspace{0pt}}p{0.66\linewidth}@{}}
 \toprule
 Lean name (suffix) & What it adds to Definition 13.2.1 \\
 \midrule
@@ -2625,7 +2635,7 @@ Lean name (suffix) & What it adds to Definition 13.2.1 \\
 \texttt{\dots GoodAtClosedPoints} & hypothesis of Theorem A only at closed points off $Z$ (reduced to the main theorem by \texttt{goodAtClosedPointsImpliesGoodOffZ}). \\
 \texttt{boundaryBranches-}\newline\texttt{NoSelfCrossing}, \texttt{\dots OnScheme},\newline\texttt{boundaryLociSaturated} & standalone lemmas, no foliation: for $B$ smooth with snc $x$ and $G$-stable ideals $x_jB$, two branches of $V(x_j)$, $V(x_{j'})$ through one closed point with the same image in $\operatorname{Spec} B^G$ (resp.\ $W$) coincide and $j = j'$; and points with the same image in $W$ lie on the same $V(x_j)$. So the boundary of $W$ has no self-crossing branches. \\
 \bottomrule
-\end{tabular}
+\end{tabular}\end{adjustbox}
 
 \noindent The strongest, \texttt{foliationReductionAnyRankEtaleOverlaps}, is assembled separately (\texttt{ResolutionWithOverlapClause.lean}); the others also follow from it by forgetting clauses (\texttt{AnyRankReductionOverlaps.lean}).
 
@@ -2718,7 +2728,7 @@ The invariant is $(n, \rho)$, decreasing to $(n-1, \rho-1)$ at each slicing. The
 
 \begin{center}
 \small
-\begin{tabular}{lll}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lll}
 \toprule
 File in \texttt{Theorems/} & content & proved by \\
 \midrule
@@ -2728,7 +2738,7 @@ File in \texttt{Theorems/} & content & proved by \\
 \texttt{LocalReduction} (+\texttt{Conditional}) & rational charts etc. & induction on $(n,\rho)$ \\
 \texttt{FoliationsByCurves} (+\texttt{Conditional}) & Thms D--F & \texttt{Curves/} \\
 \bottomrule
-\end{tabular}
+\end{tabular}\end{adjustbox}
 \end{center}
 
 \noindent Every theorem in \texttt{Foliation/Theorems/} is a closed term without arguments, and the implications stated along the way are applied to proved hypotheses: \texttt{LocalReductionConditional.lean} to \texttt{isFreeStronglyGoodAt\_NewChartForAllFields\_holds}; \texttt{FoliationsByCurvesConditional.lean} to \texttt{vgDataAtStableUnderUnitMultiples} and \texttt{veryGoodCentreClaim\_holds} (for \texttt{KummerVeryGoodDataUnderUnitMultiples}, \texttt{VeryGoodCentreClaim}); \texttt{Statement/EquivariantResolutionHypothesis.lean} only \emph{defines} \texttt{EquivariantResolutionExists} (and the implication \texttt{FoliationByCurvesReductionOfEquivariantResolution}), and both chains use the theorem \texttt{EquivariantResolution.equivariantResolutionExists}; of the propositions in \texttt{CodimOne/ExternalFacts/CitedStatements.lean}, the only one occurring as a hypothesis on the chain, \texttt{AlgebraicPowerSeriesIsHenselization}, is proved. From outside the library the proofs use \texttt{ResolutionCharZero} (Section 12: \texttt{Hironaka.weakResolutionOfSingularitiesCharZero\_holds} and the resolution rule $R$) and infrastructure from \texttt{Desingularization}. The any-rank chain reaches 4,159 modules; the foliations-by-curves chain reaches 2,232 and imports neither \texttt{AllRanks} nor \texttt{CodimOne}.

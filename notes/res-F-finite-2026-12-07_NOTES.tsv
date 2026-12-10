@@ -2,13 +2,16 @@ page	kind	place	what	why
 1	layout	foot of page	Date: 6 December 2026. Revised 7 December 2026. / This is Part 2b of a series of papers. … see Appendix A.	Unnumbered front-matter footnote; date put in \DocDate after the title, the sentence as a \footnote on the title.
 1	layout	abstract and contents	PFF, SCF, LUF in the text layer	Typeset with subscript F as on the image: $\mathrm{PF}_F$, $\mathrm{SC}_F$, $\mathrm{LU}_F$.
 1	misprint	abstract, last paragraph	Part II	Kept as printed, although the contents and the rest of the abstract write "Part 2".
-2	layout	table of contents, last line	References 116 (no number)	Written as \TocLine with empty first argument.
+2	layout	table of contents, entry 13	the title "Corank zero, the normalized ground change, and the reduction of transcendence degree" is printed over two lines, with "degree" indented on the second line	written as a single \TocLine; the line break is not kept
+2	layout	first paragraph of "Some ingredients"	"adjoin-root" is hyphenated at a line break	written as "adjoin-root", keeping the hyphen as part of the compound word
 3	layout	top of page	run-in bold heading "1.1. Main results."	transcribed as \Subsection{1.1.}{Main results.} followed by the paragraph text
 3	layout	Theorems 1.1–1.4	statement bodies printed in italic	added \itshape inside the Printed environment, with \textup for upright labels and parentheses
 4	layout	Section 1.2 heading	run-in bold "1.2. The inputs." followed by text on the same line	set as \Subsection{1.2.}{The inputs.} with the number and title as printed; the run-in layout is not kept
 4	doubt	Theorem 1.6, condition on $c_{\ell(a)}$	$c_{\ell(a)} < t\,\gamma$ (spacing between $t$ and $\gamma$)	the image shows a gap between t and γ; read as the product $t\gamma$
 5	layout	headings 1.3, 1.4, 1.5	run-in bold numbered headings "1.3. Relation to Parts 1a and 1b." etc.	transcribed as \Paragraph{...} with the number, matching run-in style
-6	layout	paragraphs 2–4 of the page	run-in italic headings "Charts exist only at thick valuations.", "Frames return.", "Moving grounds in local uniformization."	set with \Paragraph{...} as the conventions require for run-in italic headings
+6	layout	first paragraph, "Étale log charts of [1a] are replaced by"	the line breaks after "replaced by" and "log chart rings, ..." starts a new line without indentation	treated as a stray line break within one paragraph; text run on continuously
+6	doubt	first paragraph, opening sentence "Absolute p-basis coordinates treat both cases."	appears upright, unlike the italic run-in leads "Charts exist only at thick valuations.", "Frames return." and "Moving grounds in local uniformization."	transcribed as ordinary text, not as a \Paragraph heading
+6	misprint	first paragraph vs. "Frames return." paragraph	$\mathbf{F}_p$ (bold) in "$\mathbf{F}_p(\tau)$" and "$\mathbf{F}_p$-algebra", but $\mathbb{F}_p$ (blackboard) in "$\Omega_{X/\mathbb{F}_p}$" and "$\mathbb{F}_p$-flow"	inconsistent notation kept as printed
 7	layout	1.6 and 1.7	numbered bold run-in headings "1.6. Structure of the paper." and "1.7. Conventions."	written as \Paragraph{...} with the number inside, since they are run-in, not displayed headings
 8	layout	top of page, before Section 2	Part 1. Frames over F-finite fields and log resolution (with "Part 1." in roman and the title in bold)	no convention for part headings; written as a plain unnumbered line with \textbf
 8	layout	Lemma 2.2 statement	italic statement text	Printed environment does not italicize; italics reproduced with \textit
