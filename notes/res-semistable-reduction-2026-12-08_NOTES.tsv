@@ -1,0 +1,88 @@
+page	kind	place	what	why
+1	layout	foot of page	Date: December 8, 2026. / Part 3 of a series on resolution of singularities.	Printed as an unmarked first-page footnote; placed in \DocDate in the title block.
+1	layout	Contents heading	CONTENTS	Unnumbered heading rendered as \Section{}{Contents}.
+2	doubt	Theorem A and Theorem B, the coherent ideal and the blowup subscript	a (ideal; Bl_a)	The image does not clearly distinguish italic a from fraktur a; transcribed as \mathfrak{a}, matching the fraktur \mathfrak{m} used for the maximal ideal.
+2	layout	Theorem A and Theorem B bodies	italic statement text	Added \itshape inside Printed to reproduce the italic theorem bodies.
+2	layout	line 1	base-/changed at a line break	The text layer gives "basechanged", so the hyphen was treated as a line-break hyphen and the word written as "basechanged".
+2	layout	section 1.1 heading	run-in bold numbered heading "1.1. Relation to semistable reduction."	Transcribed as \Subsection{1.1.}{Relation to semistable reduction.}, followed by the paragraph text.
+3	layout	heading 1.2	run-in bold heading "1.2. The argument and its inputs." followed by text on the same line	set as \Subsection{1.2}{The argument and its inputs}, consistent with the numbered subsection 1.1 on the previous page
+5	layout	Subsection 2.1	run-in bold heading "2.1. Monomial charts and finite data." followed by text on the same line	transcribed as \Subsection{2.1.}{Monomial charts and finite data.} with the following text as a new paragraph
+5	layout	Theorem 2.1	statement body printed in italics	reproduced with \itshape inside the Printed environment
+7	layout	Section 2.2 heading	run-in bold heading "2.2. Terminal presentations and the induction."	Rendered as \Subsection{2.2.}{Terminal presentations and the induction.} followed by the paragraph text
+8	layout	heading "2.3. Mixed characteristic."	run-in bold subsection heading followed by text on the same line	rendered with \Subsection{2.3.}{Mixed characteristic.}, number and title as printed with their periods; the text follows as a new paragraph
+9	layout	Section 3 heading	3. Finiteness of normalization over the valuation ring (small caps)	Number written as printed "3." in \Section; small caps not reproduced.
+10	layout	heading 3.1	run-in bold numbered heading "3.1. The local rings above a Gauss valuation."	transcribed as \Subsection{3.1.}{...} since it is a numbered subsection heading; printed run-in with the following text
+11	layout	headings 3.2 and 3.3	run-in bold headings "3.2. Finite integral span above the Gauss valuation." and "3.3. Returning to the polynomial ring."	written as \Subsection with the printed number; the following text starts a new paragraph instead of running in
+13	layout	start of page, heading 3.4	3.4. The affine ring and the two kinds of denominator.	Run-in bold numbered heading; written as \Paragraph with the number included.
+15	layout	5.1 heading	bold run-in heading "5.1. Log coordinates and presentation chains."	numbered subsection printed run-in; transcribed with \Paragraph including its number
+16	layout	5.2 heading	run-in bold heading "5.2. The tube, levels of norms and the codimension bound." followed by text on the same line	set with \Subsection{5.2.}{...}, so the following text begins on a new line rather than run in
+17	layout	heading 5.3	run-in bold heading "5.3. Bounds and cubes." printed in the paragraph	transcribed as \Subsection{5.3.}{Bounds and cubes.} with the number and title as printed
+19	layout	§6.1 heading	run-in bold heading "6.1. From a pointwise chart to a class." followed by text	set as \Subsection{6.1.}{From a pointwise chart to a class.} with the number and period as printed
+19	layout	Proposition 6.1, Lemma 6.2	statement bodies printed in italic	\itshape inside the Printed environment
+19	doubt	§6.1, first sentence	$\phi$	the text layer gives ϕ; the image does not clearly distinguish \phi from \varphi, and \phi is used
+20	layout	Section 6.2 heading	6.2. The full-field Gauss valuation. (run-in bold heading with number)	Written as \Subsection{6.2.}{The full-field Gauss valuation.} with the number and title as printed, followed by the paragraph text.
+20	layout	Lemma 6.3	statement printed in italics	Statement body wrapped in \emph{...} inside the Printed environment to keep the printed italic shape.
+21	layout	"Invariant coordinates and monomial denominators." and "The first Gauss variable."	run-in headings printed in the body font without bold or italic, starting unindented lines	kept as plain text in unindented paragraphs (\noindent) rather than \Paragraph, since the page prints no heading font
+21	doubt	"in the enlarged centre" paragraph and following	script letter C for the chart	read as $\mathscr{C}$ (mathrsfs script), matching the page's script glyph; previous page's text layer shows plain C
+21	misprint	"Fix a radius $\mu = 2^{-b}$, $b > 0$"	the letter $b$ for the exponent	$b$ is already the monomial in $O'$ clearing the affine generators; kept as printed
+21	misprint	"$h_0(h_0^d b)h_0^d(f_0/\prod x_i)\prod_{i\neq\ell} x_i$"	index $i$ in $f_0/\prod x_i$	elsewhere the product is written $f_0/\prod x_\ell$; kept as printed
+22	layout	line beginning "Refinement over the Gauss field."	unindented run-in phrase "Refinement over the Gauss field." with no visible bold or italic	read as a run-in heading (like "The first Gauss variable." on the previous page) and set with \Paragraph
+23	layout	"The bound on the cube." (lower middle of page)	a run-in phrase at the start of an unindented paragraph, set in the same upright font as the body text	Not a bold or italic heading, so no \Paragraph; transcribed as ordinary text in an unindented paragraph (\noindent).
+24	layout	"Descent from a fixed slice." (middle of page)	run-in heading starting a line, typeset like body text without indentation	transcribed as \Paragraph{Descent from a fixed slice.}, matching the run-in heading "The bound on the cube." on the previous page
+25	layout	top of page	run-in bold heading "6.3. A Gauss representative with proper support."	numbered run-in heading written as \Subsection{6.3.}{...}; the following text starts its paragraph
+25	layout	paragraph "The transverse locus on the generic fibre."	unindented run-in heading	written as \Paragraph{...}
+26	layout	line 7, "Conormal minors and horizontal dilatation."	an unindented line starting with this phrase, in the same roman type as the text and not bold or italic	Transcribed as an ordinary unindented paragraph (\noindent), not as a \Paragraph heading. The page's first line, the continuation from the previous page, is also unindented and has \noindent.
+27	layout	paragraph beginning "Descent to the original frame."	an unindented paragraph whose opening words are in roman type, not bold or italic	Kept as a plain \noindent paragraph rather than a \Paragraph heading.
+27	layout	heading "6.4. Fixed-radius refinement for a cube."	a numbered run-in bold heading	Transcribed with \Paragraph, the number included in the heading text.
+27	doubt	first paragraph, $\varpi^{s_0}\overline{\mathfrak{a}^{d}}$	an overline over $\mathfrak{a}$ with exponent $d$	The extent of the overline (over $\mathfrak{a}$ only, or over $\mathfrak{a}^d$) is not clear from the image; read as the closure of $\mathfrak{a}^d$.
+28	doubt	statement, "old log-radii in B"	a script capital B	read as \mathcal{B}, the closed box introduced on the previous page
+29	misprint	Section 7, paragraph after the list	positive-residue- characteristic	stray space after the hyphen kept as printed
+29	doubt	end of the proof at top of page	belong to $Q$	the letter is an italic Q in the image, not clearly blackboard bold; kept as $Q$
+29	layout	Section 7 heading	7. Relative extension and one toroidal centre (small capitals)	written as \Section{7.}{...} in normal case
+31	layout	heading 7.2	run-in bold numbered heading "7.2. Compatible finite families and interpolation."	set as \Subsection{7.2.}{...} with the text following as a new paragraph
+31	layout	Lemma 7.3 statement	statement printed in italics	wrapped the statement text in \emph{...}
+33	doubt	top of page (%CONT) and bottom (%OPEN)	argument continuing from previous page without visible proof heading	The page and its neighbours read as the body of a proof (inductive successor step, "This proves the finite-family assertion"); assumed a proof environment is open throughout, though its opening is not visible here.
+34	layout	heading 7.3	run-in bold heading "7.3. Filling near one level class." followed by text on the same line	transcribed as \Subsection{7.3}{Filling near one level class} with the following text as a new paragraph
+35	layout	heading 7.4	run-in bold heading "7.4. Crossing one wall." followed by text on the same line	rendered with \Subsection{7.4.}{Crossing one wall.} followed by the paragraph text
+35	doubt	Lemma 7.4, statement	$H = Jab$	printed without subscript as "Jab"; may be intended as $J_{ab}$, kept as printed
+36	layout	7.5 heading	run-in bold "7.5. Covers of the cube and the induction on walls."	numbered subsection printed run-in; written as \Subsection{7.5.}{...} with the text following
+38	layout	start of page	paragraph continuing the argument after the display $D = n+j+1$ on the previous page, with no visible proof heading or end mark	treated as running text with no environment open
+39	layout	end of first paragraph	"These arguments close the three strong inductions and prove Theorem 7.1." with no end-of-proof mark visible in the page image	Taken as the end of the proof of Theorem 7.1 that began on an earlier page, and closed with \end{proof}.
+41	layout	section 8.1 heading	run-in bold heading "8.1. A direct argument for unimodularity."	rendered as \Subsection{8.1.}{A direct argument for unimodularity.} with number and punctuation as printed
+43	misprint	first paragraph, third sentence	In either level order the partial-sum vectors increasingly.	verb missing (e.g. "increase"); kept as printed
+43	layout	top of page and before Section 9	argument continuing from the previous page, ending "Induction on I terminates at one."	no proof-end mark is printed on this page, so no environment is taken as open at the start or closed before the heading
+43	doubt	Section 9, first line	Bl^ν_{I_i}	subscript read as calligraphic \mathcal{I}_i, consistent with the calligraphic \mathcal{K}_{1,i} later in the paragraph
+44	layout	9.1 heading	run-in bold heading "9.1. The cones of the vertical strata."	transcribed as \Subsection with the number and title as printed, including the trailing periods
+45	layout	9.2 and 9.3 headings	run-in bold numbered headings "9.2. The ramified level and the ideal." and "9.3. The normalized ratio charts."	transcribed as \Subsection{9.2.}{...} and \Subsection{9.3.}{...} with the number as printed; the following text therefore starts on a new line instead of running in
+46	misprint	paragraph after the display H_tau, second sentence	"and the same ordinary and residue parameters includes étale into it"	"includes" is probably meant as "include" (or "includes ... étale"); kept as printed
+47	layout	heading 9.4	run-in bold heading "9.4. Comparison over V."	numbered run-in subsection heading written as \Subsection{9.4}{Comparison over $V$}
+47	doubt	paragraph after (9.4), R' = (H_\tau)_{q'}	subscript prime ideal	read as fraktur $\mathfrak{q}'$, matching the centre q' named on the previous page
+48	layout	§10.1 and §10.2 headings	run-in bold numbered subsection headings "10.1. A single ideal before descent." and "10.2. Finite data and the uniformizer."	written as \Subsection{10.1.}{...} and \Subsection{10.2.}{...}, with the text that follows on the same line in the source continuing after the heading
+50	layout	10.3 heading	run-in bold heading "10.3. Recovering the selected DVR." followed by text on the same line	transcribed as \Subsection{10.3.}{Recovering the selected DVR.} with the following text after it
+50	doubt	display at top	$A_V\cap K_D$	previous page has $\tilde A_V$; the image shows no tilde here, so transcribed as printed
+51	layout	11.1 heading	11.1. An ideal on a component.	Run-in bold numbered heading written as \Paragraph with its number and title.
+51	layout	Lemma 11.1 statement	italic statement	Italic shape of the printed statement kept with \itshape inside Printed.
+52	layout	whole page	ideals $b$, $e$, $a$, $c_i$, $q_j$ appear in italic type while $\mathfrak{p}$, $\mathfrak{q}$ in Lemma 11.2 are Fraktur	transcribed each with the typeface that appears on the page image
+52	layout	Lemma 11.2	statement printed in italics	wrapped the statement in \textit{...} inside the Printed environment
+54	layout	headings 12.1 and 12.2	run-in bold numbered subsection headings "12.1. Log resolution and a common Kummer index." and "12.2. A normalized affine Kummer chart."	transcribed with \Subsection{12.1.}{...} and \Subsection{12.2.}{...}, keeping the printed numbers with their periods; the run-in style is not reproduced
+56	layout	line beginning "Reducedness and normalization."	a line starting flush left with "Reducedness and normalization." in upright type, not bold	it does not read as a run-in heading, so it is set as a new unindented paragraph rather than \Paragraph
+57	layout	top of page	paragraph continuing from page 56 with no visible end-of-proof mark	treated as running text with no environment open at the start of the page
+57	layout	heading 12.3	run-in bold numbered heading "12.3. Gauss normalization in characteristic zero."	written as \Subsection with the number and title as printed, the paragraph text following it
+58	layout	12.4 heading	run-in bold heading "12.4. From the discrete toric charts to the valued model." followed by text on the same line	set as \Subsection{12.4}{...} with the following text as a new paragraph
+59	layout	13.1 heading	13.1. Realizing all the places.	Numbered run-in bold subsection heading rendered with \Paragraph including the number.
+60	layout	Lemma 13.3, statement	the word "any" in "At any level" is set upright inside the italic statement	emphasis kept by setting "any" outside \emph within the italic statement
+61	layout	13.2 heading	13.2. A single global centre. (run-in bold heading followed by text)	Transcribed with \Subsection{13.2.}{A single global centre.} and the following text as a new paragraph.
+62	layout	A.1 heading	run-in bold "A.1. Field uniformization."	transcribed as \Subsection{A.1.}{Field uniformization.} with the number as printed
+62	doubt	first line and proof of Theorem B	ideals $a$, $b_t$, $a_t$	read as fraktur $\mathfrak{a}$, $\mathfrak{b}_t$, $\mathfrak{a}_t$
+63	layout	A.2 heading	A.2. Bounds and stable ideals. (number roman, title bold, run-in)	Written as \Paragraph{A.2. Bounds and stable ideals.} with the number inside the run-in heading.
+64	layout	item (v), run-in bold labels	a list of bold run-in labels ending in ".:" with hanging indentation, continuing onto the next page	transcribed as a description list nested in item (v), left open at the page end
+64	doubt	label "Downward chart theorem; …"	the label runs past the right margin and is cut off after "two local cube-chart theore"	completed as "two local cube-chart theorems.:" to match the other labels
+64	layout	page start	the page begins inside the item (iii) that began on the previous page; the environment around the list is not visible on this page	the page is taken to start inside an enumerate only
+65	layout	top of page, list of bold run-in statements	items "Jacobian-failure-locus theorem.:" through "Cube pullback criterion.:" with hanging indent, continuing a list from the previous page	transcribed as items of a description environment assumed open from the previous page, closed after the last item
+65	layout	heading "A.3. Toroidal charts and forms."	run-in heading with number A.3 and bold title	transcribed as \Paragraph{A.3. Toroidal charts and forms.}
+66	layout	line 2 of Appendix B paragraph	torsion-/free hyphenated at line end	Text layer joins it as "torsionfree"; transcribed as one word.
+66	layout	Appendix B heading	Appendix B. The mixed-characteristic cotangent criterion (small caps, centered)	Rendered with \Section{Appendix B.}{...}.
+67	layout	B.1 heading	run-in bold heading "B.1. Simple-generator steps and finite covers." followed by text on the same line	set as \Subsection{B.1.}{Simple-generator steps and finite covers.} with the following text as a new paragraph
+68	layout	heading B.2	run-in bold numbered heading "B.2. Vanishing and differential torsion-freeness."	rendered as \Subsection{B.2}{...} since it carries a printed number; the page sets it run-in with the following text
+69	layout	B.3 heading	B.3. A congruence from Kummer approximation. (run-in, title bold)	Rendered as \Paragraph{B.3. A congruence from Kummer approximation.} since the heading is run-in with the following text.
+70	layout	References heading	REFERENCES (small caps section heading)	Rendered by the thebibliography environment's own heading rather than a separate \Section.

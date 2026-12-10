@@ -1,0 +1,39 @@
+page	kind	place	what	why
+1	layout	foot of page, below rule	Date: December 8, 2026. / Paper 5 of a series on resolution of singularities.	Unnumbered title-page footnotes; written with \DocDate and a centered line at the place they are printed.
+1	layout	before the table of contents	Contents	Unnumbered heading, written as \Section{}{Contents}.
+2	layout	Theorem A	statement printed in italics	used \itshape inside the Printed environment to keep the italic statement
+3	layout	1.1 and 1.2 headings	run-in bold numbered headings "1.1. The proof." and "1.2. Foliations by curves and earlier results."	transcribed as \Subsection{1.1}{The proof} and \Subsection{1.2}{...}, without the trailing periods; the text that follows runs on in the same paragraph on the page
+3	layout	"Local uniformization (§§3–4)." and "Globalization (§§5–6)."	run-in italic headings	transcribed with \Paragraph{...}, which sets them in bold rather than italic
+4	layout	paragraph "Contribution."	italic run-in heading "Contribution." inside an indented paragraph	written as \Paragraph{\textit{Contribution.}} to keep the italic style
+6	layout	Section 2.1 heading	2.1. Variation with the point. (run-in, bold title)	Transcribed as \Subsection{2.1.}{Variation with the point.}; the heading is run-in on the page.
+7	layout	3.1 heading	run-in bold numbered heading "3.1. Rational charts for a place."	written as \Subsection{3.1.}{Rational charts for a place.} to keep the number, with the paragraph text following it
+7	layout	Theorem 3.1	statement printed in italics	wrapped the statement text in \emph{...}
+8	layout	§3.2 heading	"3.2. Transverse slices." as a run-in bold heading followed by text	Transcribed as \Subsection{3.2.}{Transverse slices} with the number as printed; the run-in form is not reproduced.
+8	layout	Proposition 3.2	statement printed in italics	Wrote \itshape inside the Printed environment to keep the italic statement.
+10	layout	Section 3.3 heading	run-in bold heading "3.3. From the place step to the centre." followed by text on the same line	transcribed as \Subsection{3.3.}{...} with the following text starting a new paragraph
+11	layout	whole page	the proof of Theorem 3.1 is introduced in running prose ("We now prove Theorem 3.1.") without a printed proof heading	transcribed as ordinary paragraphs, no proof environment opened
+12	layout	start of page	so O is the requested centre. ... Compactness produces the finite family.	No proof heading or end-of-proof box is visible in the given context, so no environment is taken as open at the start of the page.
+12	layout	subsection 4.1	4.1. Normal modules and isotropy. (run-in heading, number in roman, title in bold)	Transcribed as \Paragraph with the number included.
+13	layout	heading 4.2	run-in bold numbered heading "4.2. Splitting the flat connections."	transcribed as \Subsection{4.2}{...} since it is a numbered subsection heading; the paragraph text follows it
+15	layout	heading 4.3	run-in bold heading "4.3. The terminal frame." followed by text on the same line	set as \Subsection with number and title as printed, text continues after it
+17	layout	start of page	Proof. (of Lemma 4.2, stated on previous page)	The proof begins on this page, so it is opened and closed here with \begin{proof}.
+17	layout	section 4.4	4.4. Saturation of the terminal frame. (run-in bold heading)	Rendered as \Subsection{4.4.}{Saturation of the terminal frame.} followed by the paragraph text.
+17	layout	second paragraph	By (*)	The asterisk reference is printed as a coloured link mark; written as ($*$).
+18	layout	top of page	continuation paragraph ending "This closes the induction for Proposition 3.2."	No end-of-proof mark is printed, so no environment is taken as open at the page start.
+18	layout	§5.1 heading	run-in bold heading "5.1. The local coefficient bound."	Set as \Subsection with the printed number; the paragraph text follows the heading.
+19	layout	5.2 heading	run-in bold numbered heading "5.2. Compact neighbourhoods and the induction on centres."	rendered as \Subsection with the printed number; the paragraph text follows the heading
+21	layout	top of page	item (3) of a list whose earlier items are on the previous page	Assumed an enumerate open from the previous page; item (3) is continued and the list is closed after it.
+21	layout	bottom of page, heading 5.3	run-in bold heading "5.3. An affine cover and its common refinements."	Set as \Subsection with the number and title as printed; the following text starts a new paragraph.
+22	layout	§6.1 heading	run-in bold "6.1. Transport of the logarithmic tangent module."	run-in numbered subsection heading written as \Paragraph with its number in the argument
+23	layout	heading 6.2	run-in bold numbered heading "6.2. Strong goodness at closed points."	transcribed as \Subsection{6.2}{Strong goodness at closed points.} with the following text starting a new line
+25	layout	headings 6.4 and 6.5	run-in bold numbered headings followed by text on the same line	transcribed as \Subsection{6.4}{...} and \Subsection{6.5}{...} with the following text as a new paragraph
+26	layout	Theorem 7.1 statement	statement body printed in italics	kept upright inside the Printed environment; the italic font is not reproduced
+27	layout	heading "7.1. The divisorial criterion."	run-in bold numbered subsection heading	written as \Subsection{7.1}{The divisorial criterion}, since it is a numbered subsection heading
+32	layout	item (3) of Theorem 7.4	the statement text is printed in italics	kept upright inside the Printed environment, which has no italic statement style
+32	doubt	line break "non-/nilpotent linear part"	"non-" at the end of a line, "nilpotent" at the start of the next	written "non-nilpotent", matching the unbroken "non-nilpotent action" earlier on the page
+34	layout	end of page, Example 8.2	the paragraph of Example 8.2 continues onto the next page	the Printed environment for Example 8.2 is left open, since the next page continues the same paragraph
+35	layout	top of page, end of Example 8.2	the page begins inside Example 8.2 (opened on page 34); the next paragraph is indented	took the example to end after "although it has no simple form." and closed the Printed environment there
+35	layout	run-in headings "The step for one place.", "Normal directions.", "Spreading and gluing."	italic run-in headings	written as \Paragraph{\textit{...}} to keep the printed italics
+36	layout	heading before the bibliography	References	Printed small-caps heading not written separately, since the thebibliography environment prints its own "References" heading.
+36	layout	two run-in italic headings	Resolution in characteristic zero.; Ordinary saturation in rank one.	The page sets them in italic; written as \Paragraph{...}, which typesets them in bold.
+36	layout	[CRS] entry	doi:10.1007/s13398-013-0117-7	The DOI is broken across two lines on the page; written as one string.

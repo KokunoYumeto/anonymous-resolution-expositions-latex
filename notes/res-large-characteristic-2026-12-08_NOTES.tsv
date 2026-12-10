@@ -1,0 +1,55 @@
+page	kind	place	what	why
+1	layout	foot of the page	unmarked footnotes "Date: December 8, 2026." and "Paper 4 of a series on resolution of singularities."	placed in the title block as \DocDate and \DocSubtitle rather than as footnotes, since they carry no mark
+1	layout	Contents and Section heading	small-caps "Contents" and "Introduction"	"Contents" set as a centred \textsc line; the section heading written in normal case via \Section
+2	layout	Theorems A and B	statement bodies printed in italic	rendered with \itshape inside the Printed environment
+2	layout	Subsection 1.1	run-in bold numbered heading "1.1. Relation to earlier results." followed by text on the same line	transcribed as \Subsection{1.1.}{Relation to earlier results}
+4	doubt	§1.2, "The local invariant" paragraph	$(\mu, v_g)$	The image prints a $v$ with subscript $g$; the score is otherwise called $\psi_g$. Kept as printed.
+4	layout	§1.2, italic run-in headings	The local invariant (§§2, 4). and the three similar headings	Set with \Paragraph, the italic title inside \textit.
+5	layout	§2.1 heading	run-in bold heading "2.1. From polynomials to the completed local ring." followed by text on the same line	transcribed with \Subsection{2.1.}{...} as a numbered heading, the number and title as printed with their periods; the run-in layout is not reproduced
+6	layout	3.1 and 3.2 headings	run-in bold headings "3.1. Gauges and the characteristic threshold." and "3.2. The limit lemma."	numbered subsection headings set as \Subsection with the printed number
+8	layout	3.2.1 heading	run-in italic numbered heading "3.2.1. Recovering a parameter by the Frobenius trace."	transcribed as \Subsubsection{3.2.1.}{...} with the printed number and title; the run-in placement is not kept
+9	layout	§3.3 heading	run-in bold heading "3.3. Bounding the shift by root clustering." followed by text on the same line	transcribed as \Subsection{3.3.}{...} with the number and title exactly as printed (trailing periods kept), the following text starting a new paragraph
+10	layout	top of page	text continues a proof begun on the previous page and ends with a QED box	treated as inside a proof environment (%CONT: proof) and closed at the box
+11	layout	display (3.3)	two-line display with the tag at the left, vertically centred	set as multline* with \tag{3.3}; the tag position follows the document class
+12	layout	3.4.1 heading	run-in italic numbered heading "3.4.1. The profile of the prepared polynomial."	transcribed as \Paragraph with the number and italic title
+13	layout	3.4.2 heading	run-in italic numbered heading "3.4.2. The test for the translated centre."	transcribed with \Paragraph{} with the number and italic title inside
+14	layout	3.5 heading	run-in bold numbered heading "3.5. The inseparable root comparison." followed by text on the same line	transcribed as \Subsection{3.5.}{The inseparable root comparison.} with the following text as the first paragraph
+15	layout	start of page	tail valuation.	The page begins mid-sentence continuing the previous page; the page itself does not show whether a proof or other environment is open, so none is listed.
+15	layout	paragraph beginning "The translated polynomial."	The translated polynomial.	The page prints this as an unemphasized run-in phrase, so it is kept as plain text rather than \Paragraph.
+16	layout	table after "supplied by the Taylor estimates are"	table with a vertical rule after the first column and a rule under the header row	set as tabular{r|ccc} with \hline inside a center environment
+16	layout	"The root product." at the start of a paragraph	run-in phrase printed in the same font as the body text	kept as plain text, not \Paragraph, since the page prints no bold or italic heading
+17	doubt	upper-bound paragraph	$\operatorname{ev}(\mathcal{D}(P_0))$ versus $D(B_1)$, $D(A_1)$	The image does not clearly separate a calligraphic D from an italic D. I read the operator applied to $P_0$ as calligraphic, matching $\mathcal{D}(W_c)$ on the previous page, and the D in $B_1D(A_1)-A_1D(B_1)$ as an italic derivation.
+17	layout	section 3.6	run-in bold heading "3.6. The reduction alternative."	Transcribed as \Subsection{3.6.}{The reduction alternative.}, with the paragraph text following after the heading.
+17	layout	after Proposition 3.3	untitled argument paragraph	The page prints no "Proof" heading, so the argument is kept as plain text without a proof environment.
+18	layout	3.7 heading	run-in bold numbered heading "3.7. Good reduction at zero defect and at zero weights."	set with \Subsection with the number and title as printed, followed by the run-in text
+19	layout	"The integral weight ideals." and "Lifting a translation."	unindented run-in phrases starting a paragraph	transcribed as run-in headings with \Paragraph{...}
+20	doubt	§3.8, formula for $B_n(r)$	$2n(2003)^r/\kappa_{n-1}$	The image does not settle whether $r$ is an exponent or a factor; the exponent reading fits the doubly exponential bound stated on the next page.
+20	layout	start of page	%CONT: empty	The page continues the running text of §3.7 (paragraph "Lifting a translation"); no QED mark appears, so no open environment is assumed.
+20	layout	3.7.1 and 3.8 headings	run-in numbered headings	Written as \Subsubsection and \Subsection with the number as printed; the italic title of 3.7.1 is kept with \textit.
+21	layout	4.1 heading	run-in bold heading "4.1. Changing the finite projection." followed by text on the same line	set as \Subsection{4.1.}{Changing the finite projection.} with the text following
+23	layout	heading 4.2	run-in bold heading "4.2. A prime with one-dimensional quotient." followed by text on the same line	set as \Subsection{4.2.}{A prime with one-dimensional quotient.} with the number as printed
+24	layout	heading 5.1	run-in bold numbered heading "5.1. Descent from the completed local ring."	written as \Subsection{5.1.}{...} since it is a numbered subsection heading; the paragraph text follows directly
+25	layout	start of page, "Induction on dimension."	run-in heading at the start of a paragraph	transcribed as \Paragraph{Induction on dimension.}
+25	layout	"5.2. Finiteness of the values."	bold run-in numbered heading	transcribed as \Subsection{5.2.}{Finiteness of the values.}, with the following text as an ordinary paragraph
+25	layout	start of page	the paragraph continues from the previous page and no proof end mark is visible before 5.2	no environment taken as open at the start or the end of the page
+26	layout	line 1 of §5.3 (end of line 3)	compatible-/projection split at a line break	written as "compatible-projection", taking the hyphen as part of the compound
+27	layout	heading 5.4	run-in bold numbered heading "5.4. Progress in the two phases."	set as \Subsection with the number and title as printed, followed by the run-in text
+27	layout	list S1–S8	condition labels S1, …, S8 printed as hanging labels	set as itemize with \item[S1] etc.
+28	layout	heading 5.4.1	run-in italic numbered heading "5.4.1. The first ideal and the affine filtrations."	set as \Subsubsection{5.4.1.}{...} with the following text as its body
+29	layout	heading 5.4.2	run-in italic heading "5.4.2. Improving the least local invariant." followed by text on the same line	transcribed as \Subsubsection{5.4.2.}{\textit{...}} with the number as printed; the run-in layout is not reproduced
+30	layout	5.4.3 heading	run-in italic numbered heading "5.4.3. Reducing the index of the degree group." followed by text on the same line	set as \Subsubsection{5.4.3.}{...} since it carries a number; the run-in placement is not reproduced
+32	layout	Subsection 6.1	The heading "6.1. The local ring of an ordinary chart." is printed as a bold run-in heading followed by text on the same line.	Transcribed as \Subsection{6.1.}{The local ring of an ordinary chart.} because it is a numbered heading; the following text begins a new paragraph.
+33	layout	heading 6.2	run-in bold numbered heading "6.2. Regularity and the boundary." followed by text on the same line	set as \Subsection{6.2}{Regularity and the boundary.} with the text following as a paragraph
+34	layout	6.3 and 7.1 headings	run-in bold numbered headings "6.3. Automorphisms." and "7.1. The formal fibre over a prime."	transcribed as \Subsection{6.3}{...} and \Subsection{7.1}{...} since they carry section numbers
+35	layout	7.2 heading	run-in bold heading "7.2. Constancy on a dense open of a stratum." followed by text on the same line	set as \Subsection{7.2.}{Constancy on a dense open of a stratum.} with the number and final period as printed; the run-in placement is not reproduced
+36	layout	heading "7.3. Characteristic zero."	run-in bold numbered heading	written as \Subsection{7.3}{Characteristic zero} since it is a numbered subsection; text follows as its first paragraph
+37	layout	7.4 heading	run-in bold numbered heading "7.4. The modification over the rational fibre." followed by text on the same line	transcribed as \Subsection{7.4.}{The modification over the rational fibre.} with the text starting after it
+38	layout	heading 7.5	run-in bold heading "7.5. Logarithmic levels and specialization." followed by text on the same line	written as \Subsection{7.5.}{Logarithmic levels and specialization.} with the number as printed; the following text starts a new line
+39	doubt	display (7.2)	the level ideal is printed with a calligraphic letter, $\mathcal{D}^{\log}_a$, while the complete germ elsewhere is an upright $D$	kept the calligraphic letter as printed
+40	layout	7.6 heading	"7.6. Progress of the logarithmic stage." as a run-in bold heading	Transcribed as \Paragraph{7.6. Progress of the logarithmic stage.} because the heading is run-in.
+42	layout	A.1 and A.2 headings	Run-in headings "A.1. Monic systems." and "A.2. Projections and regular base change." with only the title in bold	Written as \Paragraph{...} with the number included, since they are run-in headings.
+43	layout	A.3 heading	run-in heading "A.3. The global construction." (number upright, title bold)	numbered appendix subsection set as \Subsection{A.3.}{The global construction.} rather than \Paragraph, to keep the number
+43	layout	References heading	centred small-caps "References"	not written separately; the thebibliography environment in article class prints its own "References" heading
+43	layout	bibliography DOIs and arXiv	hyperlinked DOI and arXiv identifiers	written as printed text with \nolinkurl so underscores and slashes typeset safely
+44	layout	end of page	the bibliography ends on this last page	closed the thebibliography environment opened on the previous page
+44	doubt	[P2a], [P2b] titles	F-finite in italic titles	the image does not show whether F is set in math; transcribed as text F-finite
