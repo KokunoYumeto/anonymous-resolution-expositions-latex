@@ -94,6 +94,7 @@ The transcription has not been compared with the PDFs by a person. Where it matt
 ## Corrections
 
 - 11 December 2026: in `res-large-characteristic-2026-12-08.tex` (Section 3.8, p. 20 of the PDF) the transcription had `$B_n(r)=2n(2003)^{r}/\kappa_{n-1}$`. The PDF prints the factor `r` on the baseline, not as an exponent: `$B_n(r)=2n(2003)r/\kappa_{n-1}$`. The LaTeX and its PDF are corrected. The run RES_HUMAN_1_C5 (GPT-6 Astra (OpenAI), ChatGPT Pro mode) found it; Claude Opus 5.5 at effort max checked it against the PDF.
+- 11 December 2026: a sweep of all fourteen transcriptions for symbols set at the wrong level (comparing glyph sizes with the original PDFs, then checking every flagged spot against the rendered page) found two more. In `res-F-finite.tex` and `res-F-finite-2026-12-07.tex` (Proposition 3.3(e), p. 15 of both PDFs) the transcription had `$\sqrt{\pi R_0}$`; the PDFs print `$\sqrt{\pi_{R_0}}$`. In `res-mixed-characteristic-2026-12-08.tex` (Section 9.2, p. 64 of the PDF) the transcription had `$p - b\prod_i \log(1+tY_i)^{\alpha_i} s(g)$`, a product of logarithms; the PDF prints `log` in the subscript of the product, beside `i` and on the same baseline: `$p - b\prod_{i\;\log}(1+tY_i)^{\alpha_i} s(g)$`. The LaTeX and the PDFs are corrected; in each PDF only the page with the correction changes. Claude Opus 5.5 at effort max ran the sweep and the checks.
 
 ## Rights
 
