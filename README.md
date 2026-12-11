@@ -91,6 +91,10 @@ The transcription has not been compared with the PDFs by a person. Where it matt
 - Cross-references and citations are the printed text, not `\ref` or `\cite`.
 - Lean names are in `\texttt`.
 
+## Corrections
+
+- 11 December 2026: in `res-large-characteristic-2026-12-08.tex` (Section 3.8, p. 20 of the PDF) the transcription had `$B_n(r)=2n(2003)^{r}/\kappa_{n-1}$`. The PDF prints the factor `r` on the baseline, not as an exponent: `$B_n(r)=2n(2003)r/\kappa_{n-1}$`. The LaTeX and its PDF are corrected. The run RES_HUMAN_1_C5 (GPT-6 Astra (OpenAI), ChatGPT Pro mode) found it; Claude Opus 5.5 at effort max checked it against the PDF.
+
 ## Rights
 
 The expositions were written by an LLM and published anonymously. This transcription was made by AI. Neither has a human author, and
